@@ -6,7 +6,7 @@
 <title>NPV Calculator</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Carlito:wght@400;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 /* Layout: verdict band on top, two input panels (company | client) side by side, results strip, then merged schedule ledger. RTL or LTR via <html dir>. */
@@ -510,7 +510,7 @@ ar:{
  offersL:'عروض العميل',offerN:n=>'عرض '+n,offer1:'عرض العميل',ngT_minP:'أقل سعر',ngT_minDp:'أقل مقدم',ngT_minNow:'أقل مبلغ دلوقتي',addOffer:'+ عرض جديد',delOffer:'حذف العرض',undoDel:n=>'رجّع: '+n,cmpH:'مقارنة العروض',cmpPrice:'السعر',cmpRest:'باقي المقدم',cmpRestV:(a,n)=>a+' على أول '+n,cmpInst:'الأقساط',cmpLast:'آخر قسط',cmpDlv:'المحصّل لحد الاستلام',cmpPv:'القيمة الحالية',cmpDiff:'الفرق عن نظام الشركة',cmpRes:'النتيجة',cmpBest:'الأفضل للشركة',
  apSaved:'ورقة الموافقة نزلت. افتحها وهتطبع نفسها.',apFixC:'مجموع دفعات الشركة مش بيساوي سعر الوحدة. راجع مدة السداد أو الدفعات الأول.',xlBad:'اتنزل الملف، بس مجموع الدفعات مش بيساوي السعر، فالنتيجة اللي فيه مش صحيحة. ظبط الدفعات ونزّله تاني.',
  prBtn:'طباعة جدول السداد',prWait:'اكتب سعر الوحدة للشركة والعميل الأول.',prFix:'مجموع دفعات العميل مش بيساوي سعر الوحدة. ظبطه الأول وبعدين اطبع.',prSaved:'الورقة نزلت. افتحها وهتطبع لوحدها.',prNeedDlv:'اكتب موعد الاستلام الأول عشان تاريخ الصيانة يتحسب (قبله بـ 6 شهور).',
- pTitle:'جدول السداد',pClient:'اسم العميل',pUnit:'الوحدة',pArea:'المساحة',pPrice:'سعر الوحدة',pM2:'سعر المتر',pDlv:'موعد الاستلام',pDp:'المقدم',pInst:'الأقساط',pInstV:(n,f)=>n+' قسط'+(f?' '+f:''),pDate:'التاريخ',pCur:'ج.م',pSqm:'م²',pH:['م','البيان','تاريخ الاستحقاق','المبلغ (ج.م)','النسبة'],pRowDp:'المقدم',pRowPay:'دفعة',pRowInst:n=>'قسط '+n,pRowMnt:'وديعة الصيانة (10%)',pTot:'إجمالي سعر الوحدة',pMnt:'وديعة الصيانة',pAll:'الإجمالي شامل الصيانة',pSigC:'توقيع العميل',apBtn:'طباعة NPV للموافقة',apTitle:'طلب موافقة على استثناء',apFile:'موافقة NPV',apC:'نظام الشركة',apK:'عرض العميل',apPv:'القيمة الحالية',apDisc:'قيمة الخصم',apRate:'معدل الخصم السنوي',apTot:'الإجمالي',apH:['م','التاريخ','المبلغ','النسبة','القيمة الحالية'],apDp:'مقدم',apDiff:'فرق القيمة الحالية',apPct:'النسبة من سعر العميل',apLoss:'خسارة',apGain:'مكسب',apEven:'متساوي',apWhy:'سبب الاستثناء',apSigS:'مقدم الطلب (المبيعات)',apSigM:'موافقة المسؤول',apLong:n=>'النظام فيه '+n+' دفعة، وده أكتر من اللي ورقة واحدة تشيله (144).',pSigM:'توقيع الإدارة',pSName:'الاسم',pSSig:'التوقيع',pSDate:'التاريخ',pFile:'جدول السداد',
+ pTitle:'جدول السداد',pClient:'اسم العميل',pUnit:'الوحدة',pArea:'المساحة',pPrice:'سعر الوحدة',pM2:'سعر المتر',pDlv:'موعد الاستلام',pDp:'المقدم',pInst:'الأقساط',pInstV:(n,f)=>n+' قسط'+(f?' '+f:''),pDate:'التاريخ',pCur:'ج.م',pSqm:'م²',pH:['م','البيان','تاريخ الاستحقاق','المبلغ (ج.م)','النسبة'],pRowDp:'المقدم',pRowPay:'دفعة',pRowInst:n=>'قسط '+n,pRowMnt:'وديعة الصيانة (10%)',pTot:'إجمالي سعر الوحدة',pMnt:'وديعة الصيانة',pAll:'الإجمالي شامل الصيانة',pSigC:'توقيع العميل',apBtn:'طباعة NPV للموافقة',apFile:'موافقة NPV',apWorking:'بجهّز الشيت للطباعة…',apErr:'الشيت ما اتجهزش للطباعة. اتأكد من النت وجرّب تاني.',apLong:n=>'النظام فيه '+n+' دفعة، والشيت بياخد 125 بس. قلل المدة أو غيّر دورية الأقساط.',pSigM:'توقيع الإدارة',pSName:'الاسم',pSSig:'التوقيع',pSDate:'التاريخ',pFile:'جدول السداد',
  vCheck:'راجع الأرقام',vCheckSub:(c,k)=>'مجموع الدفعات مش بيساوي سعر الوحدة في '+(c&&k?'نظام الشركة وعرض العميل':c?'نظام الشركة':'عرض العميل')+'. ظبطه الأول عشان النتيجة تبقى صح.',
  countAuto:(n,y)=>'محسوبة على '+n+' قسط، زي مدة نظام الشركة ('+y+' سنين). لو عرض العميل مختلف، اكتب السنين أو العدد.',
  splitCap:(a,n)=>' كتبت '+a+' قسط، والعرض فيه '+n+' بس.',
@@ -573,7 +573,7 @@ en:{
  offersL:'Client offers',offerN:n=>'Offer '+n,offer1:'Client’s offer',ngT_minP:'Lowest price',ngT_minDp:'Lowest down payment',ngT_minNow:'Lowest amount now',addOffer:'+ New offer',delOffer:'Delete offer',undoDel:n=>'Restore: '+n,cmpH:'Compare offers',cmpPrice:'Price',cmpRest:'Rest of down payment',cmpRestV:(a,n)=>a+' over the first '+n,cmpInst:'Installments',cmpLast:'Last installment',cmpDlv:'Collected by delivery',cmpPv:'Present value',cmpDiff:'Difference from company plan',cmpRes:'Result',cmpBest:'Best for the company',
  apSaved:'Approval sheet downloaded. Open it and it prints itself.',apFixC:'The company payments do not add up to the unit price. Check the term or the lump payments first.',xlBad:'File downloaded, but the payments do not add up to the price, so its result is not valid. Fix them and download again.',
  prBtn:'Print schedule',prWait:'Enter the company and client unit prices first.',prFix:'The client payments do not add up to the unit price. Fix this, then print.',prSaved:'File downloaded. Open it and it prints itself.',prNeedDlv:'Enter the delivery date first, so the maintenance date (6 months before it) can be worked out.',
- pTitle:'Payment Schedule',pClient:'Client name',pUnit:'Unit',pArea:'Area',pPrice:'Unit price',pM2:'Price per m²',pDlv:'Delivery date',pDp:'Down payment',pInst:'Installments',pInstV:(n,f)=>n+(f?' '+f.toLowerCase():''),pDate:'Date',pCur:'EGP',pSqm:'m²',pH:['#','Description','Due date','Amount (EGP)','Percent'],pRowDp:'Down payment',pRowPay:'Lump payment',pRowInst:n=>'Installment '+n,pRowMnt:'Maintenance deposit (10%)',pTot:'Total unit price',pMnt:'Maintenance deposit',pAll:'Total including maintenance',pSigC:'Client signature',apBtn:'Print NPV for approval',apTitle:'Exception Approval Request',apFile:'NPV Approval',apC:'Company plan',apK:'Client offer',apPv:'Present value',apDisc:'Discount value',apRate:'Yearly discount rate',apTot:'Total',apH:['#','Date','Amount','%','Present value'],apDp:'DP',apDiff:'Present value difference',apPct:'Percent of client price',apLoss:'Loss',apGain:'Profit',apEven:'Even',apWhy:'Reason for exception',apSigS:'Requested by (Sales)',apSigM:'Approved by (Management)',apLong:n=>'This plan has '+n+' payments, more than one page can hold (144).',pSigM:'Management signature',pSName:'Name',pSSig:'Signature',pSDate:'Date',pFile:'Payment Schedule',
+ pTitle:'Payment Schedule',pClient:'Client name',pUnit:'Unit',pArea:'Area',pPrice:'Unit price',pM2:'Price per m²',pDlv:'Delivery date',pDp:'Down payment',pInst:'Installments',pInstV:(n,f)=>n+(f?' '+f.toLowerCase():''),pDate:'Date',pCur:'EGP',pSqm:'m²',pH:['#','Description','Due date','Amount (EGP)','Percent'],pRowDp:'Down payment',pRowPay:'Lump payment',pRowInst:n=>'Installment '+n,pRowMnt:'Maintenance deposit (10%)',pTot:'Total unit price',pMnt:'Maintenance deposit',pAll:'Total including maintenance',pSigC:'Client signature',apBtn:'Print NPV for approval',apFile:'NPV Approval',apWorking:'Preparing the sheet…',apErr:'The sheet could not be prepared for printing. Check the connection and try again.',apLong:n=>'This plan has '+n+' payments and the sheet holds 125. Use a shorter term or a longer installment frequency.',pSigM:'Management signature',pSName:'Name',pSSig:'Signature',pSDate:'Date',pFile:'Payment Schedule',
  vCheck:'Check the numbers',vCheckSub:(c,k)=>'The payments do not add up to the unit price in the '+(c&&k?'company plan and the client offer':c?'company plan':'client offer')+'. Fix this first to get a valid result.',
  countAuto:(n,y)=>'Using '+n+' installments, the same term as the company plan ('+y+' years). If the client offer is different, type the years or the number.',
  splitCap:(a,n)=>' You entered '+a+', but the offer has only '+n+' installments.',
@@ -1171,7 +1171,57 @@ function applyCells(xml,edits){
     if(typeof val==='object'&&val.f)return '<c r="'+ref+'"'+sa+'><f>'+xmlEsc(val.f)+'</f></c>';
     return '<c r="'+ref+'"'+sa+' t="inlineStr"><is><t>'+xmlEsc(val)+'</t></is></c>';});
 }
-let xlP=null,xlDl=null,xlTpl=null;
+let xlDl=null,xlTpl=null;
+// the Elian NPV sheet filled with this page's numbers: what is downloaded, and what the approval print shows
+async function filledSheet(){
+  // the Elian NPV template ships beside the page as base64 text (the host serves text, not .xlsx)
+  xlTpl=xlTpl||fetch('npv-template-v3.b64.txt').then(r=>{if(!r.ok)throw new Error('template');return r.text();});
+  const zip=await JSZip.loadAsync((await xlTpl).trim(),{base64:true});
+  const path='xl/worksheets/sheet1.xml';let x=await zip.file(path).async('string');
+  const L=last,calcD=xlSerial(L.b),rate=val('rate')/100,MAXR=125,E=new Map();
+  E.set('D3',$('clientName').value||'-');E.set('D4',$('unitLoc').value||'-');
+  E.set('D5',L.C.P);E.set('D9',val('area'));E.set('R5',L.K.P);
+  E.set('L2',calcD);E.set('Z2',calcD);
+  
+  // RE (remaining) = unit price − down payment − every lump payment; Q = RE ÷ number of installments;
+  // each equal installment points at Q, exactly like the original sheet ($C$10 / $Q$10).
+  // a down payment or lump payment given as a % is written as price×% so it stays a % in Excel
+  const side=(S,equal,amtCol,dateCol,todayCol,rateCol,priceRef,dpPct,defF)=>{
+    const dpRow=S.rows[0],r=S.rows.slice().sort((a,b)=>a.fx.due-b.fx.due);
+    const minus=[];
+    for(let i=0;i<MAXR;i++){const row=12+i,it=r[i];
+      if(!it){E.set(amtCol+row,null);}
+      else if(equal&&it!==dpRow&&!it.pay){E.set(amtCol+row,{f:'$'+amtCol+'$10'+(it.extra?'+'+defF+'/'+S.sp.s:'')});}
+      else{const pc=it===dpRow?dpPct:it.pct;E.set(amtCol+row,pc!=null&&pc!==''?{f:priceRef+'*'+pc+'%'}:it.amt);if(equal)minus.push(amtCol+row);}
+      if(it)E.set(dateCol+row,xlSerial(it.fx.due)); // unused rows keep their EDATE chain
+      E.set(todayCol+row,calcD);E.set(rateCol+row,rate);}
+    if(equal){E.set(amtCol+'9',{f:priceRef+(minus.length?'-'+minus.join('-'):'')+(S.sp&&S.sp.s?'-'+defF:'')});
+      E.set(amtCol+'10',S.n?{f:amtCol+'9/'+S.n}:null);}
+    else{E.set(amtCol+'9',S.P-S.rows.reduce((a,x)=>a+x.amt,0));E.set(amtCol+'10',null);}
+  };
+  side(L.C,true,'C','D','E','H','D5',cDpMode==='pct'?val('cDpPct'):null);
+  // Q12 holds what is paid now; the rest of the down payment sits on top of Q in the first installments
+  const kPct=dpMode==='pct'&&$('kDpPctIn').value!==''?val('kDpPctIn'):null,def=L.K.sp.def;
+  const rPct=restMode==='pct'?val('kRestPct'):restMode==='auto'&&kPct!=null&&cDpMode==='pct'?Math.round((val('cDpPct')-kPct)*1e4)/1e4:null;
+  const defF=rPct!=null?'R5*'+rPct+'%':String(Math.round(def*100)/100);
+  side(L.K,mode==='eq','Q','R','S','V','R5',kPct,defF);
+  // the sheet shows 32 installments; a longer plan shows its extra rows too
+  const lastRow=11+Math.max(L.C.rows.length,L.K.rows.length);
+  x=x.replace(/<row r="(\d+)"[^>]*>/g,(m,n)=>+n>=12&&+n<=lastRow?m.replace(/ hidden="(1|true)"/,''):m);
+  zip.file(path,applyCells(x,E));
+  // every date in the sheet shows as dd/mm/yyyy, whatever the computer's region (the sheet mixed m/d/yyyy and the region's own format)
+  const sty=await zip.file('xl/styles.xml').async('string');
+  zip.file('xl/styles.xml',sty.replace(/(<numFmt numFmtId="164" formatCode=")[^"]*"/,'$1dd/mm/yyyy;@"').replace(/numFmtId="14"/g,'numFmtId="164"'));
+  // sheet tab: "<client> <unit> NPV" (Excel: max 31 chars, none of []:*?/\\, no leading/trailing ');
+  // a long client name is cut at a word so the unit always shows
+  const tabTxt=v=>(v||'').replace(/[\[\]:*?\/\\]/g,'').replace(/\s+/g,' ').trim();
+  const un=tabTxt($('unitLoc').value).slice(0,26).trim(),room=31-' NPV'.length-(un?un.length+1:0);
+  let cut=tabTxt($('clientName').value);if(cut.length>room){const mid=cut[room]!==' ';cut=cut.slice(0,Math.max(0,room));const sp=cut.lastIndexOf(' ');if(mid&&sp>0)cut=cut.slice(0,sp);}
+  const tab=[cut.trim(),un,'NPV'].filter(Boolean).join(' ').replace(/^'+/,'');
+  const wbx=await zip.file('xl/workbook.xml').async('string');
+  zip.file('xl/workbook.xml',wbx.replace(/<sheet name="[^"]*"/,()=>'<sheet name="'+xmlEsc(tab)+'"')
+    .replace(/'Elian NPV'!/g,()=>"'"+xmlEsc(tab.replace(/'/g,"''"))+"'!")); // the print area names the tab
+  return zip;}
 async function downloadXlsx(){
   const msg=$('xlMsg');
   if(!last){msg.textContent=T('xlWait');return;}
@@ -1186,53 +1236,7 @@ async function downloadXlsx(){
   {const most=Math.max(last.C.rows.length,last.K.rows.length);if(most>125){msg.textContent=T('xlTooMany',most);return;}}
   msg.textContent=T('xlWorking');
   try{
-    // the Elian NPV template ships beside the page as base64 text (the host serves text, not .xlsx)
-    xlTpl=xlTpl||fetch('npv-template-v3.b64.txt').then(r=>{if(!r.ok)throw new Error('template');return r.text();});
-    const zip=await JSZip.loadAsync((await xlTpl).trim(),{base64:true});
-    const path='xl/worksheets/sheet1.xml';let x=await zip.file(path).async('string');
-    const L=last,calcD=xlSerial(L.b),rate=val('rate')/100,MAXR=125,E=new Map();
-    E.set('D3',$('clientName').value||'-');E.set('D4',$('unitLoc').value||'-');
-    E.set('D5',L.C.P);E.set('D9',val('area'));E.set('R5',L.K.P);
-    E.set('L2',calcD);E.set('Z2',calcD);
-    
-    // RE (remaining) = unit price − down payment − every lump payment; Q = RE ÷ number of installments;
-    // each equal installment points at Q, exactly like the original sheet ($C$10 / $Q$10).
-    // a down payment or lump payment given as a % is written as price×% so it stays a % in Excel
-    const side=(S,equal,amtCol,dateCol,todayCol,rateCol,priceRef,dpPct,defF)=>{
-      const dpRow=S.rows[0],r=S.rows.slice().sort((a,b)=>a.fx.due-b.fx.due);
-      const minus=[];
-      for(let i=0;i<MAXR;i++){const row=12+i,it=r[i];
-        if(!it){E.set(amtCol+row,null);}
-        else if(equal&&it!==dpRow&&!it.pay){E.set(amtCol+row,{f:'$'+amtCol+'$10'+(it.extra?'+'+defF+'/'+S.sp.s:'')});}
-        else{const pc=it===dpRow?dpPct:it.pct;E.set(amtCol+row,pc!=null&&pc!==''?{f:priceRef+'*'+pc+'%'}:it.amt);if(equal)minus.push(amtCol+row);}
-        if(it)E.set(dateCol+row,xlSerial(it.fx.due)); // unused rows keep their EDATE chain
-        E.set(todayCol+row,calcD);E.set(rateCol+row,rate);}
-      if(equal){E.set(amtCol+'9',{f:priceRef+(minus.length?'-'+minus.join('-'):'')+(S.sp&&S.sp.s?'-'+defF:'')});
-        E.set(amtCol+'10',S.n?{f:amtCol+'9/'+S.n}:null);}
-      else{E.set(amtCol+'9',S.P-S.rows.reduce((a,x)=>a+x.amt,0));E.set(amtCol+'10',null);}
-    };
-    side(L.C,true,'C','D','E','H','D5',cDpMode==='pct'?val('cDpPct'):null);
-    // Q12 holds what is paid now; the rest of the down payment sits on top of Q in the first installments
-    const kPct=dpMode==='pct'&&$('kDpPctIn').value!==''?val('kDpPctIn'):null,def=L.K.sp.def;
-    const rPct=restMode==='pct'?val('kRestPct'):restMode==='auto'&&kPct!=null&&cDpMode==='pct'?Math.round((val('cDpPct')-kPct)*1e4)/1e4:null;
-    const defF=rPct!=null?'R5*'+rPct+'%':String(Math.round(def*100)/100);
-    side(L.K,mode==='eq','Q','R','S','V','R5',kPct,defF);
-    // the sheet shows 32 installments; a longer plan shows its extra rows too
-    const lastRow=11+Math.max(L.C.rows.length,L.K.rows.length);
-    x=x.replace(/<row r="(\d+)"[^>]*>/g,(m,n)=>+n>=12&&+n<=lastRow?m.replace(/ hidden="(1|true)"/,''):m);
-    zip.file(path,applyCells(x,E));
-    // every date in the sheet shows as dd/mm/yyyy, whatever the computer's region (the sheet mixed m/d/yyyy and the region's own format)
-    const sty=await zip.file('xl/styles.xml').async('string');
-    zip.file('xl/styles.xml',sty.replace(/(<numFmt numFmtId="164" formatCode=")[^"]*"/,'$1dd/mm/yyyy;@"').replace(/numFmtId="14"/g,'numFmtId="164"'));
-    // sheet tab: "<client> <unit> NPV" (Excel: max 31 chars, none of []:*?/\\, no leading/trailing ');
-    // a long client name is cut at a word so the unit always shows
-    const tabTxt=v=>(v||'').replace(/[\[\]:*?\/\\]/g,'').replace(/\s+/g,' ').trim();
-    const un=tabTxt($('unitLoc').value).slice(0,26).trim(),room=31-' NPV'.length-(un?un.length+1:0);
-    let cut=tabTxt($('clientName').value);if(cut.length>room){const mid=cut[room]!==' ';cut=cut.slice(0,Math.max(0,room));const sp=cut.lastIndexOf(' ');if(mid&&sp>0)cut=cut.slice(0,sp);}
-    const tab=[cut.trim(),un,'NPV'].filter(Boolean).join(' ').replace(/^'+/,'');
-    const wbx=await zip.file('xl/workbook.xml').async('string');
-    zip.file('xl/workbook.xml',wbx.replace(/<sheet name="[^"]*"/,()=>'<sheet name="'+xmlEsc(tab)+'"')
-      .replace(/'Elian NPV'!/g,()=>"'"+xmlEsc(tab.replace(/'/g,"''"))+"'!")); // the print area names the tab
+    const zip=await filledSheet();
     const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
     // file name: <client> - <unit> - NPV - <today>; any part that is empty is skipped
     const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
@@ -1286,20 +1290,9 @@ html,body{background:#fff!important;margin:0;padding:0}
 #printDoc .ps p{display:flex;gap:3mm;align-items:flex-end;margin:0;height:7.5mm;font-size:9pt;color:#555}
 #printDoc .ps p.s{height:12mm}
 #printDoc .ps p i{flex:1;border-bottom:.25mm dotted #777}
-#printDoc .a2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
-#printDoc .a2 h2{font:700 11pt/1.3 "Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;padding-bottom:1mm;border-bottom:.4mm solid #da2229}
-#printDoc .af{margin:1mm 0 2mm;font-size:8.5pt;line-height:1.5}
-#printDoc .af div,#printDoc .at{display:flex;justify-content:space-between;gap:3mm}
-#printDoc .at{background:#f3f3f3;font-weight:700;font-size:8.5pt;line-height:1.25;padding:.8mm 1.5mm;margin-top:.7mm}
-#printDoc .ar{display:grid;grid-template-columns:1fr 1fr;border:.4mm solid #2b2b2b;margin-top:3mm;break-inside:avoid}
-#printDoc .ar div{padding:1.5mm 3mm;text-align:center}
-#printDoc .ar div+div{border-inline-start:.4mm solid #2b2b2b}
-#printDoc .ar div>span{display:block;font-size:8pt;color:#666}
-#printDoc .ar b{font-size:14pt;line-height:1.3}
-#printDoc .aw{display:flex;gap:3mm;align-items:flex-end;height:9mm;font-size:9pt;color:#555}
-#printDoc .aw i{flex:1;border-bottom:.25mm dotted #777}
-#printDoc .ps.as{margin-top:3mm}
-@supports (font:-apple-system-body){#printDoc{zoom:.92}}`;
+#printDoc .xs{width:284.3mm;height:194.7mm;margin:0 auto;overflow:hidden}
+#printDoc .xs svg{display:block;width:100%;height:100%}
+@supports (font:-apple-system-body){#printDoc{zoom:.92}#printDoc .xs{height:178mm;padding-top:8mm}}`;
 const dmy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
 function printBody(){const L=last,K=L.K,P=Math.round(K.P),N=x=>`<span class="n">${x}</span>`,mode2=mode==='eq';
   const rows=K.rows.map(x=>({due:x.fx.due,amt:Math.round(x.amt),k:x===K.rows[0]?'dp':x.pay?'pay':'inst'})).filter(x=>x.amt>0).sort((a,b)=>a.due-b.due);
@@ -1320,49 +1313,105 @@ function printBody(){const L=last,K=L.K,P=Math.round(K.P),N=x=>`<span class="n">
 ${tables}
 <div class="pt"><div><span>${T('pTot')}</span>${N(fmt(P))}</div><div><span>${T('pMnt')}</span>${N(fmt(mnt))}</div><div><span>${T('pAll')}</span>${N(fmt(P+mnt))}</div></div>
 <div class="ps">${['pSigC','pSigM'].map(k=>`<div><h2>${T(k)}</h2><p>${T('pSName')}<i></i></p><p class="s">${T('pSSig')}<i></i></p><p>${T('pSDate')}<i></i></p></div>`).join('')}</div>`;}
-// ---------- the same comparison on one page, for a manager to sign as an exception. Internal: it shows the present value and the loss. ----------
-function approvalBody(){const L=last,N=x=>`<span class="n">${x}</span>`,cur$=T('pCur');
-  const list=S=>S.rows.filter(x=>Math.round(x.amt)>0).sort((a,b)=>a.fx.due-b.fx.due),A=list(L.C),B=list(L.K),most=Math.max(A.length,B.length);
-  // each plan's payments go into side-by-side columns; the row height is what one A4 page has room for
-  const sub=most<=34?1:most<=80?2:3,per=Math.ceil(most/sub),h=Math.min(5,122/(per+1)),fs=Math.min(sub<2?8:sub<3?6.2:5.8,(h-.3)/.45),H=T('apH');
-  const use=sub<2?[0,1,2,3,4]:sub<3?[0,1,2,4]:[0,1,2];
-  const plan=(S,rows,pv,k)=>{const tot=rows.reduce((s,x)=>s+x.amt,0);let q=0;
-    const cell=x=>[x===S.rows[0]?T('apDp'):++q,N(dmy(x.fx.due)),N(fmt(x.amt)),N((x.amt/S.P*100).toFixed(2)+'%'),N(fmt(x.pv))],tr=rows.map(x=>{const c=cell(x);return '<tr>'+use.map(i=>`<td>${c[i]}</td>`).join('')+'</tr>';});
-    const dp=S.rows[0].amt;
-    return `<div><h2>${T(k)}</h2><div class="af">${[['pPrice',N(fmt(S.P))+' '+cur$],['pM2',L.area>0?N(fmt(S.P/L.area))+' '+cur$:'—'],['pDp',N(fmt(dp))+' '+N('('+(dp/S.P*100).toFixed(2)+'%)')]].map(([a,b])=>`<div><span>${T(a)}</span><b>${b}</b></div>`).join('')}</div>
-<div class="tb" style="gap:1.5mm;grid-template-columns:repeat(${sub},minmax(0,1fr));--h:${h.toFixed(2)}mm;--fs:${fs.toFixed(2)}pt;--px:${sub<2?1:.4}mm">${Array.from({length:sub},(_,c)=>c*per>=tr.length?'<i></i>':`<table><thead><tr>${use.map(i=>`<th>${H[i]}</th>`).join('')}</tr></thead><tbody>${tr.slice(c*per,(c+1)*per).join('')}</tbody></table>`).join('')}</div>
-<div class="at"><span>${T('apTot')}</span>${N(fmt(tot))}</div><div class="at"><span>${T('apPv')}</span>${N(fmt(pv))}</div><div class="at"><span>${T('apDisc')}</span>${N(fmt(tot-pv))}</div></div>`;};
-  const word=Math.round(L.diff)<0?'apLoss':Math.round(L.diff)>0?'apGain':'apEven';
-  const info=[['pClient',xmlEsc($('clientName').value.trim())],['pUnit',xmlEsc($('unitLoc').value.trim())],['pArea',L.area>0?N(fmt(L.area,L.area%1?2:0))+' '+T('pSqm'):''],['apRate',N(val('rate')+'%')]];
-  return `<div class="ph"><img src="${LOGO}" alt="C Developments"><div><h1>${T('apTitle')}</h1><p>${T('pDate')}: ${N(dmy(L.b))}${offers.length>1?' · '+T('offerN',offers[cur].no):''}</p></div></div>
-<div class="pi">${info.map(([k,v])=>`<div><span>${T(k)}</span><b>${v||'&nbsp;'}</b></div>`).join('')}</div>
-<div class="a2">${plan(L.C,A,L.pvC,'apC')}${plan(L.K,B,L.pvK,'apK')}</div>
-<div class="ar"><div><span>${T('apDiff')}</span><b>${N(sgn(L.diff))}</b></div><div><span>${T('apPct')}</span><b>${T(word)} ${N(Math.abs(L.diffPct).toFixed(2)+'%')}</b></div></div>
-<div class="aw">${T('apWhy')}<i></i></div>
-<div class="ps as">${['apSigS','apSigM'].map(k=>`<div><h2>${T(k)}</h2><p>${T('pSName')}<i></i></p><p class="s">${T('pSSig')}<i></i></p><p>${T('pSDate')}<i></i></p></div>`).join('')}</div>`;}
+// ---------- the approval print is the Excel sheet itself: the file that would be downloaded is worked out here and drawn as one picture, ----------
+// inside the sheet's own print area. Everything about its look (sizes, colours, borders, logo, signature lines) is read from the file.
+async function sheetPicture(zip){
+  const read=async p=>new DOMParser().parseFromString(await zip.file(p).async('string'),'application/xml');
+  const [sh,sty,th,wb]=await Promise.all(['xl/worksheets/sheet1.xml','xl/styles.xml','xl/theme/theme1.xml','xl/workbook.xml'].map(read));
+  const all=(n,t)=>[...n.getElementsByTagNameNS('*',t)],one=(n,t)=>n?all(n,t)[0]||null:null,at=(n,a)=>n?n.getAttribute(a):null,list=(t,k)=>[...one(sty,t).children].filter(x=>x.localName===k),on=n=>!!n&&at(n,'val')!=='0'&&at(n,'val')!=='false';
+  const colNo=s=>[...s].reduce((a,c)=>a*26+c.charCodeAt(0)-64,0),split=r=>{const m=/^\$?([A-Z]+)\$?(\d+)$/.exec(r);return [colNo(m[1]),+m[2]];},name=(c,r)=>{let s='';while(c){s=String.fromCharCode(65+(c-1)%26)+s;c=(c-1-(c-1)%26)/26;}return s+r;};
+  // colours: own value, the file's palette, or a theme colour made lighter or darker
+  const theme=['lt1','dk1','lt2','dk2','accent1','accent2','accent3','accent4','accent5','accent6'].map(k=>{const e=one(th,k).firstElementChild;return at(e,'lastClr')||at(e,'val');}),pal=all(sty,'rgbColor').map(x=>at(x,'rgb').slice(-6));
+  const colour=n=>{if(!n||at(n,'auto'))return null;let h=at(n,'rgb')?at(n,'rgb').slice(-6):at(n,'theme')!=null?theme[+at(n,'theme')]:at(n,'indexed')!=null?(+at(n,'indexed')===64?'000000':+at(n,'indexed')===65?'FFFFFF':pal[+at(n,'indexed')]):null;if(!h)return null;
+    const t=+at(n,'tint')||0;if(t){const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,s=d?d/(1-Math.abs(2*l-1)):0,hue=d?(mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4):0,L2=t<0?l*(1+t):l+(1-l)*t,c=(1-Math.abs(2*L2-1))*s,x=c*(1-Math.abs(hue%2-1)),m=L2-c/2;
+      h=[[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(hue)%6].map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('');}
+    return '#'+h;};
+  const fonts=list('fonts','font').map(f=>({n:at(one(f,'name'),'val')||'Arial',z:+at(one(f,'sz'),'val')||11,b:on(one(f,'b')),c:colour(one(f,'color'))||'#000000'})),fills=list('fills','fill').map(f=>{const p=one(f,'patternFill');return at(p,'patternType')==='solid'?colour(one(p,'fgColor')):null;}),
+    SIDE=['left','top','right','bottom'],borders=list('borders','border').map(b=>SIDE.map(k=>{const e=one(b,k),s=at(e,'style');return s&&s!=='none'?{w:s==='thick'?2.25:s.startsWith('medium')?1.5:s==='hair'?.35:.75,c:colour(one(e,'color'))||'#000000',d:/dash|dot|hair/i.test(s)}:null;})),
+    codes=new Map([[0,'General'],[1,'0'],[2,'0.00'],[3,'#,##0'],[4,'#,##0.00'],[9,'0%'],[10,'0.00%'],[14,'dd/mm/yyyy'],...all(sty,'numFmt').map(x=>[+at(x,'numFmtId'),at(x,'formatCode')])]);
+  const xfs=list('cellXfs','xf').map(x=>{const a=one(x,'alignment');return {f:fonts[+at(x,'fontId')],bg:fills[+at(x,'fillId')],b:borders[+at(x,'borderId')],code:codes.get(+at(x,'numFmtId'))||'General',h:at(a,'horizontal')||'',v:at(a,'vertical')||'bottom',wrap:at(a,'wrapText')==='1',rtl:at(a,'readingOrder')==='2'&&fonts[+at(x,'fontId')].n!=='Arial'};}); // Excel shows ".No" in the company table and "No." in the client's
+  const dxf=list('dxfs','dxf').map(x=>({c:colour(one(one(x,'font')||x,'color')),b:on(one(x,'b')),bg:colour(one(x,'bgColor'))}));
+  // cells
+  const cells=new Map(),rowH=new Map(),hidR=new Set();
+  for(const r of all(sh,'row')){const n=+at(r,'r');if(at(r,'ht'))rowH.set(n,+at(r,'ht'));if(/^(1|true)$/.test(at(r,'hidden')||''))hidR.add(n);
+    for(const c of r.children){const f=one(c,'f'),v=one(c,'v'),t=at(c,'t');cells.set(at(c,'r'),{s:+at(c,'s')||0,f:f?f.textContent:null,v:t==='inlineStr'?all(c,'t').map(x=>x.textContent).join(''):v&&v.textContent!==''?(t==='str'?v.textContent:+v.textContent):null});}}
+  // the sheet's formulas; an error (#DIV/0!, #VALUE!) is thrown and IFERROR catches it
+  const memo=new Map(),toD=n=>new Date(1899,11,30+Math.floor(n)),bad=()=>{throw new Error('#VALUE!');},N=v=>v==null?0:typeof v==='number'?v:typeof v==='boolean'?+v:bad();
+  const get=ref=>{if(memo.has(ref))return memo.get(ref);const c=cells.get(ref);let v=c?c.v:null;if(c&&c.f!=null)v=formula(c.f)();memo.set(ref,v);return v;};
+  function formula(src){const tk=src.match(/"(?:[^"]|"")*"|\$?[A-Z]{1,3}\$?\d+(?![\w(])|[A-Z][A-Z0-9.]*(?=\()|\d+(?:\.\d+)?|<>|<=|>=|[-+*\/^%&=<>(),:]/g)||[];let i=0;const eat=t=>tk[i]===t&&++i,rnd=(x,d)=>{const p=10**d;return Math.sign(x)*Math.round(Math.abs(x)*p+1e-9)/p;};
+    const F={EDATE:a=>xlSerial(edate(toD(N(a[0]())),N(a[1]()))),TODAY:()=>xlSerial(new Date()),DAYS360:a=>days360(toD(N(a[0]())),toD(N(a[1]()))),SUM:a=>a.flatMap(x=>x.range?x.range():[x()]).reduce((s,v)=>s+(typeof v==='number'?v:0),0),IFERROR:a=>{try{return a[0]();}catch(e){return a[1]();}},IF:a=>a[0]()?a[1]():a[2]?a[2]():false,OR:a=>a.some(x=>x()),AND:a=>a.every(x=>x()),ROUND:a=>rnd(N(a[0]()),N(a[1]())),TRUNC:a=>Math.trunc(N(a[0]())),ABS:a=>Math.abs(N(a[0]()))};
+    const atom=()=>{const t=tk[i++];if(t==='('){const e=cmp();eat(')');return e;}if(t==='-'){const e=post();return ()=>-N(e());}if(t==='+')return post();if(t[0]==='"')return ()=>t.slice(1,-1).replace(/""/g,'"');if(/^\d/.test(t))return ()=>+t;
+      if(tk[i]==='('&&/^[A-Z]/.test(t)){if(!F[t])throw new Error('formula '+t);i++;const a=[];while(tk[i]!==')'){a.push(cmp());eat(',');}i++;return ()=>F[t](a);}
+      const ref=t.replace(/\$/g,'');if(eat(':')){const [c1,r1]=split(ref),[c2,r2]=split(tk[i++]),e=()=>bad();e.range=()=>{const o=[];for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)o.push(get(name(c,r)));return o;};return e;}return ()=>get(ref);};
+    const post=()=>{let e=atom();while(eat('%')){const p=e;e=()=>N(p())/100;}return e;};
+    const lv=(next,ops)=>()=>{let e=next();while(ops[tk[i]]){const f=ops[tk[i++]],a=e,b=next();e=()=>f(a(),b());}return e;};
+    const pow=lv(post,{'^':(a,b)=>N(a)**N(b)}),mul=lv(pow,{'*':(a,b)=>N(a)*N(b),'/':(a,b)=>N(b)===0?bad():N(a)/N(b)}),add=lv(mul,{'+':(a,b)=>N(a)+N(b),'-':(a,b)=>N(a)-N(b)}),same=(a,b)=>a==null?b==null||b===''||b===0:b==null?a===''||a===0:a===b;
+    const cmp=lv(add,{'=':same,'<>':(a,b)=>!same(a,b),'<':(a,b)=>N(a)<N(b),'>':(a,b)=>N(a)>N(b),'<=':(a,b)=>N(a)<=N(b),'>=':(a,b)=>N(a)>=N(b)});return cmp();}
+  // number formats: text, whether it is pushed to the right edge ("* "), and the blank kept after it ("_x")
+  const show=(v,code)=>{if(v==null||v==='')return null;if(typeof v!=='number')return {t:String(v)};if(code==='General')return {t:String(+v.toPrecision(10))};
+    if(/yy/.test(code)){const d=toD(v),z=x=>String(x).padStart(2,'0');return {t:z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()};}
+    const S=code.split(';'),sec=v<0&&S.length>1?S[1]:v===0&&S.length>2?S[2]:S[0];let t=v<0&&S.length<2?'-':'',pad='',fill=false;
+    for(const m of sec.matchAll(/_(.)|\*(.)|\\(.)|"([^"]*)"|([#0?][#0?,.]*%?)|(.)/gu)){if(m[1])pad+=t?m[1]:'';else if(m[2])fill=true;else if(m[5]){if(/^\?+$/.test(m[5])){pad+='0'.repeat(m[5].length);continue;}const pc=m[5].endsWith('%'),dec=(m[5].split('.')[1]||'').replace('%','').length;t+=Math.abs(pc?v*100:v).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec,useGrouping:m[5].includes(',')})+(pc?'%':'');}else{const x=m[3]||m[4]||m[6]||'';if(x===' '&&t)pad+=x;else t+=x;}}
+    return {t:t.trimEnd(),fill,pad};};
+  // places, in points; hidden rows and columns take none
+  const area=/\$([A-Z]+)\$(\d+):\$([A-Z]+)\$(\d+)/.exec(all(wb,'definedName').map(x=>x.textContent).join())||[0,'B','2','AB','152'],c1=colNo(area[1]),r1=+area[2],c2=colNo(area[3]),r2=+area[4],fmtP=one(sh,'sheetFormatPr');
+  const base0=fonts[0],digit=Math.round(base0.z*(/calibri/i.test(base0.n)?.507:.556)); // a column's width is counted in digits of the file's default font, in whole points as Excel on a Mac does
+  const wide=c=>{const k=all(sh,'col').find(x=>+at(x,'min')<=c&&+at(x,'max')>=c);if(k&&/^(1|true)$/.test(at(k,'hidden')||''))return 0;const w=k?+at(k,'width'):+at(fmtP,'defaultColWidth')||9.14;return w*digit;};
+  const X=[0],Y=[0];for(let c=c1;c<=c2;c++)X.push(X[X.length-1]+wide(c));for(let r=r1;r<=r2;r++)Y.push(Y[Y.length-1]+(hidR.has(r)?0:rowH.get(r)||+at(fmtP,'defaultRowHeight')||15));
+  const xx=c=>X[Math.min(X.length-1,Math.max(0,c-c1))],yy=r=>Y[Math.min(Y.length-1,Math.max(0,r-r1))],W=X[X.length-1],H=Y[Y.length-1],q=n=>+n.toFixed(2);
+  const span=new Map(),inside=new Set(),rim=new Map(); // rim: which sides of a cell are on the outside of its merged block
+  for(const m of all(sh,'mergeCell')){const [a,b]=at(m,'ref').split(':'),[ca,ra]=split(a),[cb,rb]=split(b);span.set(a,[cb,rb]);for(let r=ra;r<=rb;r++)for(let c=ca;c<=cb;c++){if(c!==ca||r!==ra)inside.add(name(c,r));rim.set(name(c,r),[c===ca,r===ra,c===cb,r===rb]);}}
+  const rules=new Map();for(const cf of all(sh,'conditionalFormatting'))for(const ref of at(cf,'sqref').split(' '))rules.set(ref,all(cf,'cfRule').sort((a,b)=>at(a,'priority')-at(b,'priority')));
+  const hit=(k,v)=>{const y=at(k,'type'),o=at(k,'operator');if(y==='containsText')return String(v??'').toLowerCase().includes(at(k,'text').toLowerCase());if(y==='cellIs'){const z=+one(k,'formula').textContent;return o==='equal'?(v??0)===z:o==='notEqual'?(v??0)!==z:false;}return false;};
+  const ctx=document.createElement('canvas').getContext('2d'),face=n=>/calibri/i.test(n)?'Calibri,Carlito,Arial,sans-serif':'Arial,Helvetica,"Liberation Sans",sans-serif',size=(t,f,z)=>{ctx.font=(f.b?'bold ':'')+z+'px '+face(f.n);return ctx.measureText(t).width;};
+  let back='',text='';const line=new Map(),put=(k,b)=>{const o=line.get(k);if(b&&(!o||b.w>o.w))line.set(k,b);};
+  for(let r=r1;r<=r2;r++){if(hidR.has(r))continue;for(let c=c1;c<=c2;c++){if(!wide(c))continue;const ref=name(c,r),cell=cells.get(ref);if(!cell)continue;const st=xfs[cell.s];
+    const [bl,bt,br,bb]=st.b.map((b,k)=>!rim.has(ref)||rim.get(ref)[k]?b:null);put(`v${q(xx(c))},${q(yy(r))},${q(yy(r+1))}`,bl);put(`v${q(xx(c+1))},${q(yy(r))},${q(yy(r+1))}`,br);put(`h${q(yy(r))},${q(xx(c))},${q(xx(c+1))}`,bt);put(`h${q(yy(r+1))},${q(xx(c))},${q(xx(c+1))}`,bb);
+    if(inside.has(ref))continue;const [ce,re]=span.get(ref)||[c,r],x0=xx(c),x1=xx(ce+1),y0=yy(r),y1=yy(re+1);
+    let v;try{v=get(ref);}catch(e){v=e.message;}
+    const rule=(rules.get(ref)||[]).find(k=>hit(k,v)),d=rule?dxf[+at(rule,'dxfId')]:{},bg=d.bg||st.bg,f=d.b?{...st.f,b:true}:st.f;
+    if(bg&&bg.toUpperCase()!=='#FFFFFF')back+=`<rect x="${q(x0)}" y="${q(y0)}" width="${q(x1-x0)}" height="${q(y1-y0)}" fill="${bg}"/>`;
+    const s=show(v,st.code);if(!s||!s.t)continue;const isN=typeof v==='number',room=x1-x0-4,pad=s.fill?size(s.pad||'',f,f.z):0;let z=f.z,rows=[s.t];
+    if(st.wrap&&!isN&&size(s.t,f,z)>room){rows=[];for(const w of s.t.split(' ')){const l=rows[rows.length-1];if(l!=null&&size(l+' '+w,f,z)<=room)rows[rows.length-1]=l+' '+w;else rows.push(w);}}
+    const most=Math.max(...rows.map(l=>size(l,f,z)))+pad;if(most>room&&(isN||span.has(ref)||st.h==='center'))z=Math.max(3,z*room/most); // Excel would show #### or cut it
+    const h=s.fill?'right':st.h||(isN?'right':'left'),tx=h==='center'?(x0+x1)/2:h==='right'?x1-2-pad*z/f.z:x0+2,lh=z*1.18,hh=lh*rows.length,ty=st.v==='center'?(y0+y1-hh)/2:st.v==='top'?y0+1:y1-hh-1;
+    rows.forEach((l,k)=>{text+=`<text data-c="${ref}" x="${q(tx)}" y="${q(ty+lh*k+lh*.8)}" font-size="${q(z)}" font-family='${face(f.n)}'${f.b?' font-weight="700"':''} fill="${d.c||f.c}" text-anchor="${h==='center'?'middle':(h==='right')!==(st.rtl&&!isN)?'end':'start'}"${st.rtl&&!isN?' direction="rtl"':''}>${xmlEsc(l)}</text>`;});}}
+  const paths=new Map();for(const [k,b] of line){const [p,a,z]=k.slice(1).split(','),key=b.w+'|'+b.c+'|'+b.d;paths.set(key,(paths.get(key)||'')+(k[0]==='v'?`M${p} ${a}V${z}`:`M${a} ${p}H${z}`));}
+  const edges=[...paths].sort((a,b)=>parseFloat(a[0])-parseFloat(b[0])).map(([k,p])=>{const [w,c,d]=k.split('|');return `<path d="${p}" stroke="${c}" stroke-width="${w}" fill="none"${d==='true'?' stroke-dasharray="1.5 1.5"':' stroke-linecap="square"'}/>`;}).join('');
+  let pics='';const dr=zip.file('xl/drawings/drawing1.xml'),rl=zip.file('xl/drawings/_rels/drawing1.xml.rels');
+  if(dr&&rl){const D=await read('xl/drawings/drawing1.xml'),R=await read('xl/drawings/_rels/drawing1.xml.rels');for(const a of all(D,'oneCellAnchor')){const id=one(a,'blip').getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed'),t=all(R,'Relationship').find(x=>at(x,'Id')===id),p=at(t,'Target').replace(/^\//,'').replace(/^\.\.\//,'xl/'),g=k=>+one(a,k).textContent,e=[...a.children].find(x=>x.localName==='ext');
+    pics+=`<image x="${q(xx(g('col')+1)+g('colOff')/12700)}" y="${q(yy(g('row')+1)+g('rowOff')/12700)}" width="${q(at(e,'cx')/12700)}" height="${q(at(e,'cy')/12700)}" preserveAspectRatio="none" href="data:image/png;base64,${await zip.file(p).async('base64')}"/>`;}}
+  return `<div class="xs" dir="ltr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${q(W+2)} ${q(H+2)}" preserveAspectRatio="xMidYMin meet">${back}${edges}${pics}${text}</svg></div>`;}
 {const st=document.createElement('style');st.textContent='@media print{'+P_CSS.replace('html,body{','html.canprint,html.canprint body{').replace('#printDoc{display:block','html.canprint #printDoc{display:block')+'html.canprint .wrap{display:none!important}}';document.head.appendChild(st);}
 {const im=new Image();im.src=LOGO;} // decoded early, so it is ready when the print window opens
 // prHtml = the sheet a button asked for. Safari and iPhone lay the page out more than once for one print, so it stays the same
 // sheet until the person touches the page again; printing from the browser's own menu gives the client schedule.
 let prHtml=null,prTimer=0;
-const prEnd=()=>{if(prHtml===null&&!$('printDoc').firstChild)return;prHtml=null;document.documentElement.classList.remove('canprint');$('printDoc').innerHTML='';document.title=T('title');};
+// the sheet prints as Excel does it: one A4 page on its side, with the sheet's own margins
+const AP_PAGE='@page{size:A4 landscape;margin:7.6mm 6.35mm}',pgCss=document.head.appendChild(document.createElement('style'));
+const prEnd=()=>{if(prHtml===null&&!$('printDoc').firstChild)return;prHtml=null;pgCss.textContent='';document.documentElement.classList.remove('canprint');$('printDoc').innerHTML='';document.title=T('title');};
 ['pointerdown','keydown','input'].forEach(ev=>document.addEventListener(ev,prEnd,true));
 addEventListener('beforeprint',()=>{const h=prHtml!==null?prHtml:last&&!last.badK&&last.dl?printBody():'';document.documentElement.classList.toggle('canprint',!!h);$('printDoc').innerHTML=h;});
 async function printSchedule(kind){const msg=$('xlMsg'),ap=kind==='ap';msg.textContent='';
   if(!last){msg.textContent=T('prWait');return;}
   if(last.badK){msg.textContent=T('prFix');return;}
   if(ap&&last.badC){msg.textContent=T('apFixC');return;}
-  if(ap){const most=Math.max(...[last.C,last.K].map(S=>S.rows.filter(x=>Math.round(x.amt)>0).length));if(most>144){msg.textContent=T('apLong',most);return;}}
+  if(ap){if(!(last.area>0)){msg.textContent=T('xlArea');return;}const most=Math.max(last.C.rows.length,last.K.rows.length);if(most>125){msg.textContent=T('apLong',most);return;}}
   else if(!last.dl){msg.textContent=T('prNeedDlv');$('dlvD').focus();return;} // the maintenance date is worked out from it
   const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
   const name=[clean($('clientName').value),clean($('unitLoc').value),T(ap?'apFile':'pFile'),offers.length>1?T('offerN',offers[cur].no):''].filter(Boolean).join(' - ');
-  const body=ap?approvalBody():printBody();
+  let body;
+  if(ap){msg.textContent=T('apWorking');
+    try{if(document.fonts)await Promise.all(['14px Carlito','700 14px Carlito'].map(f=>document.fonts.load(f)));body=await sheetPicture(await filledSheet());}
+    catch(e){xlTpl=null;msg.textContent=T('apErr');return;}
+    msg.textContent='';}
+  else body=printBody();
   // the short wait lets the browser take the new title, which is the name it gives a saved PDF
-  if(!(window.claude&&claude.use)){document.title=name;clearTimeout(prTimer);prTimer=setTimeout(()=>{prHtml=body;document.title=name;window.print();},150);return;}
+  if(!(window.claude&&claude.use)){document.title=name;clearTimeout(prTimer);prTimer=setTimeout(()=>{prHtml=body;pgCss.textContent=ap?'@media print{'+AP_PAGE+'}':'';document.title=name;window.print();},150);return;}
   // Claude's viewer does not let a page print: hand over the same sheet as a file that prints when it is opened
   xlDl=xlDl||claude.use('downloads').then(d=>d||null);const dl=await xlDl;
   if(!dl){xlDl=null;msg.textContent=T('xlNA');return;}
-  const html='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+xmlEsc(name)+'</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@700&display=swap"><style>'+P_CSS+'\n@media screen{#printDoc{max-width:190mm;margin:0 auto;padding:10mm 4mm}}</style></head><body><div id="printDoc">'+body+'</div><script>addEventListener("load",function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){print();});});<\/script></body></html>';
+  const html='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+xmlEsc(name)+'</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@700&family=Carlito:wght@400;700&display=swap"><style>'+P_CSS+(ap?'\n'+AP_PAGE:'')+'\n@media screen{#printDoc{max-width:'+(ap?290:190)+'mm;margin:0 auto;padding:10mm 4mm}}</style></head><body><div id="printDoc">'+body+'</div><script>addEventListener("load",function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){print();});});<\/script></body></html>';
   try{await dl.save({filename:name+'.html',data:html});msg.textContent=T(ap?'apSaved':'prSaved');}
   catch(e){const c=e&&e.code;msg.textContent=c==='declined'?'':c==='rate_limited'||c==='bad_request'?T('xlErr'):T('xlNA');}}
 $('prBtn').onclick=()=>printSchedule();$('apBtn').onclick=()=>printSchedule('ap');
