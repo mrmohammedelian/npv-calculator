@@ -123,6 +123,26 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .note.bad{background:var(--bad-soft);color:var(--bad)}
 .note.ok{background:var(--good-soft);color:var(--good)}
 
+/* offers of the same client */
+.otabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.otabs button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.otabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.otabs button.add{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.otabs button.del{border-color:transparent;background:none;color:var(--muted);margin-inline-start:auto}
+.otabs button.del:hover{color:var(--bad)}
+.cmp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:10px;min-width:0}
+.cmp .scr{overflow-x:auto}
+.cmp table{min-width:0}
+.cmp th,.cmp td{position:static;background:none;font-size:.86rem;color:var(--fg);vertical-align:top}
+.cmp tbody th{font-weight:400;color:var(--muted);font-size:.8rem}
+.cmp td small{color:var(--muted)}
+.cmp .on{background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+.cmp thead button{font:inherit;font-weight:600;border:0;background:none;color:var(--accent);padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cmp .ok{color:var(--good);font-weight:600}.cmp .no{color:var(--bad);font-weight:600}.cmp .chk{color:var(--warn);font-weight:600}
+.cmp .best{display:inline-block;margin-top:3px;font-size:.74rem;padding:1px 8px;border-radius:999px;background:var(--good-soft);color:var(--good)}
+.xlbox .btns{display:flex;flex-wrap:wrap;gap:6px}
+#printDoc{display:none}
+
 /* results */
 .results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .results>div{background:var(--surface);padding:14px 16px;display:grid;gap:4px;align-content:start;min-width:0}
@@ -211,7 +231,7 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
       <label for="baseDate"><span data-t="baseDate">تاريخ الحساب</span><input autocomplete="off" id="baseDate" type="date"></label>
       <div class="field" role="group" aria-labelledby="dlvL" style="font-size:.78rem;color:var(--muted);gap:2px"><span id="dlvL" data-t="dlv"></span>
         <div class="dual"><label for="dlvM" class="sub"><span data-t="dlvMonths"></span><input id="dlvM" type="text" inputmode="decimal" autocomplete="off" data-num min="0" step="1" data-tp="monthsPh"></label><span class="orsep" data-t="orWord"></span><label for="dlvD" class="sub"><span data-t="dlvOrDate"></span><input autocomplete="off" id="dlvD" type="date" data-ta="dlv"></label></div>
-        <div class="xlbox"><button type="button" class="xlbtn" id="xlBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="xlBtn"></span></button><span id="xlMsg" role="status"></span></div></div>
+        <div class="xlbox"><div class="btns"><button type="button" class="xlbtn" id="xlBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="xlBtn"></span></button><button type="button" class="xlbtn" id="prBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H2.5V6h11v5.5h-2M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-t="prBtn"></span></button></div><span id="xlMsg" role="status"></span></div></div>
     </div>
   </header>
 
@@ -284,6 +304,7 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
           <button type="button" id="modeCu" aria-pressed="false" data-t="modeCu"></button>
         </div>
       </div>
+      <div class="otabs" id="oTabs" role="group" data-ta="offersL"></div>
       <div class="fields">
         <label class="field span2" for="kPrice"><span data-t="kPrice"></span><input id="kPrice" type="text" inputmode="decimal" autocomplete="off" data-num data-money step="1000" value="5400000"></label>
         <div class="field span2 orpair tri" id="kDpBox"><label for="kDp" class="sub2"><span data-t="dpAmtL"></span><input id="kDp" type="text" inputmode="decimal" autocomplete="off" data-num data-money step="1000" value="3000000"></label><span class="orsep" data-t="orWord"></span><label for="kDpPctIn" class="sub2"><span data-t="dpPctL"></span><span class="pctwrap"><input id="kDpPctIn" type="text" inputmode="decimal" autocomplete="off" data-num step="1" value=""></span></label><label for="kRestYN" class="sub2" id="kYNF"><span data-t="restQ"></span><select autocomplete="off" id="kRestYN"><option value="no" data-t="noW"></option><option value="yes" data-t="yesW"></option></select></label></div>
@@ -339,6 +360,8 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
     </section>
   </div>
 
+  <section class="cmp" id="cmpBox" aria-labelledby="cmpH" hidden><h2 id="cmpH" data-t="cmpH"></h2><div class="scr" id="cmpT"></div></section>
+
   <section class="results" data-ta="resultsAria">
     <div><span data-t="pvC"></span><b class="ltr" id="pvC">—</b><small id="pvCs">—</small></div>
     <div><span data-t="pvK"></span><b class="ltr" id="pvK">—</b><small id="pvKs">—</small></div>
@@ -388,6 +411,8 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
   </section>
 </div>
 
+<div id="printDoc"></div>
+
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -395,7 +420,9 @@ const fmt=(n,d=0)=>isFinite(n)?Number(n).toLocaleString('en-US',{minimumFraction
 const sgn=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
 const pct=(n,d=1)=>isFinite(n)?(n<0?'−':'')+Math.abs(n).toFixed(d)+'%':'—';
 const num=x=>parseFloat(String(x).replace(/,/g,''));
-const val=id=>{const v=num($(id).value);return isFinite(v)?v:0};
+let peek=null; // box values of another offer while it is being worked out
+const raw=id=>peek&&id in peek?peek[id]:$(id).value;
+const val=id=>{const v=num(raw(id));return isFinite(v)?v:0};
 
 /* ---------- number boxes: accept Arabic-Indic digits, show Latin ---------- */
 const AR_DIG='٠١٢٣٤٥٦٧٨٩', FA_DIG='۰۱۲۳۴۵۶۷۸۹';
@@ -441,6 +468,9 @@ ar:{
  splitOk:o=>'مقدم الشركة '+o.c+'%: العميل بيدفع '+o.k+'% دلوقتي، والمتبقي '+o.p+'% ('+o.d+') على أول '+(o.s===1?'قسط':o.s+' أقساط')+'. '+(o.s===1?'القسط ده بيزيد ':'كل قسط فيهم بيزيد ')+o.x+' ويبقى '+o.q+'.',
  splitDiff:(t,c,less)=>' المدفوع والمتبقي مع بعض '+t+'%، '+(less?'أقل':'أكتر')+' من مقدم الشركة ('+c+'%).',
  splitNone:(k,c)=>'مفيش متبقي: العميل بيدفع '+k+'%، ومقدم الشركة '+c+'%.',splitNeedN:'اكتب المتبقي هيتقسم على أول كام قسط. لحد ما تكتبه، المبلغ ده داخل في الأقساط العادية.',splitNoInst:'مفيش أقساط يتقسم عليها المتبقي. اكتب مدة السداد أو عدد الأقساط تحت.',
+ offersL:'عروض العميل',offerN:n=>'عرض '+n,addOffer:'+ عرض جديد',delOffer:'حذف العرض',undoDel:n=>'رجّع عرض '+n,cmpH:'مقارنة العروض',cmpPrice:'السعر',cmpRest:'باقي المقدم',cmpRestV:(a,n)=>a+' على أول '+n,cmpInst:'الأقساط',cmpLast:'آخر قسط',cmpDlv:'المحصّل لحد الاستلام',cmpPv:'القيمة الحالية',cmpDiff:'الفرق عن نظام الشركة',cmpRes:'النتيجة',cmpBest:'الأفضل للشركة',
+ prBtn:'طباعة جدول السداد',prWait:'اكتب سعر الوحدة للشركة والعميل الأول.',prFix:'مجموع دفعات العميل مش بيساوي سعر الوحدة. ظبطه الأول وبعدين اطبع.',prSaved:'الورقة نزلت. افتحها وهتطبع لوحدها.',prNoDlv:'تاريخ الصيانة مش مكتوب في الورقة عشان مفيش موعد استلام.',
+ pTitle:'جدول السداد',pClient:'اسم العميل',pUnit:'الوحدة',pArea:'المساحة',pPrice:'سعر الوحدة',pM2:'سعر المتر',pDlv:'موعد الاستلام',pDp:'المقدم',pInst:'الأقساط',pInstV:(n,f)=>n+' قسط'+(f?' '+f:''),pDate:'التاريخ',pCur:'ج.م',pSqm:'م²',pH:['م','البيان','تاريخ الاستحقاق','المبلغ (ج.م)','النسبة'],pRowDp:'المقدم',pRowPay:'دفعة',pRowInst:n=>'قسط '+n,pRowMnt:'وديعة الصيانة (10%)',pMntWhen:'قبل الاستلام بـ 6 شهور',pTot:'إجمالي سعر الوحدة',pMnt:'وديعة الصيانة',pAll:'الإجمالي شامل الصيانة',pSigC:'توقيع العميل',pSigM:'توقيع الإدارة',pSName:'الاسم',pSSig:'التوقيع',pSDate:'التاريخ',pFile:'جدول السداد',
  vCheck:'راجع الأرقام',vCheckSub:(c,k)=>'مجموع الدفعات مش بيساوي سعر الوحدة في '+(c&&k?'نظام الشركة وعرض العميل':c?'نظام الشركة':'عرض العميل')+'. ظبطه الأول عشان النتيجة تبقى صح.',
  countAuto:(n,y)=>'محسوبة على '+n+' قسط، زي مدة نظام الشركة ('+y+' سنين). لو عرض العميل مختلف، اكتب السنين أو العدد.',
  splitCap:(a,n)=>' كتبت '+a+' قسط، والعرض فيه '+n+' بس.',
@@ -487,6 +517,9 @@ en:{
  splitOk:o=>'Company down payment '+o.c+'%: the client pays '+o.k+'% now, and the remaining '+o.p+'% ('+o.d+') goes over the first '+(o.s===1?'installment':o.s+' installments')+'. '+(o.s===1?'It':'Each')+' goes up by '+o.x+' to '+o.q+'.',
  splitDiff:(t,c,less)=>' Paid now plus the rest is '+t+'%, '+(less?'less':'more')+' than the company down payment ('+c+'%).',
  splitNone:(k,c)=>'Nothing left to split: the client pays '+k+'% and the company down payment is '+c+'%.',splitNeedN:'Enter how many of the first installments share the rest. Until then this amount stays in the regular installments.',splitNoInst:'There are no installments to split over. Enter the payment term or the number of installments below.',
+ offersL:'Client offers',offerN:n=>'Offer '+n,addOffer:'+ New offer',delOffer:'Delete offer',undoDel:n=>'Restore offer '+n,cmpH:'Compare offers',cmpPrice:'Price',cmpRest:'Rest of down payment',cmpRestV:(a,n)=>a+' over the first '+n,cmpInst:'Installments',cmpLast:'Last installment',cmpDlv:'Collected by delivery',cmpPv:'Present value',cmpDiff:'Difference from company plan',cmpRes:'Result',cmpBest:'Best for the company',
+ prBtn:'Print schedule',prWait:'Enter the company and client unit prices first.',prFix:'The client payments do not add up to the unit price. Fix this, then print.',prSaved:'File downloaded. Open it and it prints itself.',prNoDlv:'The maintenance date is not printed because there is no delivery date.',
+ pTitle:'Payment Schedule',pClient:'Client name',pUnit:'Unit',pArea:'Area',pPrice:'Unit price',pM2:'Price per m²',pDlv:'Delivery date',pDp:'Down payment',pInst:'Installments',pInstV:(n,f)=>n+(f?' '+f.toLowerCase():''),pDate:'Date',pCur:'EGP',pSqm:'m²',pH:['#','Description','Due date','Amount (EGP)','Percent'],pRowDp:'Down payment',pRowPay:'Lump payment',pRowInst:n=>'Installment '+n,pRowMnt:'Maintenance deposit (10%)',pMntWhen:'6 months before delivery',pTot:'Total unit price',pMnt:'Maintenance deposit',pAll:'Total including maintenance',pSigC:'Client signature',pSigM:'Management signature',pSName:'Name',pSSig:'Signature',pSDate:'Date',pFile:'Payment Schedule',
  vCheck:'Check the numbers',vCheckSub:(c,k)=>'The payments do not add up to the unit price in the '+(c&&k?'company plan and the client offer':c?'company plan':'client offer')+'. Fix this first to get a valid result.',
  countAuto:(n,y)=>'Using '+n+' installments, the same term as the company plan ('+y+' years). If the client offer is different, type the years or the number.',
  splitCap:(a,n)=>' You entered '+a+', but the offer has only '+n+' installments.',
@@ -580,7 +613,7 @@ const companyDpShare=()=>cDpMode==='amt'?(val('cPrice')>0?val('cDp')/val('cPrice
 const restOf=(P,dp)=>restMode==='pct'?P*val('kRestPct')/100:restMode==='amt'?val('kRest'):Math.max(0,P*companyDpShare()-dp);
 // there is a rest to split only while the client pays a smaller share than the company down payment; otherwise the question is hidden and off
 const hasRest=()=>{const P=val('kPrice'),c=companyDpShare();return P>0?P*c-val('kDp')>=1:c>(dpMode==='pct'?val('kDpPctIn')/100:0);};
-const splitKind=()=>hasRest()&&$('kRestYN').value==='yes'?$('kSplit').value:'off';
+const splitKind=()=>hasRest()&&raw('kRestYN')==='yes'?raw('kSplit'):'off';
 function splitInfo(P,dp,n,f){
   const kind=splitKind(),off=why=>({def:0,s:0,x:0,why});
   if(kind==='off')return off('');
@@ -594,13 +627,13 @@ function splitInfo(P,dp,n,f){
 // installments of the client offer: what is typed, or, while the box is empty, as many as fit in the company plan's term
 const termOf=(y,f)=>Math.max(0,Math.round(y*12/f)),termCount=f=>Math.min(MAXN,termOf(companyYears(),f));
 function clientEqualRows(){
-  const P=val('kPrice'),dp=val('kDp'),f=+$('kFreq').value;
+  const P=val('kPrice'),dp=val('kDp'),f=+raw('kFreq');
   const b0=base();const pays=payments.filter(p=>itemAmt(p,P)).map(p=>({m:p.date?monthsOf(b0,parseD(p.date)):Math.max(0,Math.round(p.m)),due:itemDue(b0,p),amt:itemAmt(p,P),pct:p.pct,pay:true,date:p.date}));
   const paySum=pays.reduce((s,p)=>s+p.amt,0), auto=termMode==='auto'&&P-dp-paySum>=1,
     n=auto?termCount(f):termMode==='auto'?0:Math.min(MAXN,Math.max(0,Math.round(val('kCount')))), sp=splitInfo(P,dp,n,f), rem=P-dp-sp.def-paySum;
   const inst=n>0?rem/n:0;const rows=[];
   // same choice as the company plan: standard, on the handover date, or a picked first date
-  const sv=$('kStart').value,anchor=sv==='dlv'?delivery:sv==='own'?kFirst:null;
+  const sv=raw('kStart'),anchor=sv==='dlv'?delivery:sv==='own'?kFirst:null;
   if(anchor){const d0=itemDue(b0,anchor),m0=anchor.date?monthsOf(b0,d0):anchor.m;
     for(let i=1;i<=n;i++) rows.push({m:m0+(i-1)*f,due:edate(d0,(i-1)*f),amt:inst});}
   else for(let i=1;i<=n;i++) rows.push({m:i*f,amt:inst});
@@ -667,6 +700,48 @@ function setMode(m,keep){
   calc();
 }
 
+// ---------- offers: the client panel holds one at a time (the open one); the company plan is shared by all ----------
+const K_IDS=['kPrice','kDp','kDpPctIn','kRestYN','kSplit','kSpN','kRest','kRestPct','kYears','kCount','kFreq','kStart'],MAXO=6;
+let offers=[],cur=0,removed=null;
+const readOffer=()=>({no:offers[cur]?offers[cur].no:1,v:Object.fromEntries(K_IDS.map(i=>[i,$(i).value])),mode,custom,payments,dpMode,restMode,termMode,kFirst,customAuto});
+function putVars(o){mode=o.mode;custom=o.custom;payments=o.payments;dpMode=o.dpMode;restMode=o.restMode;termMode=o.termMode;kFirst=o.kFirst;customAuto=o.customAuto;}
+function withOffer(o,fn){const keep=readOffer();putVars(o);peek=o.v;
+  try{if(mode==='cu')followEqual();const res=fn();o.custom=custom;o.customAuto=customAuto;return res;}finally{peek=null;putVars(keep);}}
+function showOffer(i){cur=i;const o=offers[i];K_IDS.forEach(k=>$(k).value=o.v[k]);putVars(o);syncFirst();setMode(mode,true);}
+function openOffer(i){if(i===cur||!offers[i])return;offers[cur]=readOffer();removed=null;showOffer(i);}
+// a new offer starts as a copy of the open one, so only what differs is typed
+function addOffer(){if(offers.length>=MAXO)return;offers[cur]=readOffer();removed=null;const o=JSON.parse(JSON.stringify(offers[cur]));o.no=Math.max(...offers.map(x=>x.no))+1;offers.push(o);showOffer(offers.length-1);$('kPrice').focus();}
+function delOffer(){if(offers.length<2)return;offers[cur]=readOffer();removed={o:offers[cur],i:cur};offers.splice(cur,1);showOffer(Math.min(cur,offers.length-1));}
+function undoDel(){if(!removed)return;const {o,i}=removed;offers[cur]=readOffer();removed=null;offers.splice(i,0,o);showOffer(i);}
+let tabsHtml='';
+function renderTabs(){const n=Math.max(1,offers.length);
+  const h=(offers.length?offers:[{no:1}]).map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${i===cur}">${T('offerN',+o.no)}</button>`).join('')
+    +(n<MAXO?`<button type="button" class="add" data-o="add">${T('addOffer')}</button>`:'')
+    +(removed?`<button type="button" class="del" data-o="undo">${T('undoDel',+removed.o.no)}</button>`:n>1?`<button type="button" class="del" data-o="del">${T('delOffer')}</button>`:'');
+  if(h!==tabsHtml){tabsHtml=h;$('oTabs').innerHTML=h;}}
+const isOff=S=>S.rem<-0.5||(S.n===0&&Math.abs(S.rem)>=1);
+function renderCompare(){const box=$('cmpBox');
+  if(offers.length<2||!(val('cPrice')>0)){box.hidden=true;$('cmpT').innerHTML='';return;}
+  const b=base(),r=val('rate')/100,t=parseFloat($('target').value)/100,C=companySched(),pvC=pvOf(C.rows,b,r),badC=isOff(C),dD=delivery?itemDue(b,delivery):null;
+  const lastD=S=>S.rows.length>1?L(fmtDate(S.rows.slice(1).reduce((p,x)=>x.fx.due>p.fx.due?x:p).fx.due)):T('cash');
+  const got=S=>S.rows.reduce((q,x)=>q+(x.fx.due<=dD?x.amt:0),0)/S.P*100;
+  const list=offers.map(o=>withOffer(o,()=>{const K=clientSched();if(!(K.P>0))return null;const pv=pvOf(K.rows,b,r),tot=K.rows.reduce((q,x)=>q+x.amt,0),d=pv-pvC;
+    return {K,pv,d,p:d/K.P*100,eq:mode==='eq',bad:badC||(mode==='eq'?isOff(K):Math.abs(K.P-tot)>=1),ok:d>=0||-d/K.P<=t+1e-11};}));
+  const good=list.filter(x=>x&&!x.bad),best=good.length>1?Math.max(...good.map(x=>x.d)):NaN,one=good.filter(x=>Math.abs(x.d-best)<1).length===1;
+  const L=x=>`<span class="ltr">${x}</span>`,pc=(a,P)=>L(fmt(a))+` <small class="ltr">(${(a/P*100).toFixed(1)}%)</small>`;
+  const row=(k,c,f)=>`<tr><th scope="row">${T(k)}</th><td>${c}</td>${list.map((x,i)=>`<td class="${i===cur?'on':''}">${x?f(x):'—'}</td>`).join('')}</tr>`;
+  const some=f=>list.some(x=>x&&f(x));
+  const h=`<table><thead><tr><th></th><th scope="col">${T('compH')}</th>${offers.map((o,i)=>`<th scope="col" class="${i===cur?'on':''}">${i===cur?T('offerN',+o.no):`<button type="button" data-o="${i}">${T('offerN',+o.no)}</button>`}</th>`).join('')}</tr></thead><tbody>`
+    +row('cmpPrice',L(fmt(C.P)),x=>L(fmt(x.K.P)))+row('dp',pc(C.dp,C.P),x=>pc(x.K.dp,x.K.P))
+    +(some(x=>x.K.sp.s)?row('cmpRest','—',x=>x.K.sp.s?T('cmpRestV',L(fmt(x.K.sp.def)),x.K.sp.s):'—'):'')
+    +(C.paySum||some(x=>x.eq&&x.K.paySum)?row('paysSum',C.paySum?pc(C.paySum,C.P):'—',x=>x.eq&&x.K.paySum?pc(x.K.paySum,x.K.P):'—'):'')
+    +row('cmpInst',C.n?L(fmt(C.inst)+' × '+C.n):'—',x=>x.eq?(x.K.n?L(fmt(x.K.inst)+' × '+x.K.n):'—'):T('nInst',x.K.rows.length-1))
+    +row('cmpLast',lastD(C),x=>lastD(x.K))+(dD?row('cmpDlv',L(got(C).toFixed(1)+'%'),x=>L(got(x.K).toFixed(1)+'%')):'')
+    +row('cmpPv',L(fmt(pvC)),x=>L(fmt(x.pv)))+row('cmpDiff','—',x=>x.bad?'—':L(sgn(x.d))+` <small class="ltr">(${pct(x.p,2)})</small>`)
+    +row('cmpRes','—',x=>x.bad?`<span class="chk">${T('vCheck')}</span>`:`<span class="${x.ok?'ok':'no'}">${x.ok?T('accepted'):T('outside')}</span>${one&&Math.abs(x.d-best)<1?`<br><span class="best">${T('cmpBest')}</span>`:''}`)
+    +'</tbody></table>';
+  box.hidden=false;if($('cmpT').innerHTML!==h)$('cmpT').innerHTML=h;}
+
 function payNote(el,S,show,noInstKey){
   if(!show){el.hidden=true;return;}
   el.hidden=false;
@@ -702,7 +777,7 @@ function calc(){
     $('sugBody').innerHTML=`<div class="sitem"><span>${T('sugWait')}</span></div>`;
     $('tbody').innerHTML=`<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px">${T('ledWait')}</td></tr>`;
     $('tfoot').innerHTML='';$('ledInfo').textContent='—';
-    last=null;save();return;
+    last=null;save();renderTabs();renderCompare();return;
   }
   const b=base(),r=val('rate')/100,area=val('area')>0?val('area'):NaN; // no area: only the price per m² is left out
   const C=companySched(),K=clientSched();
@@ -756,7 +831,7 @@ function calc(){
   // verdict
   const lossPct=diff<0?-diffPct:0;
   // a plan whose payments do not add up to its price has no valid result: say so instead of accepted / not accepted
-  const off=S=>S.rem<-0.5||(S.n===0&&Math.abs(S.rem)>=1),badC=off(C),badK=mode==='eq'?off(K):Math.abs(K.P-totK)>=1,unbal=badC||badK;
+  const badC=isOff(C),badK=mode==='eq'?isOff(K):Math.abs(K.P-totK)>=1,unbal=badC||badK;
   let st,lk;
   if(unbal){st='warn';lk='vCheck';}
   else if(diff>=0){st='good';lk='profit';}
@@ -837,8 +912,8 @@ function calc(){
   $('tfoot').innerHTML=`<td colspan="3">${T('total')}</td><td>${fmt(C.rows.reduce((s,x)=>s+x.amt,0))}</td><td>${fmt(pvC)}</td><td class="c">${fmt(totK)}</td><td class="c">${fmt(pvK)}</td><td></td><td>${sgn(diff)} PV</td>`;
   $('ledInfo').textContent=T('ledInfo',C.rows.length-1,K.rows.length-1);
 
-  last={C,K,pvC,pvK,diff,diffPct,lk,beP,beM2,kM2,area,b,dl};
-  save();
+  last={C,K,pvC,pvK,diff,diffPct,lk,beP,beM2,kM2,area,b,dl,badK};
+  save();renderTabs();renderCompare();
 }
 
 function summary(){
@@ -854,7 +929,7 @@ ${T('sDp')} ${fmt(L.C.dp)}
 ${payLines(L.C.pays)}${L.C.n?T('sInst',L.C.n,fq[$('cFreq').value],fmt(L.C.inst)):''}
 ${T('sPv')}: ${fmt(L.pvC)}
 
-${T('sOffer')}: ${fmt(L.K.P)} (${T('sPerM2')} ${fmt(L.kM2)})
+${offers.length>1?T('offerN',offers[cur].no):T('sOffer')}: ${fmt(L.K.P)} (${T('sPerM2')} ${fmt(L.kM2)})
 ${T('sDp')} ${fmt(val('kDp'))}${L.K.sp.s?`\n${T('sRest',fmt(L.K.sp.def),L.K.sp.s,fmt(L.K.inst+L.K.sp.x))}`:''}
 ${kLine}
 ${T('sPv')}: ${fmt(L.pvK)}
@@ -888,7 +963,7 @@ function syncDp(){const P=val('kPrice'),pIn=$('kDpPctIn');
   else pIn.value=(P>0&&$('kDp').value!=='')?String(Math.round(val('kDp')/P*10000)/100):'';}
 const todayStr=()=>isoD(new Date());
 let savedAs=''; // what this tab saved last
-function save(){try{const o={mode,custom,payments,cPayments,lang,langV:2,delivery,dpMode,cDpMode,restMode,termMode,cTermMode,cFirst,kFirst,customAuto,freqV:2,baseDate:$('baseDate').value,savedOn:todayStr()};IDS.forEach(i=>o[i]=$(i).value);savedAs=JSON.stringify(o);localStorage.setItem(STORE,savedAs);}catch(e){}}
+function save(){offers[cur]=readOffer();try{const o={offers,cur,mode,custom,payments,cPayments,lang,langV:2,delivery,dpMode,cDpMode,restMode,termMode,cTermMode,cFirst,kFirst,customAuto,freqV:2,baseDate:$('baseDate').value,savedOn:todayStr()};IDS.forEach(i=>o[i]=$(i).value);savedAs=JSON.stringify(o);localStorage.setItem(STORE,savedAs);}catch(e){}}
 // the last offer is remembered in this browser; with nothing saved yet the page opens empty
 // earlier versions opened on sample numbers and saved them; an untouched sample counts as nothing saved
 const isSample=o=>!o.baseDate&&!(o.payments||[]).length&&!(o.cPayments||[]).length&&!(o.custom||[]).length&&!o.delivery&&['cPrice:7939241','area:71','kPrice:5400000','kDp:3000000','kCount:3','cDpPct:15','cYears:8','rate:15'].every(x=>{const [k,v]=x.split(':');return num(o[k])===+v;});
@@ -899,7 +974,9 @@ function oldSplit(o){if(o.restMode||!o.kSplit||o.kSplit==='off')return;
   o.kRest=groupNum(String(full-now));o.kRestPct=r2(num(o.kDpPctIn)-num(o.kNowPct));o.restMode=pc?'pct':'amt';
   o.kDp=o.kNow;o.kDpPctIn=o.kNowPct;o.dpMode=o.nowMode==='amt'?'amt':'pct';}
 function load(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(!o)return false;if(o.langV===2&&(o.lang==='en'||o.lang==='ar'))lang=o.lang;if(!('cPrice' in o)||isSample(o))return false;oldSplit(o);if(!o.kRestYN){const on=o.kSplit==='year'||o.kSplit==='n';o.kRestYN=on?'yes':'no';if(!on)o.kSplit='year';} /* the no-split choice used to be in the kSplit list */ if(!o.freqV&&o.kFreq==='12'&&!o.kPrice&&!o.kCount)o.kFreq='3'; // untouched old default
-  const put=(i,v)=>{if(v!=null&&$(i).value!==v)$(i).value=v;},arr=a=>Array.isArray(a)?a:[];IDS.forEach(i=>put(i,o[i]));custom=arr(o.custom);payments=arr(o.payments);cPayments=arr(o.cPayments);customAuto=o.customAuto||'';delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';restMode=['pct','amt'].includes(o.restMode)?o.restMode:'auto';termMode=o.termMode==='auto'||!(o.termMode==='y'?o.kYears:o.kCount)?'auto':o.termMode==='y'?'y':'n';cTermMode=o.cTermMode==='n'?'n':'y';mode=o.mode||'eq';put('baseDate',!o.cPrice&&!o.kPrice&&(!o.savedOn||o.baseDate===o.savedOn)?todayStr():o.baseDate);return true;}catch(e){return false;}}
+  const put=(i,v)=>{if(v!=null&&$(i).value!==v)$(i).value=v;},arr=a=>Array.isArray(a)?a:[];IDS.forEach(i=>put(i,o[i]));custom=arr(o.custom);payments=arr(o.payments);cPayments=arr(o.cPayments);customAuto=o.customAuto||'';delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';restMode=['pct','amt'].includes(o.restMode)?o.restMode:'auto';termMode=o.termMode==='auto'||!(o.termMode==='y'?o.kYears:o.kCount)?'auto':o.termMode==='y'?'y':'n';cTermMode=o.cTermMode==='n'?'n':'y';mode=o.mode||'eq';
+  offers=arr(o.offers).filter(x=>x&&x.v&&typeof x.v==='object'&&Array.isArray(x.custom)&&Array.isArray(x.payments)&&+x.no>0);cur=offers.length?Math.min(Math.max(0,Math.round(+o.cur||0)),offers.length-1):0;removed=null;
+  put('baseDate',!o.cPrice&&!o.kPrice&&(!o.savedOn||o.baseDate===o.savedOn)?todayStr():o.baseDate);return true;}catch(e){return false;}}
 
 function setLang(l){lang=l;applyLang();if(mode==='cu')renderCustom();renderPays();calc();$('copyMsg').textContent='';$('copyFallback').hidden=true;}
 
@@ -946,7 +1023,7 @@ $('addRow').onclick=()=>{const lastM=custom.length?Math.round(custom[custom.leng
 $('fillRest').onclick=()=>{if(!custom.length)return;const P=val('kPrice'),tot=val('kDp')+custom.reduce((s,c)=>s+itemAmt(c,P),0),lc=custom[custom.length-1];lc.amt=Math.max(0,itemAmt(lc,P)+P-tot);delete lc.pct;renderCustom();calc();};
 function freshStart(){dpMode='amt';cDpMode='pct';restMode='auto';termMode='auto';cTermMode='y';$('cDp').value='';['clientName','unitLoc','cPrice','area','kPrice','kDp','kDpPctIn','kSpN','kRest','kRestPct','kYears','kCount'].forEach(k=>$(k).value='');
   Object.entries(RULES).forEach(([k,v])=>$(k).value=v);
-  $('baseDate').value=todayStr();custom=[];payments=[];cPayments=[];delivery=null;cFirst=null;kFirst=null;syncDlv();syncFirst();setMode('eq');}
+  $('baseDate').value=todayStr();custom=[];payments=[];cPayments=[];delivery=null;cFirst=null;kFirst=null;offers=[];cur=0;removed=null;syncDlv();syncFirst();setMode('eq');}
 $('resetBtn').onclick=()=>{freshStart();$('copyMsg').textContent=T('resetMsg');$('cPrice').focus();};
 $('copyBtn').onclick=()=>{const txt=summary();const fb=$('copyFallback');
   const done=()=>{$('copyMsg').textContent=T('copied');fb.hidden=true;};
@@ -1028,12 +1105,84 @@ async function downloadXlsx(){
     // file name: <client> - <unit> - NPV - <today>; any part that is empty is skipped
     const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
     const td2=new Date(),dName=String(td2.getDate()).padStart(2,'0')+'-'+String(td2.getMonth()+1).padStart(2,'0')+'-'+td2.getFullYear();
-    await dl.save({filename:[clean($('clientName').value),clean($('unitLoc').value),'NPV',dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
+    await dl.save({filename:[clean($('clientName').value),clean($('unitLoc').value),'NPV',offers.length>1?T('offerN',offers[cur].no):'',dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
     msg.textContent=T('xlSaved');
   }catch(e){xlTpl=null;const c=e&&e.code;
     msg.textContent=c==='declined'?'':(c==='unavailable'||c==='not_granted'||c==='extension_not_enabled'||c==='host_unavailable'||c==='capability_disabled'||c==='capability_removed')?T('xlNA'):T('xlErr');}
 }
 $('xlBtn').onclick=downloadXlsx;
+const onOffer=e=>{const x=e.target.closest('[data-o]');if(!x)return;const k=x.dataset.o;k==='add'?addOffer():k==='del'?delOffer():k==='undo'?undoDel():openOffer(+k);};
+$('oTabs').addEventListener('click',onOffer);$('cmpT').addEventListener('click',onOffer);
+
+// ---------- printed payment schedule of the open offer. Nothing about present value or loss goes on it. ----------
+// The maintenance deposit exists only here: MNT of the client price, due MNT_M months before delivery; no calculation uses it.
+const MNT=0.10,MNT_M=6;
+const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA4QAAACnCAMAAAB+QGIMAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAAA/1BMVEVZWVnnfoPnoJ/EQz68P0MfHx/kW1//AAC8UVDALjPtwL+gO0HQgH8AAADbIio6Ojr+/v05OTk5OTk5OTk5OTlVVVU5OTk5OTnjJCwqKio5OTm9LTJ/f3/RJy2+Pj7ZIii0MzjPHSX96OnKR0v2x8n51tbHNTrSZWlFRUXliIvsp6nXdXjwt7fQVljolpdAQEDKPEP////ahYe7NTjkaWzbkpXJGR3PXGG7HSTsnaLyvcH72+HmdnnWfIL74dy6REcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwMCPHAAAAQHRSTlMP/////wj/Af+a/17/AP79/wzPrjADkE7/B2/0AjgEomP/////////Df////////7/Af/9////////////////+NF6jQAAHR1JREFUeNrtnQmXozqugPveWd4KlLExgfBmXva9lq5e7/r//9UYkkqwsbxgkp6qks6cM31uhc34Q7JkSR/+Kx6/Gomf/yf6R4SC8rbkwz9H8auRUfz/CCEKQvhjBSFEQQhRE6KgIIQoKAghmqMoKAghCgpCiBCioCCEKCgIIUKIgoIQoqAghAghCgpCiIKCECKEKCgIIQoKQogQoqAghCgoCCFCiILiINXLPzKEEAXlRwgR/yOMMUKafyOEKCg314OspEnykCQ0J40yRAhRUG4rZfrwkFCaCg7THDUhCsrNhdcqUNiihOVpkpRCFyKEKCg31YMCvOL077UAMo/IVSCctAQhREG5SN5gV3tlWNGoxZQNqglHDX/j8Wx2WDXy9TCbPS7H3741fx0hhCjv3SlT0IQ32lBIWgq/DH3gA2nCl3MsZ5822/188cf0JIvFfL+933w6LMeoCVGidx+cEIpwTWr9V/LGFI1Ykgxljgqr8/mw2S+m0zudCBrn24//+Vz/cIQQorxbCPkDF54YLvwxQh+Kf0eEPuThEDbHz1bfF1OFuw6Q08X9arasORwhhCjvUgRyNYoJF95R/lCKfwsUwyGcxI+rrcTb4pft5rdPnz799tP3/UIFcf/7LJ6gJkR5n6qQPrAGwiRN04TW/y6TcAjHh/u5RNl2d3j+Nj76SL+NZyv5z0J+3e6W3+J+ZilCiPK6IUyOEKYiVp8229bCIRwf9pISnH4+LCeSrfolnu326hpxvnlETYjy/qQ6m6PROq1jFYHmaH3cVwXB77POr+qfLQ8dDBf3vaxShBDlTThmeO0XFSHCaE2TIMfMQV4K3s1XY4ir8W7R8Zj20YYIIcobCFEIE/TkngkLUUwePyvez+3jJIa12/K+E7hY7LyVIUKI8pola4L1FcuZSKYgeU6qnsH6SW2KjneKv2X60Wa8ruYdDPeHsZ+HBiFEiV7/trWotZu737a1Wt89blXjcmc/8HnfjeJvlqgJUaJ3toH7bJ42u2ayHhDWSq0T/ls5abRNdzPN/i8IIUr03lKZSC29U5nqn2+mGgYnLofuutvaFiuEEOV9JfXW6bwhSb2jeLntGJWriauL5bDomqQ7hBDlPQmpy1sIoSXpWehp1vWv7Mbuy0kNhXcbhBDlfRV6YrUUp3pr3hBqGPzo5dbRUXiPEKK8H6nIBUdfCOvdLxqE7j1V6UqT7vR5jBCivCcOsyyrehb/1ejB/dLXvbrTZBxuxgghSoQVuHsxuJj57/q+11C4QwhREMJeDN7tYn9Zas4z/YoQoiCEtiCfZsfL3bbf1m/NstBJpSKEwa45UmQv+xgJwfG4imSkOPteCpINqQm3XXL+mPXLktdsnbnbXwdCMQqkwnlxIvD4/2JI1vJ/6Xc2HFkgBHH63BHiNMoeEH7UgPMx7ic6g9QlXGiCsHloVdaOA/c3zbGKFERB+/KXyjRPWycojPeqXq8Az1RLzwmSizJftBHOy9x+Fvg+7YT63+rlvRUut9AarAy4uDyK8qMV+pF2uV4joIpjYpTpaZTLnK0H04Q6E9LfM3qOU+hqss3CIKSpTppxsM4DljpIazCZdLE8ylzuiZ5vo+AOl8sjAj8d60GgaESSJpKkL5s2wOYlOXx/xpFtD2jpaMSJDV1nIdYXq45HBrydMgLukZx/wlsHk9RZSu1rZ1wZ5HqU14NA+KxzpuziuG8Jw63OIB0HmaN5AkvKGbk0hNN8FcvELq2JT1jrv9el64CorHRP9ByljZj9ag+8NXuqTH46TnwtpCKn+uvUvYHggak3+hvlOLKksypqD6jjzZLL7M0zxxf7MlilrO/bN8iApzv/qk28y5s5v4Qu3kWeGkY5FEJdWKG/Ioy/6EL2dlereU1oBiktWRTBI0Htg55HwMtKCdwGSzo+O//30uUdS2qiTQP1YzCLCDQ5mtsXE4Q4kAGPbPfop/b9crcPRQkdwO2DVcJHcNuEYZEf8ee3EKm2LmvNorqemm2UvCCc6IzR6SruL2ONq/VusQyCkEgmgGg+pc4fzoyFBy6jexT1+BJ8z7mhqoheIaj3qrkelW0YJt1J4UXhGUFhQZb1gkV5MsrcPm36cUlO2QAy98xPFVZt3BXlxbqD1UzxB5A0ktjfDjmdl0t3IX0d01QaKeXRqfrpOh9Ly7rv0gdWSp92aA3hCKHWkTIPqpWoVYW2jTMWCNO26dg0nyoVBQeZcdKcEYrttPRm0hl4VAEzgxoWYsCP0vYkqa/1t+PlLisKVb9K04r4qEHesgVeTDFFu5QZdHTeVsC116Ko71Nd+HQGNmvbFtzlfkut4a8ixaK17t0otsGaOhgqp1vMW681U0FqPz6vHz2/PLpy3oqfTc/2ChFW134QTnSe0V5x+pbouF7MJqOhIDzOqoKVqfmbrYWwbeazFz3SXr9HWdYeXsPCO9V/kCmAFDnzoc4dzdM5McjSFifF2dFLZIsYsHClgWn/RjVw1buVbIDUgcF1Cp8LevSCvKx0KTEsTfQelJdbbJ/xfNclIx3zlGfyoyu3yVvfI1LvDK2y2jPcGqd1CISzhQ6Y5zAItWBvJiGakEqasHYPaGab1jS/TNV6cIuLf4G0Rp2236VswOaRKZNaZ5PpIMxO1zstLZikeftBeNFkeX1+KZjFVGOJOEIoZlfXZ6NMyUzioLSrwjxxhPAyWPXjVMenkA/JlKUdM6xBpCPJ8b0036v6/IWsCeUp1Xb5XB6XSp6HLLrMLJqFQHh/dxeSBaiXP3X26Hw2GISZfr1cj+WTBUKidxKm8tRvTw1qn1w8ctKErYMU1PpAeJmNzO76ZD6asOvEkAyFOrqReKnCNPHXhC2tZ4SQEgIODpUhTCWzkeg04TEEo9wLg0eRma1RJwgnM22vpUNoK6etv43bE0IRl7NYXjYImzct/3fJ3hJz4MkCoRJMNEPY3E4eDiF0db1DmXlCqPjzledgDhahHmhPCJtjCewWgh7/6LuW9VOWSmYNBCFp7qn9wBz0xZ4/RyzEO6pVhPtlYBfeiSZgP90ergKhMtuoN4RVg5zhRcP2FtOf1Axh7bl7yEPN0csUAm6PWM02I4TK4cqfJQ5S27YR2h/CRqMxI4TijBXwbrh6qfZYgZqwuULrl8ywMCFHiyMtAiDUK8KPoYqwq2Cn269hIQoYQnmF0vXW2TWhaKqqLNKySrJHMzOE6iUtmlBMrIcy0DFziVIarMEyMVqNZk1I5PCqfFssSdxWzR3z0VcT1kHU3AghECxknQiFKE5fRXZN2Ojfh1akqLRbE2VU9YZwojUb6+JOgRAu9532FPG1IFQjvuq8d4BQjKRs1MhgM0gVMv0VqS3gUKQ8FMLzgOSRg+NIO1fNECoBOXmakSRxi+LUuoKGQFjHGEszhHpbUIWwPo5FjhBm6fnDWl1eDgPdsGBcyQFCrWv0br6Mg6XlH53+8vujwx64AAgrQg3miQuEEVeNOid7lL2c88kLQvH6eREYoigdAJDHpbN4skEo702pQD6NHwLVKvaFsN5tw7t3LUXWtfawCmF9nsoRQrHUo+dJRIywNyYJYBE7Qfhto+2A/fMkmMHLonC6XbmtMEM0ofxxVFykThCy3ODRA3eS5XoD2KoJo7Wy3dAbwtY65cm4eV2a/1XlBSEDF4UkcVaF5miHHcI6itS9a54nlq9kd02Ys8hVE4prFt1BYlCLXnjDgh3C5S9aCH/6Eg7hScf+upkt2723rwWhvPxh3uaoZUEFgVHq3w313v/iDSF1eh6iLpczLwgJCA/pGISZw3alnhDq7poSarl+F8IqcodQu6QtoU9x2R/CiXZ72d30EK4J43pROJ1v/vrSx/DaEJIU/DD3hJDZ9yQd7bU0ujWErenDPc6sntsOIXWFkMKPWY8RDYNQgzVVnLeZA4RRHwjb37FUb3SSlEHWqIMm1MYnBlkSxl+2d9tPAzaEsUEovxM2AITSDCwM+qi8OYTZ5d6s55cNdT9NWHEThNIWU7PvKr8ChKo3rro+hEBEluS98wlHk8e5FsLteAAIJ4fVOL4dhJX0Azmo0A9CeVcIM7DDbg1he/Yw6/kls414QRgZISzLxGES82aRfgUIM5IaAzCDQZg75C/2hlCbAu9eJ9RG4SSOvRqFBpqj8uqHhGtCSYdwOL8qjW6uCS9wODwOAzO27BCWUPIVUdCCnSrN364BoeJ25VeCsLNFj1jWrJ4Q6q3Ru0/xIDKKb6gJa09xCrjL+kKYUfP+yNPrKW8PIXGL0HVHTv5ieGlC3rkDbk+vPaYr0+g6EFbUFCwcCEJl/etbe8S2Jlxqg4TCLxP/EAlcE8obPGg4hLJuzcEfsNtDmLemvj0DGFwte0EoL4eOELLEltzbIJbDuWQhECqOVyoXhBoOQtm3VVOYDQfhTK8Ip8tXCmEJhG97Qiilg6ve/Qv2usl7bQi5B4SZaiJU/byjTANhZslqPb4TYcheBUJ1v2LZ3WM+BISVWoGjJB5p1zYIf9NDuBi/SggVs6HlsOhrjkq6tXvcCVJdCsG1HTNeuXzyJGq7rHzihHRddc1RiyqsXhThlcxRsSMuNW9vHUYTsk5hp+E0IbAknMevE8JKMhtyRwhFSgNx2nDVoYloEwMtEIqPqDam5DUTmReERhPBDGEOP8dxoxDhpoymo6ZK16QnhOLdMCOEmck3MxyE3UJhnLjapBYIx/oARc/q9/8GmjDietsEyKyvt1YW9cYuOBFnbUrOKI62luWltSdvnc5NqJYbLwhzL0Wr2KNSxrgFQgo6gE4QWurSnRShB4TkUgey1nQ01yU3nSFU6tTJwcIBIdSUSixJ5GTjWCDUb97270n47wNhLjHzBECYVUc5lxQhTlkIHbfYU3NLWqTaEJKsdbm6DkA4hNzX2qXg18kIIWvfVKWBED715YWkWeRujmYfpMFK9RmGrOV5I+CWuAEh1NVKTHMSrAlH+pJoQyQT/jAIgf3GgDlarU8lvYjb4HfmOwOXmFTnVRU1xEoOYesFoeeSkygmQuEEYdVOwSgjrSZU7MFUbV+RvgyAsya8FGA+lhS0QhjlUBh0QAgzbZlkp6WhGcLJ7u6tQUgcIBS1LS+1zq2FMyX/aKErYqK9Fdq9HD1fblAIHdaECincEULZBwtAqKhCxXi8lFpyhLA7WHYICRQsHFITKjlhLiVd3SAE/DKiEszotUKoryekLIo6QhyzYpkmRSfX7tyl5nrSoRCmfhCqZVQdzFFxB2tumqAXCHO4BsalrpIjhImmO4EFwkoJFl5+PySEKuvuLQssEG4BCFevFkJgi0sIhAyO1xO42uSVIUx8ISz00xSAsCk3yKhxL8wFQpLqh0iqOXg9CBVju6WMh4Uw+qCv11+7Cqr+EO7fHISRC4Spao0aIZRKH1ad9SK330fncoNCyN1q5qcOEBaNTzIjSm1pfUXlC4SyKlQzPU57A1zN0c5g2SEUa9dUW1ZhYAjBdijm3lcW7+gvIISvdU0IbPpXHDNneSn4TkyB7hIsxU3hsg6Sd5QoZfcHhZC67QWgDhBefCLt/gJcfzstCEmqM9nPUVQfTdgdLDuEqm+GV9eCUClx69bBxwLh/E1DSIvIGic8lVsmrgVSSnUaQiFGCtmwBUuHXRNSt+Yx3L4mTHMhpdJPhkLNri4QynvHLqqw2dLGIy9zVCk/kaduEEZa38zgEBK13rsLhWYIl28cQmKF8Gh65ZYCERRIQSgN71iCsLiEn+sAbzoohIacbhDCwlC3rNvoCnZE8whWhadTv9ydd7D+WAefpbkThHKw8EN1JU2YQcqQEoTQknlj3LYm/PfEOcbGWnYq1YSwXQJ5TJud3TdE4Rit5/YQRac/aF5Ytq9y3ba4s9eSt3e99907yjQjrIFQ3ch9JQiPti/VUtivxgy0YebNQBi8gVuX2kvskfrrb+Dm3u7R0h6sb/ft4yUj9j3k/BxE09S5YPIK8TobuF/2LlVqsLC6HoR6DHsW/wU14e5NQFg6Q2ge/SzTBR/JyRolPSCsgiF0KisBHZFDa8JStBgVwtipW1XmCmGmS+7l0gKxL4SVE4TqRm56TQhFRSld32wWIYSmyR+kCaFS3NSk5a6sCXOfPhDdHp0W72izw84lm4pDSWTZS1WL6DaaUBMsJFfUhCTSeGh6tkabv71ta6m2Ik+YOSrNsJPuO2YPgE1AbphPCK9LARMhJVAqUyGChMIdklWug8LBUt2nqhbFzSBUvENNJZirQagPV/Roly0qMP03COEb2LZGSXihJ13ovXCxRq8NYZFaS1CBECp1PxyjXTYI1eReouwkvTqElZpZmF0Zwk7sng+6Y+b7W9jAzQco9GRIpSDUsAy4ZXkLIYXXd6T0qjHjCqFa56LJtGzlVFxfE3aDhdeGUNkMCUysnhDu30IqE5NLqQRBSNTv3aklCWwH3q7Qk60vWef05BoQKm7W9TmZ95YQKhu5rw4hUShkQ2ZRzF8thCVY2S8Mwu6W1NJQGv8WJQ9T175kxhKJw2lCJWySq6/gFhCqwcKra0Kibl7P/CHcABAuXm2NGaoP24RC2C3FTSxbTq9e/Ld08Y7rlER+HQiJ0rpXnZM3gPBJDlcmhAwJIbE3u9FHbC3eUSiz/pWWPBTlJlL9OikQwqxbiptZFNDVy+BDOXS2KEtKrqQJs0rxFsqu41toQrUiN7m2JlTik70ghLbMTGevtO4o1MIqVBPKxQ3IyfbKox9ojkqOEFs/ilYQTd7YMaQ5qpZhKaObm6NKf+8yHRDCkgFtIFO4EpgLhM9QoPDTq6/ATfpAmEWOpQ+PI88CIfRvEppBjhAbP+d5npLoWmtCtU51MSiExAXCbsO2wSBcp7l1YdBLE46h1PrNa4SwPaHKyBtCEWfKoRkgl+Kmx4++MYfIAUJS+kLISrXHA1zxE5hryjwZFsIcVoSBEFas7HyB9ImU5VUgrM1/bl1u94Iw/gmAcDt+hRC2bC5KMv922XWJS+JSijshJ2s0C4BQnIP7QZgpR5DE1TeTnW1XUQ3t6XoQRqkuv30QTUhdIVQrwQwDYbOoJjbHcw/vKNyL4m7+CiGspM7imb85mhtWb/L+4LKeNubmPDYIs86nNbUa20zRLrmjQdoiTTMwQ0KYw6o5BMKqeXQ3CNW0kIHM0TUFI1LEUqqoZ1emu8XsFWrCgoLBaxcIidkrIJU+bIrLZFmQOcoTT3NUzIPcsG2GO7SiKI1+33AIL4PU+UQFaULxi9xtTdjS+oNCaNgpTCzhWmu77J8B9+hqEv+AFoVhEHK4OZAVwqxG2NyEtV29JrU6PS0QNltPPSHk3WpvNHHKK2TghAyAUBMJbyX3dhyFARAS9dGNmlAp3jYQhDk8wszQlMoBwgnUqffuYzCEk3h2v3qc3E4TloZht0FImpObIVTMHHGWpwBNmHcUtg3CsrPwUws5lpZZqYFsWAhb/qtOZkd/CLPOoxshtLXvDWkIw4zeUdJPE06gSGF4S5jRRAA+/3gYe6jD3hBmbQY1mThWTdic2xxALOQ0TkuRMwuEZeILoa4bqZoXz406XHWVDAAh/QCowm4vxwAIeeIDobKReyDv6Lk7XAXGCcuerdHg5mjLODSdafy5PtEf29XyBprw8jetr94G4TFP2hLFl53feUCziFPon7lDeMpdI5Z9/KZeuzoG+0N4agFAAK3LTAE8Pwg1j368eAraLWxwCHPoNxePHRixskL4BbBHp1+DzdGXvP3pYvNnbZ2OBoUwO8qpDkNprlOrQphJR1cv2ZnUvdRMkmTuEGbrl8tl0t3CEMo3GJ336xDbPv7m+c9J8cfeYibCAiAsdZ+tU/SSRr0hdHn0rF3a2/K9HLhTr9yWMJMcz1VfTQiVuPg9GMJDC+ntYTmAJtSXpxSVas9/4GuHzZ/S5n7Rl4k67sAkPom0QN3RgrQqWxt2zLTrTOTc6ANX2gXRY4EmUjT920meGm2lbgVu5/wBDmg8zrmuSwqDW8wRl0fXaHdw2rc3crtDaPgGtZYizbMVTXni4mxDGf10dgjHQCbFdhnqmpFbPs3/dxZ/CYSwbQyyRkStWp46NKqSF+vsRcTR1KOWdemRwtfu2HK+nCgpnUIdMIru03WOAL79StEh+lIo7VJIG9xyJaWj+2yqzY7zMu9Vso6BcXz50RPgy3nCtoQaALSfilv0+YPL40tGUHn5UJy/qGkOp5baIYwf9a6ZP2aBEC7VjOHFz6vnIAjlVJlWt4ILgsSpX7TmYLUorjVxofSoAZMm+usR89N1j4CmCVM7lYiShbxVSLsk8OeFe2VEqV81qgvUaQOoOfwFYw7vJtUcAVsurSbeZpMl4w5tgZ7Uqk6iIGRdq/zyBTc2SHOAEHLNhNYe/bObJjWd/7QMgJAbKkWnJVubSheujY1/HFurrKFS3IY1hOmeiXMbJ7PBRDQYKl9u4vS14JF32R1Xbp+kJOSnyPvRdUcYQrVng9T8TB8Sxw+raYDrjr0kDMI/9arw50AI9Wbub30hrIAmAC37y9RQgj44QWiOUSilDw2JT2XiB2G2djoCWrQ1q78y1X+diOnjpMRdyspVE3I/7aksXFs9/ao1T/wgrAr7xc8JlA/UeZlvMa6BAT42zc4CNSGAy+I5DEKtw2f+2FsTEk47ImyuMmeVS3U6F7Ek/okdjLz9Y/i6a+5yubJoBbndjjC7ZJncykUYpaUZEbF2UgaUOJf7O9+TQ73FqvMCmPeja09m6knG1QO1lbTlx7c8ilhjp34j7ArhBFgVhrXrPUy1u+FC1oQoDhqH1W2V6o+T+DoRHI/hheWtEXYqu+ykCePd8CXXxtqV5s9jM9hGCIXTXZXaT+xWk6BwEYfWWJcfV+bfEfvliOXpOr+33qDak4QQu5MTviWXASWuh5CgR1feDXG5X+IwZr6P3xlQQoaCcLkfvMbFX+Z9cjNQEwaLCHIXzRfA9fOE4j3A5EUFuI2wG4QTre0Ykl7/Radcp7sYIUR5d+IGIWA8zmfDBQnd0vURQpR3C2G81Hav3/WO16/8PaMIIcr7hlBf/HC+7JtKqFGEi0OMEKIghJ66q3efwq/6c40QQhSE0KC87ocrNfOsUYT34VkUKChvWxPGy+1gDtKdLikDIURBCK3pFPOBVKFmB85+GSOEKAih3TkzH6TWzPi7JtgxQQhREMJ+LlJR+9B3B2m31ZMIOI4QQhSE0ME3o6PQ2yDtnsM96I8Qorx3TTiKD4ueLhXDXhmPjTcIIcp7h1C/LvwYtiD8ZRYjhCgIYZAmm65C8um3jzFCiIIQ+lG4DaCww+D9MkYIURBCX/k47bHtU8tgk7w0QQhREELvHAjVPbNYOfVeulfonR/iIVujoaC8Hwjj2d4zH3c00tix98sYIURBCP/Zs1jTTjVJN+OJH7hH7TlBCFEQwp6FmmaqXtt/NeUijVdybGP6/TEeulMvCsq7grBWhkrIcLqB21MsP8uac3+IY4QQBSUEwhq32UZx0Cw2j9qfPiu8/rJaxgghCkqwJhTy1/tfVQxny5M7dDQaHc+9XMmrwfmud0MnhBAFIezmBm5Uo3S/OzzGky8TIV8m8ePXz5K6/GP7KeBqCCEKQtiVb8vddqE2V9p+/n0n5PfPWxnR+f1hPEEIUVAGhLBucj2JD7v99M4q88+rx0lYU0OEEAUhBL2fs9X9fAqSOF1sf6qN1GPUHiFEQRkewpqv8Z+rzXa++PXC4nQ6/fXXxf5+d3j2DcsjhCgIYW+Z/f3Tb5uj/Pbp7zOh/yaDnRshREEIY/sW0eMGmfG3segs0fA3GiGEKCi31ITXFIQQBSFECFFQEEIUFIQQIURBQQhRUBBChBAFBSFEQUEIEUIUFIQQBQUhRAhRUBBCFBSEECFEQUEIUVAQQoQQBQUhREFBCBFCFBSEEAUFIUQIUVAQQhQUhBAhREFBCFFQXhOEMUKIgvKDNeErEoQQ5S1C+H+vSv4R/Qe+M5Q3Jv8CRfogCIqBmsYAAAAASUVORK5CYII=';
+const P_CSS=`@page{size:A4;margin:12mm 13mm}
+html,body{background:#fff!important;margin:0}
+#printDoc{display:block;color:#2b2b2b;font:10pt/1.4 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printDoc *{box-sizing:border-box}
+#printDoc .ph{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:.6mm solid #da2229}
+#printDoc .ph img{height:11mm;width:auto;display:block}
+#printDoc h1{font:700 15pt/1.2 "Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;text-align:end}
+#printDoc .ph p{margin:1mm 0 0;font-size:9pt;color:#666;text-align:end}
+#printDoc .pi{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm 5mm;margin:3.5mm 0}
+#printDoc .pi div{min-width:0}
+#printDoc .pi div>span{display:block;font-size:8pt;color:#666}
+#printDoc .pi b{display:block;font-size:10.5pt;min-height:5mm;overflow-wrap:anywhere}
+#printDoc .pi .w{grid-column:span 2}
+#printDoc .n{direction:ltr;unicode-bidi:isolate}
+#printDoc table{width:100%;min-width:0;border-collapse:collapse;font-size:9.5pt;line-height:1.3;font-variant-numeric:tabular-nums}
+#printDoc thead{display:table-header-group}
+#printDoc th,#printDoc td{position:static;padding:.7mm 2.5mm;border:0;border-bottom:.2mm solid #d4d4d4;text-align:start;white-space:nowrap;color:#2b2b2b;background:none}
+#printDoc thead th{background:#3a3a3a;color:#fff;font-weight:600;font-size:9pt}
+#printDoc tr{break-inside:avoid}
+#printDoc td:nth-child(1),#printDoc th:nth-child(1){width:11mm;text-align:center}
+#printDoc tr.m td{background:#f3f3f3}
+#printDoc .pt{margin-top:2.5mm;margin-inline-start:auto;width:95mm;break-inside:avoid}
+#printDoc .pt div{display:flex;justify-content:space-between;gap:5mm;padding:.8mm 2.5mm;border-bottom:.2mm solid #d4d4d4}
+#printDoc .pt div:last-child{background:#3a3a3a;color:#fff;font-weight:700;border:0}
+#printDoc .ps{display:grid;grid-template-columns:1fr 1fr;gap:14mm;margin-top:5mm;break-inside:avoid}
+#printDoc .ps h2{font:700 11pt/1.3 "Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;padding-bottom:1mm;border-bottom:.4mm solid #da2229}
+#printDoc .ps p{display:flex;gap:3mm;align-items:flex-end;margin:0;height:7.5mm;font-size:9pt;color:#555}
+#printDoc .ps p.s{height:12mm}
+#printDoc .ps p i{flex:1;border-bottom:.25mm dotted #777}`;
+const dmy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+function printBody(){const L=last,K=L.K,P=Math.round(K.P),N=x=>`<span class="n">${x}</span>`,mode2=mode==='eq';
+  const rows=K.rows.map(x=>({due:x.fx.due,amt:Math.round(x.amt),k:x===K.rows[0]?'dp':x.pay?'pay':'inst'})).filter(x=>x.amt>0).sort((a,b)=>a.due-b.due);
+  // whole pounds: the last installment takes the rounding, so the printed amounts add up exactly
+  const gap=P-rows.reduce((s,x)=>s+x.amt,0),end=rows.filter(x=>x.k==='inst').pop()||rows[rows.length-1];if(end)end.amt+=gap;
+  let q=0;rows.forEach(x=>{x.t=x.k==='dp'?T('pRowDp'):x.k==='pay'?T('pRowPay'):T('pRowInst',++q);});
+  const mnt=Math.round(P*MNT),md=L.dl?new Date(Math.max(edate(L.dl.d,-MNT_M),L.b)):null,m={due:md,amt:mnt,k:'mnt',t:T('pRowMnt')};
+  const at=md?rows.findIndex(x=>x.due>md):-1;at<0?rows.push(m):rows.splice(at,0,m);
+  let no=0;const fq={1:T('f1'),3:T('f3'),6:T('f6'),12:T('f12')}[$('kFreq').value];
+  const info=[['pClient',xmlEsc($('clientName').value.trim()),'w'],['pUnit',xmlEsc($('unitLoc').value.trim()),'w'],['pArea',L.area>0?N(fmt(L.area,L.area%1?2:0))+' '+T('pSqm'):''],['pPrice',N(fmt(P))+' '+T('pCur')],['pM2',L.area>0?N(fmt(P/L.area))+' '+T('pCur'):''],['pDlv',L.dl?N(dmy(L.dl.d)):''],
+    ['pDp',N(fmt(val('kDp')))+' '+N('('+(val('kDp')/K.P*100).toFixed(1)+'%)'),'w'],['pInst',q?T('pInstV',q,mode2?fq:''):'—','w']];
+  return `<div class="ph"><img src="${LOGO}" alt="C Developments"><div><h1>${T('pTitle')}</h1><p>${T('pDate')}: ${N(dmy(L.b))}${offers.length>1?' · '+T('offerN',offers[cur].no):''}</p></div></div>
+<div class="pi">${info.map(([k,v,c])=>`<div class="${c||''}"><span>${T(k)}</span><b>${v||'&nbsp;'}</b></div>`).join('')}</div>
+<table><thead><tr>${T('pH').map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr class="${x.k==='mnt'?'m':''}"><td>${x.k==='mnt'?'':++no}</td><td>${x.t}</td><td>${x.due?N(dmy(x.due)):T('pMntWhen')}</td><td>${N(fmt(x.amt))}</td><td>${N((x.amt/P*100).toFixed(2)+'%')}</td></tr>`).join('')}</tbody></table>
+<div class="pt"><div><span>${T('pTot')}</span>${N(fmt(P))}</div><div><span>${T('pMnt')}</span>${N(fmt(mnt))}</div><div><span>${T('pAll')}</span>${N(fmt(P+mnt))}</div></div>
+<div class="ps">${['pSigC','pSigM'].map(k=>`<div><h2>${T(k)}</h2><p>${T('pSName')}<i></i></p><p class="s">${T('pSSig')}<i></i></p><p>${T('pSDate')}<i></i></p></div>`).join('')}</div>`;}
+{const st=document.createElement('style');st.textContent='@media print{'+P_CSS.replace('html,body{','html.canprint,html.canprint body{').replace('#printDoc{display:block','html.canprint #printDoc{display:block')+'html.canprint .wrap{display:none!important}}';document.head.appendChild(st);}
+{const im=new Image();im.src=LOGO;} // decoded early, so it is ready when the print window opens
+const canPrint=()=>!!last&&!last.badK;
+// also covers printing from the browser's own menu
+addEventListener('beforeprint',()=>{const ok=canPrint();document.documentElement.classList.toggle('canprint',ok);$('printDoc').innerHTML=ok?printBody():'';});
+addEventListener('afterprint',()=>{document.documentElement.classList.remove('canprint');$('printDoc').innerHTML='';document.title=T('title');});
+async function printSchedule(){const msg=$('xlMsg');msg.textContent='';
+  if(!last){msg.textContent=T('prWait');return;}
+  if(last.badK){msg.textContent=T('prFix');return;}
+  const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
+  const name=[clean($('clientName').value),clean($('unitLoc').value),T('pFile'),offers.length>1?T('offerN',offers[cur].no):''].filter(Boolean).join(' - ');
+  const extra=last.dl?'':T('prNoDlv');
+  if(!(window.claude&&claude.use)){document.title=name;msg.textContent=extra;window.print();return;}
+  // Claude's viewer does not let a page print: hand over the same sheet as a file that prints when it is opened
+  xlDl=xlDl||claude.use('downloads').then(d=>d||null);const dl=await xlDl;
+  if(!dl){xlDl=null;msg.textContent=T('xlNA');return;}
+  const html='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+xmlEsc(name)+'</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@700&display=swap"><style>'+P_CSS+'\n@media screen{#printDoc{max-width:190mm;margin:0 auto;padding:10mm 4mm}}</style></head><body><div id="printDoc">'+printBody()+'</div><script>addEventListener("load",function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){print();});});<\/script></body></html>';
+  try{await dl.save({filename:name+'.html',data:html});msg.textContent=T('prSaved')+(extra?' '+extra:'');}
+  catch(e){const c=e&&e.code;msg.textContent=c==='declined'?'':c==='rate_limited'||c==='bad_request'?T('xlErr'):T('xlNA');}}
+$('prBtn').onclick=printSchedule;
 if(hadSaved)setMode(mode,true);else freshStart();
 })();
 </script>
