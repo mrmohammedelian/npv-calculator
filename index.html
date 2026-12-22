@@ -526,7 +526,7 @@ function applyLang(){
 // Excel EDATE
 function edate(d,m){const y=d.getFullYear(),mo=d.getMonth()+m,day=d.getDate();
   const last=new Date(y,mo+1,0).getDate();return new Date(y,mo,Math.min(day,last));}
-// Excel DAYS360 as the Abo Elkher sheet calls it, DAYS360(due, today, 360): any non-zero third value means the European method (day 31 counts as 30)
+// Excel DAYS360 as the Elian NPV sheet calls it, DAYS360(due, today, 360): any non-zero third value means the European method (day 31 counts as 30)
 const days360=(s,e)=>(e.getFullYear()-s.getFullYear())*360+(e.getMonth()-s.getMonth())*30+Math.min(30,e.getDate())-Math.min(30,s.getDate());
 // US method: month end to month end is a whole month; only used to show a date as "after N months"
 function days360US(s,e){
@@ -933,7 +933,7 @@ $('copyBtn').onclick=()=>{const txt=summary();const fb=$('copyFallback');
   const done=()=>{$('copyMsg').textContent=T('copied');fb.hidden=true;};
   const fail=()=>{fb.value=txt;fb.hidden=false;fb.focus();fb.select();$('copyMsg').textContent=T('copyFail');};
   try{navigator.clipboard.writeText(txt).then(done,fail);}catch(e){fail();}};
-// ---------- Excel download: fills the Abo Elkher sheet (npv-template.xlsx) with this page's numbers ----------
+// ---------- Excel download: fills the Elian NPV sheet (npv-template.xlsx) with this page's numbers ----------
 // Only input cells are written; every formula in the sheet stays, and Excel recalculates on open.
 const xlSerial=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(1899,11,30))/864e5);
 const xmlEsc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -960,7 +960,7 @@ async function downloadXlsx(){
   if(!dl||!window.JSZip){msg.textContent=T('xlNA');return;}
   msg.textContent=T('xlWorking');
   try{
-    // the Abo Elkher template ships beside the page as base64 text (the host serves text, not .xlsx)
+    // the Elian NPV template ships beside the page as base64 text (the host serves text, not .xlsx)
     xlTpl=xlTpl||fetch('npv-template.b64.txt').then(r=>{if(!r.ok)throw new Error('template');return r.text();});
     const zip=await JSZip.loadAsync((await xlTpl).trim(),{base64:true});
     const path='xl/worksheets/sheet1.xml';let x=await zip.file(path).async('string');
@@ -995,21 +995,21 @@ async function downloadXlsx(){
     // every date in the sheet shows as dd/mm/yyyy, whatever the computer's region (the sheet mixed m/d/yyyy and the region's own format)
     const sty=await zip.file('xl/styles.xml').async('string');
     zip.file('xl/styles.xml',sty.replace(/(<numFmt numFmtId="164" formatCode=")[^"]*"/,'$1dd/mm/yyyy;@"').replace(/numFmtId="14"/g,'numFmtId="164"'));
-    // sheet tab: "NPV - <client>" (Excel: max 31 chars, none of []:*?/\, no leading/trailing ')
+    // sheet tab: "Elian NPV <client>" (Excel: max 31 chars, none of []:*?/\, no leading/trailing ')
     const cn=($('clientName').value||'').replace(/[\[\]:*?\/\\]/g,'').replace(/^'+|'+$/g,'').trim();
-    // "NPV <client> <today>" or "NPV <today>"; Excel tabs hold 31 chars, so a long client name is cut at a word
+    // "Elian NPV <client> <today>" or "Elian NPV <today>"; Excel tabs hold 31 chars, so a long client name is cut at a word
     const td=new Date(),dStr=String(td.getDate()).padStart(2,'0')+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+td.getFullYear();
-    const room=31-('NPV  '+dStr).length;
+    const room=31-('Elian NPV  '+dStr).length;
     let cut=cn;if(cut.length>room){cut=cut.slice(0,room);const sp=cut.lastIndexOf(' ');if(sp>0)cut=cut.slice(0,sp);}
     cut=cut.replace(/'+$/,'').trim();
-    const tab=cut?'NPV '+cut+' '+dStr:'NPV '+dStr;
+    const tab=cut?'Elian NPV '+cut+' '+dStr:'Elian NPV '+dStr;
     const wbx=await zip.file('xl/workbook.xml').async('string');
     zip.file('xl/workbook.xml',wbx.replace(/<sheet name="[^"]*"/,'<sheet name="'+xmlEsc(tab)+'"'));
     const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
-    // file name: NPV - <client> - <unit> - <today>; any part that is empty is skipped
+    // file name: Elian NPV - <client> - <unit> - <today>; any part that is empty is skipped
     const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
     const td2=new Date(),dName=String(td2.getDate()).padStart(2,'0')+'-'+String(td2.getMonth()+1).padStart(2,'0')+'-'+td2.getFullYear();
-    await dl.save({filename:['NPV',clean($('clientName').value),clean($('unitLoc').value),dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
+    await dl.save({filename:['Elian NPV',clean($('clientName').value),clean($('unitLoc').value),dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
     msg.textContent=over>MAXR?T('xlTooMany',over):T('xlSaved');
   }catch(e){xlTpl=null;const c=e&&e.code;
     msg.textContent=c==='declined'?'':(c==='unavailable'||c==='not_granted'||c==='extension_not_enabled'||c==='host_unavailable'||c==='capability_disabled'||c==='capability_removed')?T('xlNA'):T('xlErr');}
