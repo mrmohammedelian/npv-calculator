@@ -179,6 +179,7 @@ tr.dlv td{background:var(--warn-soft);color:var(--warn);font-weight:600;text-ali
 .target{display:flex;gap:8px;align-items:center;font-size:.85rem}
 .target .pctwrap{width:96px}
 .negbtn{display:none}.negbtn.on{display:inline-flex}
+.sugmsg{margin:0;font-size:.9rem;color:var(--bad)}.sugmsg:empty{display:none}
 .neg{display:grid;gap:12px}
 .neg p{margin:0;font-size:.9rem}
 .ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
@@ -405,6 +406,7 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
       </label>
     </div>
     <div class="row" id="sugBody"></div>
+    <p class="sugmsg" id="sugMsg" role="status"></p>
     <div><button type="button" class="btn negbtn" id="negBtn" aria-expanded="false" aria-controls="negBox"></button></div>
     <div class="neg" id="negBox" hidden></div>
   </section>
@@ -501,13 +503,13 @@ ar:{
  ngSay_half:o=>'"نتقابل في النص: مقدم '+o.dp+' ('+o.pc+')، و'+o.n+' قسط بدل '+o.n0+'، والقسط '+o.q+'."',
  ngSay_priceDp:o=>'"ممكن أعملك سعر '+o.P+' لو المقدم '+o.dp+' ('+o.pc+')، والقسط '+o.q+' على '+o.n+' قسط."',ngSay_priceTerm:o=>'"ممكن أعملك سعر '+o.P+' لو السداد على '+o.n+' قسط بدل '+o.n0+'، والقسط '+o.q+'."',
  ngSay_price:o=>'"نمشي بنفس نظامك بالظبط، والسعر يبقى '+o.P+'."',
- offersL:'عروض العميل',offerN:n=>'عرض '+n,addOffer:'+ عرض جديد',delOffer:'حذف العرض',undoDel:n=>'رجّع عرض '+n,cmpH:'مقارنة العروض',cmpPrice:'السعر',cmpRest:'باقي المقدم',cmpRestV:(a,n)=>a+' على أول '+n,cmpInst:'الأقساط',cmpLast:'آخر قسط',cmpDlv:'المحصّل لحد الاستلام',cmpPv:'القيمة الحالية',cmpDiff:'الفرق عن نظام الشركة',cmpRes:'النتيجة',cmpBest:'الأفضل للشركة',
+ offersL:'عروض العميل',offerN:n=>'عرض '+n,offer1:'عرض العميل',ngT_minP:'أقل سعر',ngT_minDp:'أقل مقدم',ngT_minNow:'أقل مبلغ دلوقتي',addOffer:'+ عرض جديد',delOffer:'حذف العرض',undoDel:n=>'رجّع: '+n,cmpH:'مقارنة العروض',cmpPrice:'السعر',cmpRest:'باقي المقدم',cmpRestV:(a,n)=>a+' على أول '+n,cmpInst:'الأقساط',cmpLast:'آخر قسط',cmpDlv:'المحصّل لحد الاستلام',cmpPv:'القيمة الحالية',cmpDiff:'الفرق عن نظام الشركة',cmpRes:'النتيجة',cmpBest:'الأفضل للشركة',
  prBtn:'طباعة جدول السداد',prWait:'اكتب سعر الوحدة للشركة والعميل الأول.',prFix:'مجموع دفعات العميل مش بيساوي سعر الوحدة. ظبطه الأول وبعدين اطبع.',prSaved:'الورقة نزلت. افتحها وهتطبع لوحدها.',prNeedDlv:'اكتب موعد الاستلام الأول عشان تاريخ الصيانة يتحسب (قبله بـ 6 شهور).',
  pTitle:'جدول السداد',pClient:'اسم العميل',pUnit:'الوحدة',pArea:'المساحة',pPrice:'سعر الوحدة',pM2:'سعر المتر',pDlv:'موعد الاستلام',pDp:'المقدم',pInst:'الأقساط',pInstV:(n,f)=>n+' قسط'+(f?' '+f:''),pDate:'التاريخ',pCur:'ج.م',pSqm:'م²',pH:['م','البيان','تاريخ الاستحقاق','المبلغ (ج.م)','النسبة'],pRowDp:'المقدم',pRowPay:'دفعة',pRowInst:n=>'قسط '+n,pRowMnt:'وديعة الصيانة (10%)',pTot:'إجمالي سعر الوحدة',pMnt:'وديعة الصيانة',pAll:'الإجمالي شامل الصيانة',pSigC:'توقيع العميل',pSigM:'توقيع الإدارة',pSName:'الاسم',pSSig:'التوقيع',pSDate:'التاريخ',pFile:'جدول السداد',
  vCheck:'راجع الأرقام',vCheckSub:(c,k)=>'مجموع الدفعات مش بيساوي سعر الوحدة في '+(c&&k?'نظام الشركة وعرض العميل':c?'نظام الشركة':'عرض العميل')+'. ظبطه الأول عشان النتيجة تبقى صح.',
  countAuto:(n,y)=>'محسوبة على '+n+' قسط، زي مدة نظام الشركة ('+y+' سنين). لو عرض العميل مختلف، اكتب السنين أو العدد.',
  splitCap:(a,n)=>' كتبت '+a+' قسط، والعرض فيه '+n+' بس.',
- minNow:'أقل مبلغ يدفعه دلوقتي والمتبقي من المقدم يتقسم بنفس الطريقة',splitImp:'مش كفاية حتى لو دفع المقدم كله',applyNow:'استخدم المبلغ ده',sRest:(d,s,q)=>'المتبقي من المقدم '+d+' على أول '+(s===1?'قسط':s+' أقساط')+' (القسط '+q+')',
+ minNow:'أقل مبلغ يدفعه دلوقتي والمتبقي من المقدم يتقسم بنفس الطريقة',splitImp:'مش كفاية حتى لو دفع المقدم كله',applyNow:'افتح المبلغ ده كعرض جديد',sRest:(d,s,q)=>'المتبقي من المقدم '+d+' على أول '+(s===1?'قسط':s+' أقساط')+' (القسط '+q+')',
  resultsAria:'النتائج',pvC:'القيمة الحالية: الشركة',pvK:'القيمة الحالية: العميل',beP:'قيمة الوحدة الكاملة لو فيه خسارة',bePs:'سعر العميل + الفرق',beM2:'سعر المتر بعد الجدولة',
  sugH:'اقتراح يخلي العرض مقبول',target:'حد الخسارة المسموح',t25:'2.5% (عادي)',t0:'0% (بدون خسارة)',
  copy:'نسخ ملخص العرض',xlBtn:'تنزيل Excel',xlWait:'اكتب أرقام العرضين الأول.',xlWorking:'بجهّز الملف…',xlSaved:'اتنزل الملف. افتحه في Excel والأرقام هتتحسب لوحدها.',xlNA:'التنزيل مش متاح في العرض ده. افتح الصفحة من المتصفح على الكمبيوتر.',xlErr:'ما اتنزلش الملف. جرّب تاني.',xlTooMany:n=>'الملف ما نزلش: الشيت بياخد 125 دفعة بس، والجدول فيه '+n+'. قلل المدة أو غيّر دورية الأقساط.',reset:'ابدأ من جديد',summaryAria:'ملخص العرض',
@@ -526,7 +528,7 @@ ar:{
  discVal:'قيمة الخصم ',m2Diff:'الفرق عن سعر متر العميل ',
  okNow:'العرض الحالي جوه الحد',notOk:'العرض الحالي محتاج تعديل',accepted:'✓ مقبول',outside:'✗ غير مقبول',
  minP:'أقل سعر بنفس المقدم والدفعات والأقساط',minDp:'أقل مقدم بنفس السعر والدفعات والأقساط',
- needInst:'محتاج أقساط',impossible:'مش ممكن حتى لو كاش',applyP:'استخدم السعر ده',applyDp:'استخدم المقدم ده',
+ needInst:'محتاج أقساط',impossible:'مش ممكن حتى لو كاش',applyP:'افتح السعر ده كعرض جديد',applyDp:'افتح المقدم ده كعرض جديد',
  needPv:'قيمة حالية ناقصة (تتغطى بزيادة المقدم بنفس المبلغ)',autoSug:'الاقتراحات التلقائية',autoSugEq:'بتشتغل في وضع الأقساط المتساوية',
  ledInfo:(a,b)=>'الشركة: '+a+' قسط · العميل: '+b+' قسط',
  resetMsg:'اتمسح كل حاجة. ابدأ اكتب العرض الجديد.',copied:'اتنسخ الملخص.',copyFail:'النسخ التلقائي مش متاح هنا. الملخص متحدد تحت، انسخه بإيدك.',
@@ -563,13 +565,13 @@ en:{
  ngSay_half:o=>'"Let us meet halfway: '+o.dp+' down ('+o.pc+'), '+o.n+' installments instead of '+o.n0+', at '+o.q+' each."',
  ngSay_priceDp:o=>'"I can do '+o.P+' if the down payment is '+o.dp+' ('+o.pc+'), with '+o.n+' installments of '+o.q+'."',ngSay_priceTerm:o=>'"I can do '+o.P+' if you pay over '+o.n+' installments instead of '+o.n0+', at '+o.q+' each."',
  ngSay_price:o=>'"We keep your terms exactly, and the price becomes '+o.P+'."',
- offersL:'Client offers',offerN:n=>'Offer '+n,addOffer:'+ New offer',delOffer:'Delete offer',undoDel:n=>'Restore offer '+n,cmpH:'Compare offers',cmpPrice:'Price',cmpRest:'Rest of down payment',cmpRestV:(a,n)=>a+' over the first '+n,cmpInst:'Installments',cmpLast:'Last installment',cmpDlv:'Collected by delivery',cmpPv:'Present value',cmpDiff:'Difference from company plan',cmpRes:'Result',cmpBest:'Best for the company',
+ offersL:'Client offers',offerN:n=>'Offer '+n,offer1:'Client’s offer',ngT_minP:'Lowest price',ngT_minDp:'Lowest down payment',ngT_minNow:'Lowest amount now',addOffer:'+ New offer',delOffer:'Delete offer',undoDel:n=>'Restore: '+n,cmpH:'Compare offers',cmpPrice:'Price',cmpRest:'Rest of down payment',cmpRestV:(a,n)=>a+' over the first '+n,cmpInst:'Installments',cmpLast:'Last installment',cmpDlv:'Collected by delivery',cmpPv:'Present value',cmpDiff:'Difference from company plan',cmpRes:'Result',cmpBest:'Best for the company',
  prBtn:'Print schedule',prWait:'Enter the company and client unit prices first.',prFix:'The client payments do not add up to the unit price. Fix this, then print.',prSaved:'File downloaded. Open it and it prints itself.',prNeedDlv:'Enter the delivery date first, so the maintenance date (6 months before it) can be worked out.',
  pTitle:'Payment Schedule',pClient:'Client name',pUnit:'Unit',pArea:'Area',pPrice:'Unit price',pM2:'Price per m²',pDlv:'Delivery date',pDp:'Down payment',pInst:'Installments',pInstV:(n,f)=>n+(f?' '+f.toLowerCase():''),pDate:'Date',pCur:'EGP',pSqm:'m²',pH:['#','Description','Due date','Amount (EGP)','Percent'],pRowDp:'Down payment',pRowPay:'Lump payment',pRowInst:n=>'Installment '+n,pRowMnt:'Maintenance deposit (10%)',pTot:'Total unit price',pMnt:'Maintenance deposit',pAll:'Total including maintenance',pSigC:'Client signature',pSigM:'Management signature',pSName:'Name',pSSig:'Signature',pSDate:'Date',pFile:'Payment Schedule',
  vCheck:'Check the numbers',vCheckSub:(c,k)=>'The payments do not add up to the unit price in the '+(c&&k?'company plan and the client offer':c?'company plan':'client offer')+'. Fix this first to get a valid result.',
  countAuto:(n,y)=>'Using '+n+' installments, the same term as the company plan ('+y+' years). If the client offer is different, type the years or the number.',
  splitCap:(a,n)=>' You entered '+a+', but the offer has only '+n+' installments.',
- minNow:'Lowest amount paid now, with the rest of the down payment split the same way',splitImp:'Not enough even with the full down payment now',applyNow:'Use this amount',sRest:(d,s,q)=>'Rest of down payment '+d+' over the first '+(s===1?'installment':s+' installments')+' ('+q+' each)',
+ minNow:'Lowest amount paid now, with the rest of the down payment split the same way',splitImp:'Not enough even with the full down payment now',applyNow:'Use this amount as a new offer',sRest:(d,s,q)=>'Rest of down payment '+d+' over the first '+(s===1?'installment':s+' installments')+' ('+q+' each)',
  resultsAria:'Results',pvC:'Present value: company',pvK:'Present value: client',beP:'Full unit value if there is a loss',bePs:'Client price + difference',beM2:'Price per m² after rescheduling',
  sugH:'Make the offer acceptable',target:'Allowed loss limit',t25:'2.5% (normal)',t0:'0% (no loss)',
  copy:'Copy offer summary',xlBtn:'Download Excel',xlWait:'Fill in both plans first.',xlWorking:'Preparing the file…',xlSaved:'File downloaded. Open it in Excel and the numbers recalculate.',xlNA:'Downloading isn\'t available in this view. Open the page in a browser on a computer.',xlErr:'The file wasn\'t downloaded. Try again.',xlTooMany:n=>'Not downloaded: the sheet holds 125 payments and this plan has '+n+'. Use a shorter term or a longer installment frequency.',reset:'Start over',summaryAria:'Offer summary',
@@ -588,7 +590,7 @@ en:{
  discVal:'Discount value ',m2Diff:'Difference from client price per m² ',
  okNow:'The current offer is within the limit',notOk:'The current offer needs changes',accepted:'✓ Acceptable',outside:'✗ Not acceptable',
  minP:'Lowest price with the same down payment, lump payments and installments',minDp:'Lowest down payment with the same price, lump payments and installments',
- needInst:'Needs installments',impossible:'Not possible even in cash',applyP:'Use this price',applyDp:'Use this down payment',
+ needInst:'Needs installments',impossible:'Not possible even in cash',applyP:'Use this price as a new offer',applyDp:'Use this down payment as a new offer',
  needPv:'Present value shortfall (covered by raising the down payment by the same amount)',autoSug:'Automatic suggestions',autoSugEq:'Available in equal installments mode',
  ledInfo:(a,b)=>'Company: '+a+' payments · Client: '+b+' payments',
  resetMsg:'Cleared. Start entering the new offer.',copied:'Summary copied.',copyFail:'Automatic copy isn\'t available here. The summary is selected below; copy it manually.',
@@ -749,22 +751,30 @@ function setMode(m,keep){
 // ---------- offers: the client panel holds one at a time (the open one); the company plan is shared by all ----------
 const K_IDS=['kPrice','kDp','kDpPctIn','kRestYN','kSplit','kSpN','kRest','kRestPct','kYears','kCount','kFreq','kStart'],MAXO=6;
 let offers=[],cur=0,removed=null;
-const readOffer=()=>({no:offers[cur]?offers[cur].no:1,v:Object.fromEntries(K_IDS.map(i=>[i,$(i).value])),mode,custom,payments,dpMode,restMode,termMode,kFirst,customAuto});
+const readOffer=()=>({no:offers[cur]?offers[cur].no:1,nm:offers[cur]?offers[cur].nm:undefined,v:Object.fromEntries(K_IDS.map(i=>[i,$(i).value])),mode,custom,payments,dpMode,restMode,termMode,kFirst,customAuto});
 function putVars(o){mode=o.mode;custom=o.custom;payments=o.payments;dpMode=o.dpMode;restMode=o.restMode;termMode=o.termMode;kFirst=o.kFirst;customAuto=o.customAuto;}
 function withOffer(o,fn){const keep=readOffer();putVars(o);peek=o.v;
   try{if(mode==='cu')followEqual();const res=fn();o.custom=custom;o.customAuto=customAuto;return res;}finally{peek=null;putVars(keep);}}
-function showOffer(i){cur=i;const o=offers[i];K_IDS.forEach(k=>$(k).value=o.v[k]);putVars(o);syncFirst();setMode(mode,true);}
+function showOffer(i){cur=i;$('sugMsg').textContent='';const o=offers[i];K_IDS.forEach(k=>$(k).value=o.v[k]);putVars(o);syncFirst();setMode(mode,true);}
 function openOffer(i){if(i===cur||!offers[i])return;offers[cur]=readOffer();removed=null;showOffer(i);}
 // a new offer starts as a copy of the open one, so only what differs is typed
-function addOffer(){if(offers.length>=MAXO)return;offers[cur]=readOffer();removed=null;const o=JSON.parse(JSON.stringify(offers[cur]));o.no=Math.max(...offers.map(x=>x.no))+1;offers.push(o);showOffer(offers.length-1);$('kPrice').focus();}
+// nm = the suggestion it came from (gives the offer its name); edit = what changes in the copy
+function forkOffer(nm,src,edit){if(offers.length>=MAXO){$('sugMsg').textContent=T('ngFull');return false;}
+  offers[cur]=readOffer();removed=null;const o=JSON.parse(JSON.stringify(src||offers[cur]));o.nm=nm;o.no=Math.max(...offers.map(x=>x.no))+1;offers.push(o);negOpen=false;showOffer(offers.length-1);
+  if(edit){edit();calc();}
+  if(nm)$('cmpBox').scrollIntoView({block:'start'});return true;}
+function addOffer(){if(forkOffer())$('kPrice').focus();}
+const NAMES=['dp','split','lump','term','half','price','priceDp','priceTerm','minP','minDp','minNow'];
+function offerName(o){if(!o.nm)return +o.no===1?T('offer1'):T('offerN',+o.no);
+  const k=offers.filter(x=>x.nm===o.nm&&x.no<o.no).length;return T('ngT_'+o.nm)+(k?' ('+(k+1)+')':'');}
 function delOffer(){if(offers.length<2)return;offers[cur]=readOffer();removed={o:offers[cur],i:cur};offers.splice(cur,1);showOffer(Math.min(cur,offers.length-1));}
 function undoDel(){if(!removed)return;const {o,i}=removed;offers[cur]=readOffer();removed=null;offers.splice(i,0,o);showOffer(i);}
 const allowed=()=>$('target').value===''?0.025:val('target')/100; // loss the user accepts; an empty box means the usual 2.5%
 let tabsHtml='';
 function renderTabs(){const n=Math.max(1,offers.length);
-  const h=(offers.length?offers:[{no:1}]).map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${i===cur}">${T('offerN',+o.no)}</button>`).join('')
+  const h=(offers.length?offers:[{no:1}]).map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${i===cur}">${offerName(o)}</button>`).join('')
     +(n<MAXO?`<button type="button" class="add" data-o="add">${T('addOffer')}</button>`:'')
-    +(removed?`<button type="button" class="del" data-o="undo">${T('undoDel',+removed.o.no)}</button>`:n>1?`<button type="button" class="del" data-o="del">${T('delOffer')}</button>`:'');
+    +(removed?`<button type="button" class="del" data-o="undo">${T('undoDel',offerName(removed.o))}</button>`:n>1?`<button type="button" class="del" data-o="del">${T('delOffer')}</button>`:'');
   if(h!==tabsHtml){tabsHtml=h;$('oTabs').innerHTML=h;}}
 const isOff=S=>S.rem<-0.5||(S.n===0&&Math.abs(S.rem)>=1);
 function renderCompare(){const box=$('cmpBox');
@@ -778,7 +788,7 @@ function renderCompare(){const box=$('cmpBox');
   const L=x=>`<span class="ltr">${x}</span>`,pc=(a,P)=>L(fmt(a))+` <small class="ltr">(${(a/P*100).toFixed(1)}%)</small>`;
   const row=(k,c,f)=>`<tr><th scope="row">${T(k)}</th><td>${c}</td>${list.map((x,i)=>`<td class="${i===cur?'on':''}">${x?f(x):'—'}</td>`).join('')}</tr>`;
   const some=f=>list.some(x=>x&&f(x));
-  const h=`<table><thead><tr><th></th><th scope="col">${T('compH')}</th>${offers.map((o,i)=>`<th scope="col" class="${i===cur?'on':''}">${i===cur?T('offerN',+o.no):`<button type="button" data-o="${i}">${T('offerN',+o.no)}</button>`}</th>`).join('')}</tr></thead><tbody>`
+  const h=`<table><thead><tr><th></th><th scope="col">${T('compH')}</th>${offers.map((o,i)=>`<th scope="col" class="${i===cur?'on':''}">${i===cur?offerName(o):`<button type="button" data-o="${i}">${offerName(o)}</button>`}</th>`).join('')}</tr></thead><tbody>`
     +row('cmpPrice',L(fmt(C.P)),x=>L(fmt(x.K.P)))+row('dp',pc(C.dp,C.P),x=>pc(x.K.dp,x.K.P))
     +(some(x=>x.K.sp.s)?row('cmpRest','—',x=>x.K.sp.s?T('cmpRestV',L(fmt(x.K.sp.def)),x.K.sp.s):'—'):'')
     +(C.paySum||some(x=>x.eq&&x.K.paySum)?row('paysSum',C.paySum?pc(C.paySum,C.P):'—',x=>x.eq&&x.K.paySum?pc(x.K.paySum,x.K.P):'—'):'')
@@ -843,10 +853,9 @@ function renderNeg(){const btn=$('negBtn'),box=$('negBox');btn.classList.toggle(
       <button type="button" class="btn${i?' ghost':''}" data-n="${i}">${T('ngUse')}</button></article>`;};
   const steps=[];if(D.open)steps.push([T('ngS1'),D.open]);D.list.forEach((q,i)=>steps.push([i===0?T(D.open?'ngS2':'ngS1b',1):T('ngS3',i+1),q]));
   box.innerHTML=`<p>${T('ngIntro',loss(D.now.p),L(lim+'%'))}</p><div class="ncards">${D.list.map(card).join('')}</div>
-    <div class="nsteps"><h3>${T('ngPlan')}</h3><ol>${steps.map(([h,q])=>`<li><b>${h}</b>${dealSay(q,D)}</li>`).join('')}<li><b>${T('ngStop')}</b>${T('ngStopV',L(lim+'%'))}</li></ol></div><p id="negMsg" role="status"></p>`;}
+    <div class="nsteps"><h3>${T('ngPlan')}</h3><ol>${steps.map(([h,q])=>`<li><b>${h}</b>${dealSay(q,D)}</li>`).join('')}<li><b>${T('ngStop')}</b>${T('ngStopV',L(lim+'%'))}</li></ol></div>`;}
 // a deal opens as a new offer next to the client's own, so both stay in the comparison
-function useDeal(q){if(!q)return;if(offers.length>=MAXO){$('negMsg').textContent=T('ngFull');return;}
-  offers[cur]=readOffer();removed=null;const o=JSON.parse(JSON.stringify(q.o));o.v.kPrice=groupNum(o.v.kPrice.replace(/,/g,''));o.v.kDp=groupNum(o.v.kDp.replace(/,/g,''));o.no=Math.max(...offers.map(x=>x.no))+1;offers.push(o);negOpen=false;showOffer(offers.length-1);$('cmpBox').scrollIntoView({block:'start'});}
+function useDeal(q){if(!q)return;const o=JSON.parse(JSON.stringify(q.o));o.v.kPrice=groupNum(o.v.kPrice.replace(/,/g,''));o.v.kDp=groupNum(o.v.kDp.replace(/,/g,''));forkOffer(q.k,o);}
 
 function payNote(el,S,show,noInstKey){
   if(!show){el.hidden=true;return;}
@@ -994,9 +1003,9 @@ function calc(){
       ${sp.s?`<div class="sitem"><span>${T('minNow')}</span><b class="ltr">${nowOk?fmt(minNow):T('splitImp')}</b>
         ${nowOk?`<button type="button" class="btn ghost" id="applyNow">${T('applyNow')}</button>`:''}</div>`:`<div class="sitem"><span>${T('minDp')}</span><b class="ltr">${dpFeasible?fmt(minDp):eq.n?T('impossible'):T('needInst')}</b>
         ${dpFeasible?`<button type="button" class="btn ghost" id="applyDp">${T('applyDp')}</button>`:''}</div>`}`;
-    if(eq.n) $('applyP').onclick=()=>{$('kPrice').value=groupNum(String(Math.ceil(Math.max(minP,dp+sp.def+eq.paySum))+(dpMode==='pct'?1:0)));calc();};
-    if(sp.s&&nowOk) $('applyNow').onclick=()=>{const v=Math.min(Math.ceil(minNow),Math.round(full));dpMode='amt';$('kDp').value=groupNum(String(v));if(restMode!=='auto'){restMode='amt';$('kRest').value=groupNum(String(Math.round(full-v)));}calc();};
-    if(!sp.s&&dpFeasible) $('applyDp').onclick=()=>{dpMode='amt';$('kDp').value=Math.ceil(minDp);calc();};
+    if(eq.n) $('applyP').onclick=()=>forkOffer('minP',null,()=>{$('kPrice').value=groupNum(String(Math.ceil(Math.max(minP,dp+sp.def+eq.paySum))+(dpMode==='pct'?1:0)));});
+    if(sp.s&&nowOk) $('applyNow').onclick=()=>forkOffer('minNow',null,()=>{const v=Math.min(Math.ceil(minNow),Math.round(full));dpMode='amt';$('kDp').value=groupNum(String(v));if(restMode!=='auto'){restMode='amt';$('kRest').value=groupNum(String(Math.round(full-v)));}});
+    if(!sp.s&&dpFeasible) $('applyDp').onclick=()=>forkOffer('minDp',null,()=>{dpMode='amt';$('kDp').value=groupNum(String(Math.ceil(minDp)));});
   } else {
     const need = Math.max(0, -(diff) - t*K.P);
     sb.innerHTML=status+`<div class="sitem"><span>${T('needPv')}</span><b class="ltr">${fmt(need)}</b></div>
@@ -1037,7 +1046,7 @@ ${T('sDp')} ${fmt(L.C.dp)}
 ${payLines(L.C.pays)}${L.C.n?T('sInst',L.C.n,fq[$('cFreq').value],fmt(L.C.inst)):''}
 ${T('sPv')}: ${fmt(L.pvC)}
 
-${offers.length>1?T('offerN',offers[cur].no):T('sOffer')}: ${fmt(L.K.P)} (${T('sPerM2')} ${fmt(L.kM2)})
+${offers.length>1?offerName(offers[cur]):T('sOffer')}: ${fmt(L.K.P)} (${T('sPerM2')} ${fmt(L.kM2)})
 ${T('sDp')} ${fmt(val('kDp'))}${L.K.sp.s?`\n${T('sRest',fmt(L.K.sp.def),L.K.sp.s,fmt(L.K.inst+L.K.sp.x))}`:''}
 ${kLine}
 ${T('sPv')}: ${fmt(L.pvK)}
@@ -1083,7 +1092,7 @@ function oldSplit(o){if(o.restMode||!o.kSplit||o.kSplit==='off')return;
   o.kDp=o.kNow;o.kDpPctIn=o.kNowPct;o.dpMode=o.nowMode==='amt'?'amt':'pct';}
 function load(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(!o)return false;if(o.langV===2&&(o.lang==='en'||o.lang==='ar'))lang=o.lang;if(!('cPrice' in o)||isSample(o))return false;oldSplit(o);if(!o.kRestYN){const on=o.kSplit==='year'||o.kSplit==='n';o.kRestYN=on?'yes':'no';if(!on)o.kSplit='year';} /* the no-split choice used to be in the kSplit list */ if(!o.freqV&&o.kFreq==='12'&&!o.kPrice&&!o.kCount)o.kFreq='3'; // untouched old default
   const put=(i,v)=>{if(v!=null&&$(i).value!==v)$(i).value=v;},arr=a=>Array.isArray(a)?a:[];IDS.forEach(i=>put(i,o[i]));custom=arr(o.custom);payments=arr(o.payments);cPayments=arr(o.cPayments);customAuto=o.customAuto||'';delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';restMode=['pct','amt'].includes(o.restMode)?o.restMode:'auto';termMode=o.termMode==='auto'||!(o.termMode==='y'?o.kYears:o.kCount)?'auto':o.termMode==='y'?'y':'n';cTermMode=o.cTermMode==='n'?'n':'y';mode=o.mode||'eq';
-  offers=arr(o.offers).filter(x=>x&&x.v&&typeof x.v==='object'&&Array.isArray(x.custom)&&Array.isArray(x.payments)&&+x.no>0);cur=offers.length?Math.min(Math.max(0,Math.round(+o.cur||0)),offers.length-1):0;removed=null;
+  offers=arr(o.offers).filter(x=>x&&x.v&&typeof x.v==='object'&&Array.isArray(x.custom)&&Array.isArray(x.payments)&&+x.no>0);offers.forEach(x=>{if(!NAMES.includes(x.nm))x.nm=undefined;});cur=offers.length?Math.min(Math.max(0,Math.round(+o.cur||0)),offers.length-1):0;removed=null;
   put('baseDate',!o.cPrice&&!o.kPrice&&(!o.savedOn||o.baseDate===o.savedOn)?todayStr():o.baseDate);return true;}catch(e){return false;}}
 
 function setLang(l){lang=l;applyLang();if(mode==='cu')renderCustom();renderPays();calc();$('copyMsg').textContent='';$('copyFallback').hidden=true;}
@@ -1213,7 +1222,7 @@ async function downloadXlsx(){
     // file name: <client> - <unit> - NPV - <today>; any part that is empty is skipped
     const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
     const td2=new Date(),dName=String(td2.getDate()).padStart(2,'0')+'-'+String(td2.getMonth()+1).padStart(2,'0')+'-'+td2.getFullYear();
-    await dl.save({filename:[clean($('clientName').value),clean($('unitLoc').value),'NPV',offers.length>1?T('offerN',offers[cur].no):'',dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
+    await dl.save({filename:[clean($('clientName').value),clean($('unitLoc').value),'NPV',offers.length>1?clean(offerName(offers[cur])):'',dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
     msg.textContent=T('xlSaved');
   }catch(e){xlTpl=null;const c=e&&e.code;
     msg.textContent=c==='declined'?'':(c==='unavailable'||c==='not_granted'||c==='extension_not_enabled'||c==='host_unavailable'||c==='capability_disabled'||c==='capability_removed')?T('xlNA'):T('xlErr');}
