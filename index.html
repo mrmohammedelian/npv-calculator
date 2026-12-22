@@ -995,21 +995,19 @@ async function downloadXlsx(){
     // every date in the sheet shows as dd/mm/yyyy, whatever the computer's region (the sheet mixed m/d/yyyy and the region's own format)
     const sty=await zip.file('xl/styles.xml').async('string');
     zip.file('xl/styles.xml',sty.replace(/(<numFmt numFmtId="164" formatCode=")[^"]*"/,'$1dd/mm/yyyy;@"').replace(/numFmtId="14"/g,'numFmtId="164"'));
-    // sheet tab: "Elian NPV <client>" (Excel: max 31 chars, none of []:*?/\, no leading/trailing ')
-    const cn=($('clientName').value||'').replace(/[\[\]:*?\/\\]/g,'').replace(/^'+|'+$/g,'').trim();
-    // "Elian NPV <client> <today>" or "Elian NPV <today>"; Excel tabs hold 31 chars, so a long client name is cut at a word
-    const td=new Date(),dStr=String(td.getDate()).padStart(2,'0')+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+td.getFullYear();
-    const room=31-('Elian NPV  '+dStr).length;
-    let cut=cn;if(cut.length>room){cut=cut.slice(0,room);const sp=cut.lastIndexOf(' ');if(sp>0)cut=cut.slice(0,sp);}
-    cut=cut.replace(/'+$/,'').trim();
-    const tab=cut?'Elian NPV '+cut+' '+dStr:'Elian NPV '+dStr;
+    // sheet tab: "<client> <unit> NPV" (Excel: max 31 chars, none of []:*?/\\, no leading/trailing ');
+    // a long client name is cut at a word so the unit always shows
+    const tabTxt=v=>(v||'').replace(/[\[\]:*?\/\\]/g,'').replace(/\s+/g,' ').trim();
+    const un=tabTxt($('unitLoc').value).slice(0,26).trim(),room=31-' NPV'.length-(un?un.length+1:0);
+    let cut=tabTxt($('clientName').value);if(cut.length>room){const mid=cut[room]!==' ';cut=cut.slice(0,Math.max(0,room));const sp=cut.lastIndexOf(' ');if(mid&&sp>0)cut=cut.slice(0,sp);}
+    const tab=[cut.trim(),un,'NPV'].filter(Boolean).join(' ').replace(/^'+/,'');
     const wbx=await zip.file('xl/workbook.xml').async('string');
-    zip.file('xl/workbook.xml',wbx.replace(/<sheet name="[^"]*"/,'<sheet name="'+xmlEsc(tab)+'"'));
+    zip.file('xl/workbook.xml',wbx.replace(/<sheet name="[^"]*"/,()=>'<sheet name="'+xmlEsc(tab)+'"'));
     const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
-    // file name: Elian NPV - <client> - <unit> - <today>; any part that is empty is skipped
+    // file name: <client> - <unit> - NPV - <today>; any part that is empty is skipped
     const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
     const td2=new Date(),dName=String(td2.getDate()).padStart(2,'0')+'-'+String(td2.getMonth()+1).padStart(2,'0')+'-'+td2.getFullYear();
-    await dl.save({filename:['Elian NPV',clean($('clientName').value),clean($('unitLoc').value),dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
+    await dl.save({filename:[clean($('clientName').value),clean($('unitLoc').value),'NPV',dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
     msg.textContent=over>MAXR?T('xlTooMany',over):T('xlSaved');
   }catch(e){xlTpl=null;const c=e&&e.code;
     msg.textContent=c==='declined'?'':(c==='unavailable'||c==='not_granted'||c==='extension_not_enabled'||c==='host_unavailable'||c==='capability_disabled'||c==='capability_removed')?T('xlNA'):T('xlErr');}
