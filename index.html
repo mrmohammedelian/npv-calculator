@@ -42,7 +42,9 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 header p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
 .meta{display:flex;flex-wrap:wrap;gap:10px}
 .meta label{display:grid;gap:2px;font-size:.78rem;color:var(--muted)}
-.meta input{width:170px}
+.meta input{width:152px}
+.meta>label{align-content:end}
+.meta #baseDate{width:146px}
 
 /* verdict */
 .verdict{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;border-inline-start:6px solid var(--state,var(--accent))}
@@ -92,8 +94,10 @@ input[data-num]{direction:ltr;text-align:right}
 .topbar{display:flex;justify-content:flex-start;direction:ltr;margin-bottom:-10px}
 .langsw{direction:ltr}
 .datecol{display:grid;gap:6px;align-content:start}
-.xlbox{display:grid;gap:3px;justify-items:start;max-width:240px;margin-top:4px}
-.xlbtn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.xlbox{display:grid;gap:3px;justify-items:start;align-content:end}
+.xlbox #xlMsg{order:-1;width:0;min-width:100%}
+.xlbox #xlMsg:empty{display:none}
+.xlbtn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:.74rem;font-weight:600;padding:3px 7px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
 .xlbtn:hover{background:var(--accent-soft)}
 #xlMsg{font-size:.75rem;color:var(--muted)}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -140,7 +144,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .cmp thead button{font:inherit;font-weight:600;border:0;background:none;color:var(--accent);padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .cmp .ok{color:var(--good);font-weight:600}.cmp .no{color:var(--bad);font-weight:600}.cmp .chk{color:var(--warn);font-weight:600}
 .cmp .best{display:inline-block;margin-top:3px;font-size:.74rem;padding:1px 8px;border-radius:999px;background:var(--good-soft);color:var(--good)}
-.xlbox .btns{display:flex;flex-wrap:wrap;gap:6px}
+.xlbox .btns{display:flex;flex-wrap:wrap;gap:5px;min-height:42px;align-items:center}
 #printDoc{display:none}
 
 /* results */
@@ -161,8 +165,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .meta .dual{display:flex;gap:6px;align-items:end}
 .meta .dual .orsep{height:42px;display:flex;align-items:center;font-size:.8rem;color:var(--muted);padding-inline:2px}
 .meta .dual .sub{display:grid;gap:2px;font-size:.7rem;color:var(--muted)}
-.meta .dual input[data-num]{width:84px}
-.meta .dual input[type=date]{width:150px}
+.meta .dual input[data-num]{width:72px}
+.meta .dual input[type=date]{width:144px}
 .kv.dlvkv{background:var(--warn-soft)}
 .kv.dlvkv span{color:var(--warn)}
 tr.dlv td{background:var(--warn-soft);color:var(--warn);font-weight:600;text-align:center;font-family:var(--font-display)}
@@ -249,8 +253,8 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
       <label for="unitLoc"><span data-t="unitLoc">الموقع / الوحدة</span><input autocomplete="off" id="unitLoc" type="text" value=""></label>
       <label for="baseDate"><span data-t="baseDate">تاريخ الحساب</span><input autocomplete="off" id="baseDate" type="date"></label>
       <div class="field" role="group" aria-labelledby="dlvL" style="font-size:.78rem;color:var(--muted);gap:2px"><span id="dlvL" data-t="dlv"></span>
-        <div class="dual"><label for="dlvM" class="sub"><span data-t="dlvMonths"></span><input id="dlvM" type="text" inputmode="decimal" autocomplete="off" data-num min="0" step="1" data-tp="monthsPh"></label><span class="orsep" data-t="orWord"></span><label for="dlvD" class="sub"><span data-t="dlvOrDate"></span><input autocomplete="off" id="dlvD" type="date" data-ta="dlv"></label></div>
-        <div class="xlbox"><div class="btns"><button type="button" class="xlbtn" id="xlBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="xlBtn"></span></button><button type="button" class="xlbtn" id="prBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H2.5V6h11v5.5h-2M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-t="prBtn"></span></button><button type="button" class="xlbtn" id="apBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H2.5V6h11v5.5h-2M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-t="apBtn"></span></button></div><span id="xlMsg" role="status"></span></div></div>
+        <div class="dual"><label for="dlvM" class="sub"><span data-t="dlvMonths"></span><input id="dlvM" type="text" inputmode="decimal" autocomplete="off" data-num min="0" step="1" data-tp="monthsPh"></label><span class="orsep" data-t="orWord"></span><label for="dlvD" class="sub"><span data-t="dlvOrDate"></span><input autocomplete="off" id="dlvD" type="date" data-ta="dlv"></label></div></div>
+      <div class="xlbox"><div class="btns"><button type="button" class="xlbtn" id="xlBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="xlBtn"></span></button><button type="button" class="xlbtn" id="prBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H2.5V6h11v5.5h-2M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-t="prBtn"></span></button><button type="button" class="xlbtn" id="apBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H2.5V6h11v5.5h-2M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-t="apBtn"></span></button></div><span id="xlMsg" role="status"></span></div>
     </div>
   </header>
 
@@ -482,7 +486,7 @@ ar:{
  compH:'نظام الشركة',cPrice:'سعر الوحدة',area:'المساحة (م²)',cDpPct:'نسبة المقدم',
  freq:'دورية الأقساط',f1:'شهري',f3:'ربع سنوي',f6:'نص سنوي',f12:'سنوي',rate:'نسبة الخصم السنوية',
  cPayH:'دفعات (إن وجد)',payH:'دفعات (إن وجد)',payTag:'بتتخصم من الباقي، والأقساط بتتوزع على اللي فاضل',
- afterMonths:'بعد كام شهر',dlv:'موعد الاستلام',startL:'بداية الأقساط',startStd:()=>'عادي',startDlv:'مع تاريخ الاستلام',startOwn:'مخصص',firstM:'أول قسط بعد كام شهر',firstD:'تاريخ أول قسط',startNeedOwn:'اختار تاريخ أول قسط. لحد ما تختاره، الأقساط ماشية بالنظام العادي.',startNeedDlv:'اكتب موعد الاستلام فوق عشان الأقساط تبدأ معاه. لحد ما تكتبه، الأقساط ماشية بالنظام العادي.',dlvShort:'المحصّل لحد الاستلام',dlvMonths:'بعد كام شهر',dlvOrDate:'التاريخ',orWord:'أو',monthsPh:'عدد الشهور',dlvAmt:'المبلغ المحصّل',dlvRem:'الباقي بعد الاستلام',dlvH:'المحصّل لحد الاستلام',dlvHint:'اكتب موعد الاستلام فوق (بعد كام شهر أو تاريخ) عشان تشوف النسبة اللي اتحصّلت لحد الاستلام.',dlvOn:d=>'لحد '+d,dlvPts:'نقطة',dlvRow:d=>'الاستلام · '+d,sDlv:'المحصّل لحد الاستلام',payDate:'التاريخ',monthsShort:'شهر',amount:'المبلغ',addPay:'+ دفعة',dp:'المقدم',paysSum:'الدفعات',reL:'الباقي (RE)',qL:'القسط (Q)',inst:'القسط',m2:'سعر المتر',
+ afterMonths:'بعد كام شهر',dlv:'موعد الاستلام',startL:'بداية الأقساط',startStd:()=>'عادي',startDlv:'مع تاريخ الاستلام',startOwn:'مخصص',firstM:'أول قسط بعد كام شهر',firstD:'تاريخ أول قسط',startNeedOwn:'اختار تاريخ أول قسط. لحد ما تختاره، الأقساط ماشية بالنظام العادي.',startNeedDlv:'اكتب موعد الاستلام فوق عشان الأقساط تبدأ معاه. لحد ما تكتبه، الأقساط ماشية بالنظام العادي.',dlvShort:'المحصّل لحد الاستلام',dlvMonths:'بعد كام شهر',dlvOrDate:'التاريخ',orWord:'أو',monthsPh:'شهور',dlvAmt:'المبلغ المحصّل',dlvRem:'الباقي بعد الاستلام',dlvH:'المحصّل لحد الاستلام',dlvHint:'اكتب موعد الاستلام فوق (بعد كام شهر أو تاريخ) عشان تشوف النسبة اللي اتحصّلت لحد الاستلام.',dlvOn:d=>'لحد '+d,dlvPts:'نقطة',dlvRow:d=>'الاستلام · '+d,sDlv:'المحصّل لحد الاستلام',payDate:'التاريخ',monthsShort:'شهر',amount:'المبلغ',addPay:'+ دفعة',dp:'المقدم',paysSum:'الدفعات',reL:'الباقي (RE)',qL:'القسط (Q)',inst:'القسط',m2:'سعر المتر',
  cliH:'عرض العميل',modeGroup:'طريقة الأقساط',modeEq:'أقساط متساوية',modeCu:'أقساط مخصصة',
  kPrice:'سعر الوحدة للعميل',kDp:'المقدم',dpAmtL:'المقدم (مبلغ)',dpPctL:'نسبة المقدم',dpAmt:'المبلغ',dpPct:'النسبة',kCount:'عدد الأقساط كلها',kYearsL:'مدة السداد كلها (سنين)',addRow:'+ قسط',fillRest:'وزّع الباقي على آخر قسط',lastInst:'آخر قسط',
  restQ:'تقسيم باقي المقدم؟',yesW:'نعم',noW:'لا',splitL:'باقي المقدم يتقسم على',splitYear:'أقساط أول سنة',splitN:'عدد أقساط معين',splitCount:'على أول كام قسط؟',restL:'المتبقي من المقدم',restAmtL:'المتبقي من المقدم (مبلغ)',restPctL:'المتبقي من المقدم (نسبة)',
