@@ -177,7 +177,25 @@ tr.dlv td{background:var(--warn-soft);color:var(--warn);font-weight:600;text-ali
 .verdictb.is-bad b{color:var(--bad);background:var(--bad-soft)}
 .sitem button{justify-self:start;margin-top:4px;font-size:.8rem;padding:4px 10px}
 .target{display:flex;gap:8px;align-items:center;font-size:.85rem}
-.target select{width:auto}
+.target .pctwrap{width:96px}
+.negbtn{display:none}.negbtn.on{display:inline-flex}
+.neg{display:grid;gap:12px}
+.neg p{margin:0;font-size:.9rem}
+.ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.ncard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start;grid-template-rows:auto auto auto 1fr auto}
+.ncard.top{border:2px solid var(--good)}
+.ncard h3{font-size:.98rem}
+.ncard .bd{display:flex;flex-wrap:wrap;gap:6px;min-height:1.5em}
+.ncard .bd span{font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--good-soft);color:var(--good)}
+.ncard .bd span.c{background:var(--accent-soft);color:var(--accent)}
+.ncard dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:.86rem}
+.ncard dt{color:var(--muted)}.ncard dd{margin:0;font-weight:600}
+.ncard dd s{font-weight:400;color:var(--muted)}
+.ncard .why{font-size:.8rem;color:var(--muted)}
+.ncard .btn{justify-self:start;font-size:.85rem;padding:6px 12px}
+.nsteps{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px}
+.nsteps ol{margin:0;padding-inline-start:1.3em;display:grid;gap:8px;font-size:.9rem}
+.nsteps b{display:block}
 
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #copyMsg{font-size:.85rem;color:var(--good)}
@@ -383,10 +401,12 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
     <div class="row" style="justify-content:space-between">
       <h2 id="sugH" data-t="sugH"></h2>
       <label class="target" for="target"><span data-t="target"></span>
-        <select autocomplete="off" id="target"><option value="2.5" data-t="t25" selected></option><option value="3.5">3.5%</option><option value="4.5">4.5%</option><option value="0" data-t="t0"></option></select>
+        <span class="pctwrap"><input id="target" type="text" inputmode="decimal" autocomplete="off" data-num step="0.5" min="0" value="2.5"></span>
       </label>
     </div>
     <div class="row" id="sugBody"></div>
+    <div><button type="button" class="btn negbtn" id="negBtn" aria-expanded="false" aria-controls="negBox"></button></div>
+    <div class="neg" id="negBox" hidden></div>
   </section>
 
   <div class="actions">
@@ -468,9 +488,22 @@ ar:{
  splitOk:o=>'مقدم الشركة '+o.c+'%: العميل بيدفع '+o.k+'% دلوقتي، والمتبقي '+o.p+'% ('+o.d+') على أول '+(o.s===1?'قسط':o.s+' أقساط')+'. '+(o.s===1?'القسط ده بيزيد ':'كل قسط فيهم بيزيد ')+o.x+' ويبقى '+o.q+'.',
  splitDiff:(t,c,less)=>' المدفوع والمتبقي مع بعض '+t+'%، '+(less?'أقل':'أكتر')+' من مقدم الشركة ('+c+'%).',
  splitNone:(k,c)=>'مفيش متبقي: العميل بيدفع '+k+'%، ومقدم الشركة '+c+'%.',splitNeedN:'اكتب المتبقي هيتقسم على أول كام قسط. لحد ما تكتبه، المبلغ ده داخل في الأقساط العادية.',splitNoInst:'مفيش أقساط يتقسم عليها المتبقي. اكتب مدة السداد أو عدد الأقساط تحت.',
+ ngBtn:'اقترح حلول للتفاوض',ngHide:'إخفاء الاقتراحات',ngNo:n=>'اقتراح '+n,ngBest:'الأفضل في رأيي',ngLeast:'أقل خسارة للشركة',ngUse:'افتحه كعرض جديد',ngCount:'عدد الأقساط',ngYears:y=>+y===1?'سنة':+y===2?'سنتين':y+(+y>=3&&+y<=10&&+y%1===0?' سنين':' سنة'),ngLump:'دفعة بعد سنة',ngLoss:'الفرق',
+ ngIntro:(a,b)=>'العرض دلوقتي '+a+' والمسموح خسارة '+b+'. الاقتراحات دي بتوصله للمسموح، والأسهل على العميل الأول.',ngNone:'مفيش تعديل في المقدم أو المدة أو السعر بيوصل للنسبة دي. جرّب نسبة خسارة أعلى.',
+ ngWhy:x=>'أقصى مبلغ العميل هيكون دافعه زيادة عن عرضه في أي وقت: '+x+'. كل ما قل، كان أسهل عليه.',ngWhyP:x=>'السعر بيزيد '+x+' عن عرض العميل.',
+ ngT_dp:'زيادة المقدم',ngT_split:'تقسيم باقي المقدم على أول سنة',ngT_lump:'دفعة بعد سنة',ngT_term:'تقليل المدة',ngT_half:'مقدم أعلى ومدة أقل',ngT_price:'نفس النظام بسعر أعلى',ngT_priceDp:'سعر أعلى شوية ومقدم أعلى',ngT_priceTerm:'سعر أعلى شوية ومدة أقل',
+ ngPlan:'خطوات التفاوض مع العميل',ngS1:'ابدأ بطلب أعلى شوية، عشان يبقى عندك مساحة تتنازل',ngS1b:()=>'ابدأ باقتراح 1',ngS2:()=>'لو رفض، انزل لاقتراح 1',ngS3:n=>'لو لسه رافض، اعرض اقتراح '+n,ngStop:'الحد الأخير',ngStopV:x=>'أي حاجة أقل من الاقتراحات دي هتعدّي الخسارة المسموحة '+x+'.',ngFull:'وصلت لأقصى عدد عروض (6). احذف عرض الأول.',
+ pMntS:'الصيانة (10%)',
+ ngSay_dp:o=>'"لو المقدم بقى '+o.dp+' ('+o.pc+')، القسط هينزل لـ '+o.q+' بنفس عدد الأقساط."',
+ ngSay_split:o=>'"المقدم '+(o.same?'زي ما طلبت ':'')+o.dp+' ('+o.pc+')، وباقي المقدم '+o.def+' يتقسم على '+(o.s===1?'أول قسط':'أول '+o.s+' أقساط')+' ('+o.q1+' للقسط)، وبعدهم القسط ينزل لـ '+o.q+'."',
+ ngSay_lump:o=>'"نفس المقدم ونفس عدد الأقساط، بس معاهم دفعة '+o.l+' بعد سنة، والقسط ينزل لـ '+o.q+'."',
+ ngSay_term:o=>'"نفس السعر ونفس المقدم، بس السداد على '+o.n+' قسط بدل '+o.n0+'، والقسط يبقى '+o.q+'."',
+ ngSay_half:o=>'"نتقابل في النص: مقدم '+o.dp+' ('+o.pc+')، و'+o.n+' قسط بدل '+o.n0+'، والقسط '+o.q+'."',
+ ngSay_priceDp:o=>'"ممكن أعملك سعر '+o.P+' لو المقدم '+o.dp+' ('+o.pc+')، والقسط '+o.q+' على '+o.n+' قسط."',ngSay_priceTerm:o=>'"ممكن أعملك سعر '+o.P+' لو السداد على '+o.n+' قسط بدل '+o.n0+'، والقسط '+o.q+'."',
+ ngSay_price:o=>'"نمشي بنفس نظامك بالظبط، والسعر يبقى '+o.P+'."',
  offersL:'عروض العميل',offerN:n=>'عرض '+n,addOffer:'+ عرض جديد',delOffer:'حذف العرض',undoDel:n=>'رجّع عرض '+n,cmpH:'مقارنة العروض',cmpPrice:'السعر',cmpRest:'باقي المقدم',cmpRestV:(a,n)=>a+' على أول '+n,cmpInst:'الأقساط',cmpLast:'آخر قسط',cmpDlv:'المحصّل لحد الاستلام',cmpPv:'القيمة الحالية',cmpDiff:'الفرق عن نظام الشركة',cmpRes:'النتيجة',cmpBest:'الأفضل للشركة',
- prBtn:'طباعة جدول السداد',prWait:'اكتب سعر الوحدة للشركة والعميل الأول.',prFix:'مجموع دفعات العميل مش بيساوي سعر الوحدة. ظبطه الأول وبعدين اطبع.',prSaved:'الورقة نزلت. افتحها وهتطبع لوحدها.',prNoDlv:'تاريخ الصيانة مش مكتوب في الورقة عشان مفيش موعد استلام.',
- pTitle:'جدول السداد',pClient:'اسم العميل',pUnit:'الوحدة',pArea:'المساحة',pPrice:'سعر الوحدة',pM2:'سعر المتر',pDlv:'موعد الاستلام',pDp:'المقدم',pInst:'الأقساط',pInstV:(n,f)=>n+' قسط'+(f?' '+f:''),pDate:'التاريخ',pCur:'ج.م',pSqm:'م²',pH:['م','البيان','تاريخ الاستحقاق','المبلغ (ج.م)','النسبة'],pRowDp:'المقدم',pRowPay:'دفعة',pRowInst:n=>'قسط '+n,pRowMnt:'وديعة الصيانة (10%)',pMntWhen:'قبل الاستلام بـ 6 شهور',pTot:'إجمالي سعر الوحدة',pMnt:'وديعة الصيانة',pAll:'الإجمالي شامل الصيانة',pSigC:'توقيع العميل',pSigM:'توقيع الإدارة',pSName:'الاسم',pSSig:'التوقيع',pSDate:'التاريخ',pFile:'جدول السداد',
+ prBtn:'طباعة جدول السداد',prWait:'اكتب سعر الوحدة للشركة والعميل الأول.',prFix:'مجموع دفعات العميل مش بيساوي سعر الوحدة. ظبطه الأول وبعدين اطبع.',prSaved:'الورقة نزلت. افتحها وهتطبع لوحدها.',prNeedDlv:'اكتب موعد الاستلام الأول عشان تاريخ الصيانة يتحسب (قبله بـ 6 شهور).',
+ pTitle:'جدول السداد',pClient:'اسم العميل',pUnit:'الوحدة',pArea:'المساحة',pPrice:'سعر الوحدة',pM2:'سعر المتر',pDlv:'موعد الاستلام',pDp:'المقدم',pInst:'الأقساط',pInstV:(n,f)=>n+' قسط'+(f?' '+f:''),pDate:'التاريخ',pCur:'ج.م',pSqm:'م²',pH:['م','البيان','تاريخ الاستحقاق','المبلغ (ج.م)','النسبة'],pRowDp:'المقدم',pRowPay:'دفعة',pRowInst:n=>'قسط '+n,pRowMnt:'وديعة الصيانة (10%)',pTot:'إجمالي سعر الوحدة',pMnt:'وديعة الصيانة',pAll:'الإجمالي شامل الصيانة',pSigC:'توقيع العميل',pSigM:'توقيع الإدارة',pSName:'الاسم',pSSig:'التوقيع',pSDate:'التاريخ',pFile:'جدول السداد',
  vCheck:'راجع الأرقام',vCheckSub:(c,k)=>'مجموع الدفعات مش بيساوي سعر الوحدة في '+(c&&k?'نظام الشركة وعرض العميل':c?'نظام الشركة':'عرض العميل')+'. ظبطه الأول عشان النتيجة تبقى صح.',
  countAuto:(n,y)=>'محسوبة على '+n+' قسط، زي مدة نظام الشركة ('+y+' سنين). لو عرض العميل مختلف، اكتب السنين أو العدد.',
  splitCap:(a,n)=>' كتبت '+a+' قسط، والعرض فيه '+n+' بس.',
@@ -517,9 +550,22 @@ en:{
  splitOk:o=>'Company down payment '+o.c+'%: the client pays '+o.k+'% now, and the remaining '+o.p+'% ('+o.d+') goes over the first '+(o.s===1?'installment':o.s+' installments')+'. '+(o.s===1?'It':'Each')+' goes up by '+o.x+' to '+o.q+'.',
  splitDiff:(t,c,less)=>' Paid now plus the rest is '+t+'%, '+(less?'less':'more')+' than the company down payment ('+c+'%).',
  splitNone:(k,c)=>'Nothing left to split: the client pays '+k+'% and the company down payment is '+c+'%.',splitNeedN:'Enter how many of the first installments share the rest. Until then this amount stays in the regular installments.',splitNoInst:'There are no installments to split over. Enter the payment term or the number of installments below.',
+ ngBtn:'Suggest deals to negotiate',ngHide:'Hide suggestions',ngNo:n=>'Suggestion '+n,ngBest:'Best in my view',ngLeast:'Smallest loss for the company',ngUse:'Open as a new offer',ngCount:'Installments',ngYears:y=>y+(+y===1?' year':' years'),ngLump:'Payment after a year',ngLoss:'Difference',
+ ngIntro:(a,b)=>'The offer is at '+a+' and the allowed loss is '+b+'. These deals bring it within the limit, easiest for the client first.',ngNone:'No change to the down payment, term or price reaches this percentage. Try a higher allowed loss.',
+ ngWhy:x=>'The most the client is ever ahead of their own offer: '+x+'. The lower this is, the easier it is to accept.',ngWhyP:x=>'The price goes up '+x+' from the client offer.',
+ ngT_dp:'Higher down payment',ngT_split:'Rest of down payment over the first year',ngT_lump:'Payment after a year',ngT_term:'Shorter term',ngT_half:'Higher down payment and shorter term',ngT_price:'Same terms, higher price',ngT_priceDp:'Higher price and down payment',ngT_priceTerm:'Higher price, shorter term',
+ ngPlan:'Negotiation steps',ngS1:'Open a little higher, to leave room to give way',ngS1b:()=>'Start with suggestion 1',ngS2:()=>'If the client says no, move to suggestion 1',ngS3:n=>'Still no? Offer suggestion '+n,ngStop:'Final limit',ngStopV:x=>'Anything lower than these goes past the allowed '+x+' loss.',ngFull:'You have the maximum of 6 offers. Delete one first.',
+ pMntS:'Maintenance (10%)',
+ ngSay_dp:o=>'"If the down payment is '+o.dp+' ('+o.pc+'), the installment drops to '+o.q+' with the same number of installments."',
+ ngSay_split:o=>'"You pay '+o.dp+' ('+o.pc+') now'+(o.same?', as you asked':'')+', the rest of the down payment, '+o.def+', goes over the first '+(o.s===1?'installment':o.s+' installments')+' ('+o.q1+' each), then the installment drops to '+o.q+'."',
+ ngSay_lump:o=>'"Same down payment and number of installments, plus one payment of '+o.l+' after a year, and the installment drops to '+o.q+'."',
+ ngSay_term:o=>'"Same price and down payment, over '+o.n+' installments instead of '+o.n0+', at '+o.q+' each."',
+ ngSay_half:o=>'"Let us meet halfway: '+o.dp+' down ('+o.pc+'), '+o.n+' installments instead of '+o.n0+', at '+o.q+' each."',
+ ngSay_priceDp:o=>'"I can do '+o.P+' if the down payment is '+o.dp+' ('+o.pc+'), with '+o.n+' installments of '+o.q+'."',ngSay_priceTerm:o=>'"I can do '+o.P+' if you pay over '+o.n+' installments instead of '+o.n0+', at '+o.q+' each."',
+ ngSay_price:o=>'"We keep your terms exactly, and the price becomes '+o.P+'."',
  offersL:'Client offers',offerN:n=>'Offer '+n,addOffer:'+ New offer',delOffer:'Delete offer',undoDel:n=>'Restore offer '+n,cmpH:'Compare offers',cmpPrice:'Price',cmpRest:'Rest of down payment',cmpRestV:(a,n)=>a+' over the first '+n,cmpInst:'Installments',cmpLast:'Last installment',cmpDlv:'Collected by delivery',cmpPv:'Present value',cmpDiff:'Difference from company plan',cmpRes:'Result',cmpBest:'Best for the company',
- prBtn:'Print schedule',prWait:'Enter the company and client unit prices first.',prFix:'The client payments do not add up to the unit price. Fix this, then print.',prSaved:'File downloaded. Open it and it prints itself.',prNoDlv:'The maintenance date is not printed because there is no delivery date.',
- pTitle:'Payment Schedule',pClient:'Client name',pUnit:'Unit',pArea:'Area',pPrice:'Unit price',pM2:'Price per m²',pDlv:'Delivery date',pDp:'Down payment',pInst:'Installments',pInstV:(n,f)=>n+(f?' '+f.toLowerCase():''),pDate:'Date',pCur:'EGP',pSqm:'m²',pH:['#','Description','Due date','Amount (EGP)','Percent'],pRowDp:'Down payment',pRowPay:'Lump payment',pRowInst:n=>'Installment '+n,pRowMnt:'Maintenance deposit (10%)',pMntWhen:'6 months before delivery',pTot:'Total unit price',pMnt:'Maintenance deposit',pAll:'Total including maintenance',pSigC:'Client signature',pSigM:'Management signature',pSName:'Name',pSSig:'Signature',pSDate:'Date',pFile:'Payment Schedule',
+ prBtn:'Print schedule',prWait:'Enter the company and client unit prices first.',prFix:'The client payments do not add up to the unit price. Fix this, then print.',prSaved:'File downloaded. Open it and it prints itself.',prNeedDlv:'Enter the delivery date first, so the maintenance date (6 months before it) can be worked out.',
+ pTitle:'Payment Schedule',pClient:'Client name',pUnit:'Unit',pArea:'Area',pPrice:'Unit price',pM2:'Price per m²',pDlv:'Delivery date',pDp:'Down payment',pInst:'Installments',pInstV:(n,f)=>n+(f?' '+f.toLowerCase():''),pDate:'Date',pCur:'EGP',pSqm:'m²',pH:['#','Description','Due date','Amount (EGP)','Percent'],pRowDp:'Down payment',pRowPay:'Lump payment',pRowInst:n=>'Installment '+n,pRowMnt:'Maintenance deposit (10%)',pTot:'Total unit price',pMnt:'Maintenance deposit',pAll:'Total including maintenance',pSigC:'Client signature',pSigM:'Management signature',pSName:'Name',pSSig:'Signature',pSDate:'Date',pFile:'Payment Schedule',
  vCheck:'Check the numbers',vCheckSub:(c,k)=>'The payments do not add up to the unit price in the '+(c&&k?'company plan and the client offer':c?'company plan':'client offer')+'. Fix this first to get a valid result.',
  countAuto:(n,y)=>'Using '+n+' installments, the same term as the company plan ('+y+' years). If the client offer is different, type the years or the number.',
  splitCap:(a,n)=>' You entered '+a+', but the offer has only '+n+' installments.',
@@ -713,6 +759,7 @@ function openOffer(i){if(i===cur||!offers[i])return;offers[cur]=readOffer();remo
 function addOffer(){if(offers.length>=MAXO)return;offers[cur]=readOffer();removed=null;const o=JSON.parse(JSON.stringify(offers[cur]));o.no=Math.max(...offers.map(x=>x.no))+1;offers.push(o);showOffer(offers.length-1);$('kPrice').focus();}
 function delOffer(){if(offers.length<2)return;offers[cur]=readOffer();removed={o:offers[cur],i:cur};offers.splice(cur,1);showOffer(Math.min(cur,offers.length-1));}
 function undoDel(){if(!removed)return;const {o,i}=removed;offers[cur]=readOffer();removed=null;offers.splice(i,0,o);showOffer(i);}
+const allowed=()=>$('target').value===''?0.025:val('target')/100; // loss the user accepts; an empty box means the usual 2.5%
 let tabsHtml='';
 function renderTabs(){const n=Math.max(1,offers.length);
   const h=(offers.length?offers:[{no:1}]).map((o,i)=>`<button type="button" data-o="${i}" aria-pressed="${i===cur}">${T('offerN',+o.no)}</button>`).join('')
@@ -722,7 +769,7 @@ function renderTabs(){const n=Math.max(1,offers.length);
 const isOff=S=>S.rem<-0.5||(S.n===0&&Math.abs(S.rem)>=1);
 function renderCompare(){const box=$('cmpBox');
   if(offers.length<2||!(val('cPrice')>0)){box.hidden=true;$('cmpT').innerHTML='';return;}
-  const b=base(),r=val('rate')/100,t=parseFloat($('target').value)/100,C=companySched(),pvC=pvOf(C.rows,b,r),badC=isOff(C),dD=delivery?itemDue(b,delivery):null;
+  const b=base(),r=val('rate')/100,t=allowed(),C=companySched(),pvC=pvOf(C.rows,b,r),badC=isOff(C),dD=delivery?itemDue(b,delivery):null;
   const lastD=S=>S.rows.length>1?L(fmtDate(S.rows.slice(1).reduce((p,x)=>x.fx.due>p.fx.due?x:p).fx.due)):T('cash');
   const got=S=>S.rows.reduce((q,x)=>q+(x.fx.due<=dD?x.amt:0),0)/S.P*100;
   const list=offers.map(o=>withOffer(o,()=>{const K=clientSched();if(!(K.P>0))return null;const pv=pvOf(K.rows,b,r),tot=K.rows.reduce((q,x)=>q+x.amt,0),d=pv-pvC;
@@ -741,6 +788,65 @@ function renderCompare(){const box=$('cmpBox');
     +row('cmpRes','—',x=>x.bad?`<span class="chk">${T('vCheck')}</span>`:`<span class="${x.ok?'ok':'no'}">${x.ok?T('accepted'):T('outside')}</span>${one&&Math.abs(x.d-best)<1?`<br><span class="best">${T('cmpBest')}</span>`:''}`)
     +'</tbody></table>';
   box.hidden=false;if($('cmpT').innerHTML!==h)$('cmpT').innerHTML=h;}
+
+// ---------- negotiation: changes to the open offer that bring its loss down to the allowed % ----------
+// Every deal is worked out by the same functions as the page. Practical figures: down payment and lump payment in steps of 0.5%, whole installments, rounded price.
+let negOk=false,negOpen=false,negList=[];
+function deals(){
+  const b=base(),r=val('rate')/100,pvC=pvOf(companySched().rows,b,r),T0=allowed(),src=JSON.stringify(readOffer());
+  const trial=(mod,t)=>{const o=JSON.parse(src);mod(o);return withOffer(o,()=>{const K=clientSched(),d=pvOf(K.rows,b,r)-pvC;return {o,K,p:d/K.P*100,ok:K.n>0&&K.rem>0.5&&d/K.P>=-t-1e-11};});};
+  const now=trial(()=>{},T0),K0=now.K,P0=K0.P,n0=K0.n,pc0=K0.dp/P0*100;
+  const setDp=(o,x)=>{o.dpMode='pct';o.v.kDpPctIn=String(x);o.v.kDp=String(Math.round(num(o.v.kPrice)*x/100));};
+  const setN=(o,n)=>{o.termMode='n';o.v.kCount=String(n);};
+  const split=o=>{o.v.kRestYN='yes';o.v.kSplit='year';};
+  const first=(from,to,step,f)=>{for(let x=from;step>0?x<=to+1e-9:x>=to-1e-9;x+=step){const q=f(Math.round(x*100)/100);if(q&&q.ok)return {...q,x:Math.round(x*100)/100};}return null;};
+  const dp0=Math.floor(pc0*2+1e-6)/2+0.5,top=100-K0.paySum/P0*100;
+  // lowest price that works once the other change (pre) is made
+  const priced=(pre,t)=>{const st=P0>=2e6?10000:1000,at=k=>trial(o=>{const P=Math.ceil(P0/st+k)*st;o.v.kPrice=String(P);pre(o);if(o.dpMode==='pct')o.v.kDp=String(Math.round(P*num(o.v.kDpPctIn)/100));},t);
+    let lo=0,hi=1;while(hi<1e6&&!at(hi).ok)hi*=2;if(hi>=1e6)return null;while(hi-lo>1){const m=(lo+hi)>>1;at(m).ok?hi=m:lo=m;}const z=at(0);return z.ok&&z.K.P>P0?z:at(hi);};
+  const make={
+    dp:t=>first(dp0,top,0.5,x=>trial(o=>setDp(o,x),t)),
+    split:t=>{if(!hasRest()||$('kRestYN').value==='yes')return null;const q=trial(split,t);if(q.ok)return q.K.sp.s?q:null;
+      return first(dp0,companyDpShare()*100-0.5,0.5,x=>{const z=trial(o=>{split(o);setDp(o,x);},t);return z.K.sp.s?z:null;});},
+    lump:t=>first(1,Math.min(40,top-pc0-1),0.5,x=>trial(o=>{o.payments.push({m:12,pct:x,amt:P0*x/100});},t)),
+    term:t=>first(n0-1,1,-1,n=>trial(o=>setN(o,n),t)),
+    half:t=>{const D=make.dp(t);if(!D)return null;const mid=Math.ceil((pc0+D.x)/2*2-1e-6)/2;if(!(mid<D.x)||mid<=pc0)return null;
+      return first(n0-1,1,-1,n=>trial(o=>{setDp(o,mid);setN(o,n);},t));},
+    price:t=>priced(()=>{},t),
+    priceDp:t=>{const x=Math.min(dp0+9.5,top-10);return x>pc0?priced(o=>setDp(o,x),t):null;},
+    priceTerm:t=>{const n=Math.min(n0-1,Math.round(n0*0.75));return n>0&&n<n0?priced(o=>setN(o,n),t):null;}};
+  // the most the client is ever ahead of what they asked to pay, in money: the lower it is, the easier the deal
+  const extra=K=>{const m=new Map();const add=(rows,s)=>rows.forEach(x=>{const k=x.fx.due.getTime();m.set(k,(m.get(k)||0)+s*x.amt);});add(K.rows,1);add(K0.rows,-1);let c=0,top=0;[...m].sort((a,z)=>a[0]-z[0]).forEach(([,v])=>{c+=v;if(c>top)top=c;});return top;};
+  const get=(k,t=T0)=>{const q=make[k](t);return q?{...q,k,extra:extra(q.K)}:null;};
+  // three different kinds of change: more paid early, a mix, a shorter term; the others fill a gap, a higher price comes last
+  const early=['dp','split','lump'].map(k=>get(k)).filter(Boolean).sort((a,z)=>a.extra-z.extra);
+  const list=[early.shift(),get('half'),get('term')].filter(Boolean);while(list.length<3&&early.length)list.push(early.shift());
+  list.sort((a,z)=>a.extra-z.extra);if(list.length<3)list.push(...['priceDp','priceTerm','price'].map(k=>get(k)).filter(q=>q&&q.K.P-P0>=1).sort((a,z)=>a.K.P-z.K.P).slice(0,3-list.length));
+  // opening ask: the best deal again, aimed at half the allowed loss, to leave room to give way
+  let open=null;if(list[0]&&T0>0){open=get(list[0].k,T0/2);if(open&&JSON.stringify(open.o.v)===JSON.stringify(list[0].o.v)&&JSON.stringify(open.o.payments)===JSON.stringify(list[0].o.payments))open=null;}
+  return {now,K0,n0,f:K0.f,list,open};}
+const yearsOf=(n,f)=>String(Math.round(n*f/12*100)/100);
+function dealSay(q,D){const K=q.K,A=x=>fmt(Math.round(x)),dp=A(K.dp),pc=String(Math.round(K.dp/K.P*1000)/10);
+  return T('ngSay_'+q.k,{dp,pc:'\u2066'+pc+'%\u2069',q:A(K.inst),n:K.n,n0:D.n0,y:yearsOf(K.n,D.f),P:A(K.P),s:K.sp.s,def:A(K.sp.def),q1:A(K.inst+K.sp.x),l:K.pays.length?A(K.pays[K.pays.length-1].amt):'',same:Math.abs(K.dp-D.K0.dp)<1});}
+function renderNeg(){const btn=$('negBtn'),box=$('negBox');btn.classList.toggle('on',negOk);btn.setAttribute('aria-expanded',negOk&&negOpen);btn.textContent=T(negOpen?'ngHide':'ngBtn');
+  if(!negOk||!negOpen){box.hidden=true;box.innerHTML='';negList=[];return;}
+  const D=deals(),K0=D.K0,L=x=>`<span class="ltr">${x}</span>`,loss=p=>L(pct(p,2)),lim=String(Math.round(allowed()*1e4)/100);
+  negList=D.list;box.hidden=false;
+  if(!D.list.length){box.innerHTML=`<p>${T('ngNone')}</p>`;return;}
+  const chg=(a,z)=>a===z?L(z):`<s>${L(a)}</s> ← ${L(z)}`.replace('←',lang==='ar'?'←':'→');
+  const least=Math.max(...D.list.map(q=>q.p)),pcOf=K=>fmt(K.dp)+' ('+(K.dp/K.P*100).toFixed(1)+'%)';
+  const card=(q,i)=>{const K=q.K,lp=K.pays.length>K0.pays.length?K.pays[K.pays.length-1]:null;
+    return `<article class="ncard${i?'':' top'}"><h3>${T('ngNo',i+1)}: ${T('ngT_'+q.k)}</h3>
+      <div class="bd">${i?'':`<span>${T('ngBest')}</span>`}${q.p===least&&D.list.filter(x=>x.p===least).length===1?`<span class="c">${T('ngLeast')}</span>`:''}</div>
+      <dl>${Math.abs(K.P-K0.P)>=1?`<dt>${T('cmpPrice')}</dt><dd>${chg(fmt(K0.P),fmt(K.P))}</dd>`:''}<dt>${T('dp')}</dt><dd>${chg(pcOf(K0),pcOf(K))}</dd>${K.sp.s?`<dt>${T('cmpRest')}</dt><dd>${T('cmpRestV',L(fmt(K.sp.def)),K.sp.s)}</dd>`:''}${lp?`<dt>${T('ngLump')}</dt><dd>${L(fmt(lp.amt))} · ${L(fmtDate(lp.due))}</dd>`:''}<dt>${T('ngCount')}</dt><dd>${chg(String(D.n0),String(K.n))} (${T('ngYears',yearsOf(K.n,D.f))})</dd><dt>${T('qL')}</dt><dd>${chg(fmt(K0.inst),fmt(K.inst))}</dd><dt>${T('ngLoss')}</dt><dd>${chg(pct(D.now.p,2),pct(q.p,2))}</dd></dl>
+      <div class="why">${q.k.startsWith('price')?T('ngWhyP',L(fmt(K.P-K0.P))):T('ngWhy',L(fmt(Math.round(q.extra))))}</div>
+      <button type="button" class="btn${i?' ghost':''}" data-n="${i}">${T('ngUse')}</button></article>`;};
+  const steps=[];if(D.open)steps.push([T('ngS1'),D.open]);D.list.forEach((q,i)=>steps.push([i===0?T(D.open?'ngS2':'ngS1b',1):T('ngS3',i+1),q]));
+  box.innerHTML=`<p>${T('ngIntro',loss(D.now.p),L(lim+'%'))}</p><div class="ncards">${D.list.map(card).join('')}</div>
+    <div class="nsteps"><h3>${T('ngPlan')}</h3><ol>${steps.map(([h,q])=>`<li><b>${h}</b>${dealSay(q,D)}</li>`).join('')}<li><b>${T('ngStop')}</b>${T('ngStopV',L(lim+'%'))}</li></ol></div><p id="negMsg" role="status"></p>`;}
+// a deal opens as a new offer next to the client's own, so both stay in the comparison
+function useDeal(q){if(!q)return;if(offers.length>=MAXO){$('negMsg').textContent=T('ngFull');return;}
+  offers[cur]=readOffer();removed=null;const o=JSON.parse(JSON.stringify(q.o));o.v.kPrice=groupNum(o.v.kPrice.replace(/,/g,''));o.v.kDp=groupNum(o.v.kDp.replace(/,/g,''));o.no=Math.max(...offers.map(x=>x.no))+1;offers.push(o);negOpen=false;showOffer(offers.length-1);$('cmpBox').scrollIntoView({block:'start'});}
 
 function payNote(el,S,show,noInstKey){
   if(!show){el.hidden=true;return;}
@@ -777,7 +883,7 @@ function calc(){
     $('sugBody').innerHTML=`<div class="sitem"><span>${T('sugWait')}</span></div>`;
     $('tbody').innerHTML=`<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px">${T('ledWait')}</td></tr>`;
     $('tfoot').innerHTML='';$('ledInfo').textContent='—';
-    last=null;save();renderTabs();renderCompare();return;
+    last=null;negOk=false;renderNeg();save();renderTabs();renderCompare();return;
   }
   const b=base(),r=val('rate')/100,area=val('area')>0?val('area'):NaN; // no area: only the price per m² is left out
   const C=companySched(),K=clientSched();
@@ -855,7 +961,7 @@ function calc(){
   $('beM2').textContent=fmt(beM2);$('beM2s').textContent=T('m2Diff')+sgn(kM2-beM2);
 
   // suggestions
-  const t=parseFloat($('target').value)/100, sb=$('sugBody');
+  const t=allowed(), sb=$('sugBody');
   const okNow = diff>=0 || lossPct<=t*100+1e-9;
   const status=`<div class="sitem verdictb ${okNow&&!unbal?'is-ok':'is-bad'}"><b>${unbal?T('vCheck'):okNow?T('accepted'):T('outside')}</b></div>`;
   if(mode==='eq'){
@@ -896,6 +1002,8 @@ function calc(){
     sb.innerHTML=status+`<div class="sitem"><span>${T('needPv')}</span><b class="ltr">${fmt(need)}</b></div>
       <div class="sitem"><span>${T('autoSug')}</span><b style="font-size:.9rem;font-weight:500">${T('autoSugEq')}</b></div>`;
   }
+
+  negOk=mode==='eq'&&!unbal&&!okNow;renderNeg();
 
   // ledger
   const map=new Map();
@@ -1112,6 +1220,8 @@ async function downloadXlsx(){
 }
 $('xlBtn').onclick=downloadXlsx;
 const onOffer=e=>{const x=e.target.closest('[data-o]');if(!x)return;const k=x.dataset.o;k==='add'?addOffer():k==='del'?delOffer():k==='undo'?undoDel():openOffer(+k);};
+$('negBtn').onclick=()=>{negOpen=!negOpen;renderNeg();};
+$('negBox').addEventListener('click',e=>{const x=e.target.closest('[data-n]');if(x)useDeal(negList[+x.dataset.n]);});
 $('oTabs').addEventListener('click',onOffer);$('cmpT').addEventListener('click',onOffer);
 
 // ---------- printed payment schedule of the open offer. Nothing about present value or loss goes on it. ----------
@@ -1119,7 +1229,7 @@ $('oTabs').addEventListener('click',onOffer);$('cmpT').addEventListener('click',
 const MNT=0.10,MNT_M=6;
 const LOGO='data:image/png;base64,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';
 const P_CSS=`@page{size:A4;margin:12mm 13mm}
-html,body{background:#fff!important;margin:0}
+html,body{background:#fff!important;margin:0;padding:0}
 #printDoc{display:block;color:#2b2b2b;font:10pt/1.4 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #printDoc *{box-sizing:border-box}
 #printDoc .ph{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:.6mm solid #da2229}
@@ -1132,12 +1242,15 @@ html,body{background:#fff!important;margin:0}
 #printDoc .pi b{display:block;font-size:10.5pt;min-height:5mm;overflow-wrap:anywhere}
 #printDoc .pi .w{grid-column:span 2}
 #printDoc .n{direction:ltr;unicode-bidi:isolate}
-#printDoc table{width:100%;min-width:0;border-collapse:collapse;font-size:9.5pt;line-height:1.3;font-variant-numeric:tabular-nums}
+#printDoc .tb{display:grid;gap:4mm;align-items:start}
+#printDoc .tb.t4{gap:2mm}
+#printDoc .t4 td:first-child,#printDoc .t4 th:first-child{display:none}
+#printDoc table{width:100%;min-width:0;border-collapse:collapse;font-size:var(--fs);line-height:1;font-variant-numeric:tabular-nums}
 #printDoc thead{display:table-header-group}
-#printDoc th,#printDoc td{position:static;padding:.7mm 2.5mm;border:0;border-bottom:.2mm solid #d4d4d4;text-align:start;white-space:nowrap;color:#2b2b2b;background:none}
-#printDoc thead th{background:#3a3a3a;color:#fff;font-weight:600;font-size:9pt}
+#printDoc th,#printDoc td{position:static;height:var(--h);padding:0 var(--px);border:0;border-bottom:.2mm solid #d4d4d4;text-align:start;white-space:nowrap;color:#2b2b2b;background:none}
+#printDoc thead th{background:#3a3a3a;color:#fff;font-weight:600;font-size:var(--fs)}
 #printDoc tr{break-inside:avoid}
-#printDoc td:nth-child(1),#printDoc th:nth-child(1){width:11mm;text-align:center}
+#printDoc td:nth-child(1),#printDoc th:nth-child(1){width:1%;text-align:center}
 #printDoc tr.m td{background:#f3f3f3}
 #printDoc .pt{margin-top:2.5mm;margin-inline-start:auto;width:95mm;break-inside:avoid}
 #printDoc .pt div{display:flex;justify-content:space-between;gap:5mm;padding:.8mm 2.5mm;border-bottom:.2mm solid #d4d4d4}
@@ -1153,34 +1266,38 @@ function printBody(){const L=last,K=L.K,P=Math.round(K.P),N=x=>`<span class="n">
   // whole pounds: the last installment takes the rounding, so the printed amounts add up exactly
   const gap=P-rows.reduce((s,x)=>s+x.amt,0),end=rows.filter(x=>x.k==='inst').pop()||rows[rows.length-1];if(end)end.amt+=gap;
   let q=0;rows.forEach(x=>{x.t=x.k==='dp'?T('pRowDp'):x.k==='pay'?T('pRowPay'):T('pRowInst',++q);});
-  const mnt=Math.round(P*MNT),md=L.dl?new Date(Math.max(edate(L.dl.d,-MNT_M),L.b)):null,m={due:md,amt:mnt,k:'mnt',t:T('pRowMnt')};
-  const at=md?rows.findIndex(x=>x.due>md):-1;at<0?rows.push(m):rows.splice(at,0,m);
+  const mnt=Math.round(P*MNT),md=new Date(Math.max(edate(L.dl.d,-MNT_M),L.b)),m={due:md,amt:mnt,k:'mnt',t:T('pRowMnt')};
+  const at=rows.findIndex(x=>x.due>md);at<0?rows.push(m):rows.splice(at,0,m);
   let no=0;const fq={1:T('f1'),3:T('f3'),6:T('f6'),12:T('f12')}[$('kFreq').value];
   const info=[['pClient',xmlEsc($('clientName').value.trim()),'w'],['pUnit',xmlEsc($('unitLoc').value.trim()),'w'],['pArea',L.area>0?N(fmt(L.area,L.area%1?2:0))+' '+T('pSqm'):''],['pPrice',N(fmt(P))+' '+T('pCur')],['pM2',L.area>0?N(fmt(P/L.area))+' '+T('pCur'):''],['pDlv',L.dl?N(dmy(L.dl.d)):''],
     ['pDp',N(fmt(val('kDp')))+' '+N('('+(val('kDp')/K.P*100).toFixed(1)+'%)'),'w'],['pInst',q?T('pInstV',q,mode2?fq:''):'—','w']];
+  // always one A4 page: a long schedule goes into side-by-side columns, and the row height is what the page has room for
+  const cols=rows.length<=30?1:rows.length<=72?2:rows.length<=135?3:4,per=Math.ceil(rows.length/cols),h=Math.min(5.9,152/(per+1)),fs=Math.min(9.5,(h-.5)/.47,cols>3?5.5:cols>2?7.2:8.6+(cols<2?1:0));
+  const H=T('pH'),line=x=>`<tr class="${x.k==='mnt'?'m':''}"><td>${x.k==='mnt'?'':++no}</td><td>${x.k==='mnt'&&cols>2?T('pMntS'):x.t}</td><td>${N(dmy(x.due))}</td><td>${N(fmt(x.amt))}</td>${cols<2?`<td>${N((x.amt/P*100).toFixed(2)+'%')}</td>`:''}</tr>`;
+  const tables=`<div class="tb${cols>3?' t4':''}" style="grid-template-columns:repeat(${cols},${cols>2?'auto':'minmax(0,1fr)'});--h:${h.toFixed(2)}mm;--fs:${fs.toFixed(2)}pt;--px:${cols<2?2.5:cols<3?1.4:.7}mm">${Array.from({length:cols},(_,c)=>`<table><thead><tr>${H.slice(0,cols<2?5:4).map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.slice(c*per,(c+1)*per).map(line).join('')}</tbody></table>`).join('')}</div>`;
   return `<div class="ph"><img src="${LOGO}" alt="C Developments"><div><h1>${T('pTitle')}</h1><p>${T('pDate')}: ${N(dmy(L.b))}${offers.length>1?' · '+T('offerN',offers[cur].no):''}</p></div></div>
 <div class="pi">${info.map(([k,v,c])=>`<div class="${c||''}"><span>${T(k)}</span><b>${v||'&nbsp;'}</b></div>`).join('')}</div>
-<table><thead><tr>${T('pH').map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr class="${x.k==='mnt'?'m':''}"><td>${x.k==='mnt'?'':++no}</td><td>${x.t}</td><td>${x.due?N(dmy(x.due)):T('pMntWhen')}</td><td>${N(fmt(x.amt))}</td><td>${N((x.amt/P*100).toFixed(2)+'%')}</td></tr>`).join('')}</tbody></table>
+${tables}
 <div class="pt"><div><span>${T('pTot')}</span>${N(fmt(P))}</div><div><span>${T('pMnt')}</span>${N(fmt(mnt))}</div><div><span>${T('pAll')}</span>${N(fmt(P+mnt))}</div></div>
 <div class="ps">${['pSigC','pSigM'].map(k=>`<div><h2>${T(k)}</h2><p>${T('pSName')}<i></i></p><p class="s">${T('pSSig')}<i></i></p><p>${T('pSDate')}<i></i></p></div>`).join('')}</div>`;}
 {const st=document.createElement('style');st.textContent='@media print{'+P_CSS.replace('html,body{','html.canprint,html.canprint body{').replace('#printDoc{display:block','html.canprint #printDoc{display:block')+'html.canprint .wrap{display:none!important}}';document.head.appendChild(st);}
 {const im=new Image();im.src=LOGO;} // decoded early, so it is ready when the print window opens
-const canPrint=()=>!!last&&!last.badK;
+const canPrint=()=>!!last&&!last.badK&&!!last.dl;
 // also covers printing from the browser's own menu
 addEventListener('beforeprint',()=>{const ok=canPrint();document.documentElement.classList.toggle('canprint',ok);$('printDoc').innerHTML=ok?printBody():'';});
 addEventListener('afterprint',()=>{document.documentElement.classList.remove('canprint');$('printDoc').innerHTML='';document.title=T('title');});
 async function printSchedule(){const msg=$('xlMsg');msg.textContent='';
   if(!last){msg.textContent=T('prWait');return;}
   if(last.badK){msg.textContent=T('prFix');return;}
+  if(!last.dl){msg.textContent=T('prNeedDlv');$('dlvD').focus();return;} // the maintenance date is worked out from it
   const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
   const name=[clean($('clientName').value),clean($('unitLoc').value),T('pFile'),offers.length>1?T('offerN',offers[cur].no):''].filter(Boolean).join(' - ');
-  const extra=last.dl?'':T('prNoDlv');
-  if(!(window.claude&&claude.use)){document.title=name;msg.textContent=extra;window.print();return;}
+  if(!(window.claude&&claude.use)){document.title=name;window.print();return;}
   // Claude's viewer does not let a page print: hand over the same sheet as a file that prints when it is opened
   xlDl=xlDl||claude.use('downloads').then(d=>d||null);const dl=await xlDl;
   if(!dl){xlDl=null;msg.textContent=T('xlNA');return;}
   const html='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+xmlEsc(name)+'</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@700&display=swap"><style>'+P_CSS+'\n@media screen{#printDoc{max-width:190mm;margin:0 auto;padding:10mm 4mm}}</style></head><body><div id="printDoc">'+printBody()+'</div><script>addEventListener("load",function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){print();});});<\/script></body></html>';
-  try{await dl.save({filename:name+'.html',data:html});msg.textContent=T('prSaved')+(extra?' '+extra:'');}
+  try{await dl.save({filename:name+'.html',data:html});msg.textContent=T('prSaved');}
   catch(e){const c=e&&e.code;msg.textContent=c==='declined'?'':c==='rate_limited'||c==='bad_request'?T('xlErr'):T('xlNA');}}
 $('prBtn').onclick=printSchedule;
 if(hadSaved)setMode(mode,true);else freshStart();
