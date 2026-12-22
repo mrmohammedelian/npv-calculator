@@ -441,12 +441,13 @@ ar:{
  splitOk:o=>'مقدم الشركة '+o.c+'%: العميل بيدفع '+o.k+'% دلوقتي، والمتبقي '+o.p+'% ('+o.d+') على أول '+(o.s===1?'قسط':o.s+' أقساط')+'. '+(o.s===1?'القسط ده بيزيد ':'كل قسط فيهم بيزيد ')+o.x+' ويبقى '+o.q+'.',
  splitDiff:(t,c,less)=>' المدفوع والمتبقي مع بعض '+t+'%، '+(less?'أقل':'أكتر')+' من مقدم الشركة ('+c+'%).',
  splitNone:(k,c)=>'مفيش متبقي: العميل بيدفع '+k+'%، ومقدم الشركة '+c+'%.',splitNeedN:'اكتب المتبقي هيتقسم على أول كام قسط. لحد ما تكتبه، المبلغ ده داخل في الأقساط العادية.',splitNoInst:'مفيش أقساط يتقسم عليها المتبقي. اكتب مدة السداد أو عدد الأقساط تحت.',
+ vCheck:'راجع الأرقام',vCheckSub:(c,k)=>'مجموع الدفعات مش بيساوي سعر الوحدة في '+(c&&k?'نظام الشركة وعرض العميل':c?'نظام الشركة':'عرض العميل')+'. ظبطه الأول عشان النتيجة تبقى صح.',
  countAuto:(n,y)=>'محسوبة على '+n+' قسط، زي مدة نظام الشركة ('+y+' سنين). لو عرض العميل مختلف، اكتب السنين أو العدد.',
  splitCap:(a,n)=>' كتبت '+a+' قسط، والعرض فيه '+n+' بس.',
  minNow:'أقل مبلغ يدفعه دلوقتي والمتبقي من المقدم يتقسم بنفس الطريقة',splitImp:'مش كفاية حتى لو دفع المقدم كله',applyNow:'استخدم المبلغ ده',sRest:(d,s,q)=>'المتبقي من المقدم '+d+' على أول '+(s===1?'قسط':s+' أقساط')+' (القسط '+q+')',
  resultsAria:'النتائج',pvC:'القيمة الحالية: الشركة',pvK:'القيمة الحالية: العميل',beP:'قيمة الوحدة الكاملة لو فيه خسارة',bePs:'سعر العميل + الفرق',beM2:'سعر المتر بعد الجدولة',
  sugH:'اقتراح يخلي العرض مقبول',target:'حد الخسارة المسموح',t25:'2.5% (عادي)',t0:'0% (بدون خسارة)',
- copy:'نسخ ملخص العرض',xlBtn:'تنزيل Excel',xlWait:'اكتب أرقام العرضين الأول.',xlWorking:'بجهّز الملف…',xlSaved:'اتنزل الملف. افتحه في Excel والأرقام هتتحسب لوحدها.',xlNA:'التنزيل مش متاح في العرض ده. افتح الصفحة من المتصفح على الكمبيوتر.',xlErr:'ما اتنزلش الملف. جرّب تاني.',xlTooMany:n=>'الشيت بياخد 125 سطر بس، والجدول فيه '+n+'. اللي زاد ما اتكتبش.',reset:'ابدأ من جديد',summaryAria:'ملخص العرض',
+ copy:'نسخ ملخص العرض',xlBtn:'تنزيل Excel',xlWait:'اكتب أرقام العرضين الأول.',xlWorking:'بجهّز الملف…',xlSaved:'اتنزل الملف. افتحه في Excel والأرقام هتتحسب لوحدها.',xlNA:'التنزيل مش متاح في العرض ده. افتح الصفحة من المتصفح على الكمبيوتر.',xlErr:'ما اتنزلش الملف. جرّب تاني.',xlTooMany:n=>'الملف ما نزلش: الشيت بياخد 125 دفعة بس، والجدول فيه '+n+'. قلل المدة أو غيّر دورية الأقساط.',reset:'ابدأ من جديد',summaryAria:'ملخص العرض',
  ledH:'جدول الأقساط',thCompany:'الشركة',thClient:'العميل',thDiff:'الفرق',thDue:'تاريخ الاستحقاق',thYears:'المدة (سنة)',thAmt:'المبلغ',thPv:'القيمة الحالية',thCum:'تراكمي',total:'الإجمالي',
  waiting:'مستني الأرقام',waitingSub:'اكتب سعر الوحدة في نظام الشركة وفي عرض العميل، والنتيجة هتظهر هنا.',
  waitingMiss:k=>'ناقص خانة واحدة: '+k+'. اكتبها والنتيجة هتظهر هنا.',xlArea:'اكتب المساحة الأول، شيت Excel محتاجها.',
@@ -486,12 +487,13 @@ en:{
  splitOk:o=>'Company down payment '+o.c+'%: the client pays '+o.k+'% now, and the remaining '+o.p+'% ('+o.d+') goes over the first '+(o.s===1?'installment':o.s+' installments')+'. '+(o.s===1?'It':'Each')+' goes up by '+o.x+' to '+o.q+'.',
  splitDiff:(t,c,less)=>' Paid now plus the rest is '+t+'%, '+(less?'less':'more')+' than the company down payment ('+c+'%).',
  splitNone:(k,c)=>'Nothing left to split: the client pays '+k+'% and the company down payment is '+c+'%.',splitNeedN:'Enter how many of the first installments share the rest. Until then this amount stays in the regular installments.',splitNoInst:'There are no installments to split over. Enter the payment term or the number of installments below.',
+ vCheck:'Check the numbers',vCheckSub:(c,k)=>'The payments do not add up to the unit price in the '+(c&&k?'company plan and the client offer':c?'company plan':'client offer')+'. Fix this first to get a valid result.',
  countAuto:(n,y)=>'Using '+n+' installments, the same term as the company plan ('+y+' years). If the client offer is different, type the years or the number.',
  splitCap:(a,n)=>' You entered '+a+', but the offer has only '+n+' installments.',
  minNow:'Lowest amount paid now, with the rest of the down payment split the same way',splitImp:'Not enough even with the full down payment now',applyNow:'Use this amount',sRest:(d,s,q)=>'Rest of down payment '+d+' over the first '+(s===1?'installment':s+' installments')+' ('+q+' each)',
  resultsAria:'Results',pvC:'Present value: company',pvK:'Present value: client',beP:'Full unit value if there is a loss',bePs:'Client price + difference',beM2:'Price per m² after rescheduling',
  sugH:'Make the offer acceptable',target:'Allowed loss limit',t25:'2.5% (normal)',t0:'0% (no loss)',
- copy:'Copy offer summary',xlBtn:'Download Excel',xlWait:'Fill in both plans first.',xlWorking:'Preparing the file…',xlSaved:'File downloaded. Open it in Excel and the numbers recalculate.',xlNA:'Downloading isn\'t available in this view. Open the page in a browser on a computer.',xlErr:'The file wasn\'t downloaded. Try again.',xlTooMany:n=>'The sheet holds 125 rows and this plan has '+n+'. The extra rows were left out.',reset:'Start over',summaryAria:'Offer summary',
+ copy:'Copy offer summary',xlBtn:'Download Excel',xlWait:'Fill in both plans first.',xlWorking:'Preparing the file…',xlSaved:'File downloaded. Open it in Excel and the numbers recalculate.',xlNA:'Downloading isn\'t available in this view. Open the page in a browser on a computer.',xlErr:'The file wasn\'t downloaded. Try again.',xlTooMany:n=>'Not downloaded: the sheet holds 125 payments and this plan has '+n+'. Use a shorter term or a longer installment frequency.',reset:'Start over',summaryAria:'Offer summary',
  ledH:'Payment schedule',thCompany:'Company',thClient:'Client',thDiff:'Difference',thDue:'Due date',thYears:'Period (years)',thAmt:'Amount',thPv:'Present value',thCum:'Cumulative',total:'Total',
  waiting:'Waiting for numbers',waitingSub:'Enter the unit price in the company plan and in the client offer, and the result shows here.',
  waitingMiss:k=>'One box is still empty: '+k+'. Fill it in and the result shows here.',xlArea:'Enter the area first; the Excel sheet needs it.',
@@ -753,15 +755,18 @@ function calc(){
 
   // verdict
   const lossPct=diff<0?-diffPct:0;
+  // a plan whose payments do not add up to its price has no valid result: say so instead of accepted / not accepted
+  const off=S=>S.rem<-0.5||(S.n===0&&Math.abs(S.rem)>=1),badC=off(C),badK=mode==='eq'?off(K):Math.abs(K.P-totK)>=1,unbal=badC||badK;
   let st,lk;
-  if(diff>=0){st='good';lk='profit';}
+  if(unbal){st='warn';lk='vCheck';}
+  else if(diff>=0){st='good';lk='profit';}
   else if(lossPct<=2.5){st='good';lk='lossNormal';}
   else if(lossPct<=4.5){st='warn';lk='lossCase';}
   else{st='bad';lk='lossOut';}
   const v=$('verdict');v.style.setProperty('--state',`var(--${st})`);v.style.setProperty('--state-soft',`var(--${st}-soft)`);
-  $('vPill').textContent=T(lk)+T('pillSuffix',diff);
+  $('vPill').textContent=T(lk)+(unbal?'':T('pillSuffix',diff));
   $('vDiff').textContent=sgn(diff)+'  ('+pct(diffPct,2)+')';
-  $('vSub').textContent=T('vSub',val('rate'));
+  $('vSub').textContent=unbal?T('vCheckSub',badC,badK):T('vSub',val('rate'));
   // gauge from -8% (loss) to +4% (profit); LTR scale
   const MIN=-8,MAX=4,span=MAX-MIN,pos=x=>((Math.min(MAX,Math.max(MIN,x))-MIN)/span*100);
   $('gbar').innerHTML=[[MIN,-4.5,'bad'],[-4.5,-2.5,'warn'],[-2.5,MAX,'good']].map(([a,z,c])=>`<span style="width:${(z-a)/span*100}%;background:var(--${c});opacity:.85"></span>`).join('');
@@ -777,7 +782,7 @@ function calc(){
   // suggestions
   const t=parseFloat($('target').value)/100, sb=$('sugBody');
   const okNow = diff>=0 || lossPct<=t*100+1e-9;
-  const status=`<div class="sitem verdictb ${okNow?'is-ok':'is-bad'}"><b>${okNow?T('accepted'):T('outside')}</b></div>`;
+  const status=`<div class="sitem verdictb ${okNow&&!unbal?'is-ok':'is-bad'}"><b>${unbal?T('vCheck'):okNow?T('accepted'):T('outside')}</b></div>`;
   if(mode==='eq'){
     const eq=clientEqualRows();
     let a=0; if(eq.n){let s=0;for(const x of eq.rows) s+=factor(b,x.m,r,x.due).f; a=s/eq.n;}
@@ -841,7 +846,7 @@ function summary(){
   const fq={1:T('f1'),3:T('f3'),6:T('f6'),12:T('f12')};
   const payLines=list=>list.map(p=>`${T('sPay')} ${fmtDate(p.due)}: ${fmt(p.amt)}\n`).join('');
   const kLine = mode==='eq' ? payLines(L.K.pays)+(L.K.n?T('sInst',L.K.n,fq[$('kFreq').value],fmt(L.K.inst)):'') : L.K.rows.slice(1).map(x=>`${fmtDate(x.fx.due)}: ${fmt(x.amt)}`).join('\n');
-  return `${T('sClient')}: ${$('clientName').value} | ${$('unitLoc').value}
+  return `${T('sClient')}: ${[$('clientName').value.trim(),$('unitLoc').value.trim()].filter(Boolean).join(' | ')||'-'}
 ${T('sDate')}: ${fmtDate(L.b)} | ${T('sRate')}: ${val('rate')}%
 
 ${T('sComp')}: ${fmt(L.C.P)} (${T('sPerM2')} ${fmt(L.C.P/L.area)})
@@ -972,6 +977,8 @@ async function downloadXlsx(){
   const dl=await xlDl;
   if(!dl)xlDl=null;
   if(!dl||!window.JSZip){msg.textContent=T('xlNA');return;}
+  // a file with missing rows would show a wrong result, so none is made
+  {const most=Math.max(last.C.rows.length,last.K.rows.length);if(most>125){msg.textContent=T('xlTooMany',most);return;}}
   msg.textContent=T('xlWorking');
   try{
     // the Elian NPV template ships beside the page as base64 text (the host serves text, not .xlsx)
@@ -982,12 +989,12 @@ async function downloadXlsx(){
     E.set('I3',$('clientName').value||'-');E.set('I4',$('unitLoc').value||'-');
     E.set('I5',L.C.P);E.set('I9',val('area'));E.set('W5',L.K.P);
     E.set('Q2',calcD);E.set('AE2',calcD);
-    let over=0;
+    
     // RE (remaining) = unit price − down payment − every lump payment; Q = RE ÷ number of installments;
     // each equal installment points at Q, exactly like the original sheet ($H$10 / $V$10).
     // a down payment or lump payment given as a % is written as price×% so it stays a % in Excel
     const side=(S,equal,amtCol,dateCol,todayCol,rateCol,priceRef,dpPct,defF)=>{
-      const dpRow=S.rows[0],r=S.rows.slice().sort((a,b)=>a.fx.due-b.fx.due);over=Math.max(over,r.length);
+      const dpRow=S.rows[0],r=S.rows.slice().sort((a,b)=>a.fx.due-b.fx.due);
       const minus=[];
       for(let i=0;i<MAXR;i++){const row=12+i,it=r[i];
         if(!it){E.set(amtCol+row,null);}
@@ -1022,7 +1029,7 @@ async function downloadXlsx(){
     const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
     const td2=new Date(),dName=String(td2.getDate()).padStart(2,'0')+'-'+String(td2.getMonth()+1).padStart(2,'0')+'-'+td2.getFullYear();
     await dl.save({filename:[clean($('clientName').value),clean($('unitLoc').value),'NPV',dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
-    msg.textContent=over>MAXR?T('xlTooMany',over):T('xlSaved');
+    msg.textContent=T('xlSaved');
   }catch(e){xlTpl=null;const c=e&&e.code;
     msg.textContent=c==='declined'?'':(c==='unavailable'||c==='not_granted'||c==='extension_not_enabled'||c==='host_unavailable'||c==='capability_disabled'||c==='capability_removed')?T('xlNA'):T('xlErr');}
 }
