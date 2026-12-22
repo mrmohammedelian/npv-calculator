@@ -397,7 +397,7 @@ const val=id=>{const v=num($(id).value);return isFinite(v)?v:0};
 /* ---------- number boxes: accept Arabic-Indic digits, show Latin ---------- */
 const AR_DIG='٠١٢٣٤٥٦٧٨٩', FA_DIG='۰۱۲۳۴۵۶۷۸۹';
 const normNum=str=>{let o='';for(const ch of str){let k=AR_DIG.indexOf(ch);if(k<0)k=FA_DIG.indexOf(ch);
-  if(k>=0)o+=k;else if(ch==='٫'||ch==='.')o+='.';else if(/[0-9]/.test(ch))o+=ch;else if(ch==='-'||ch==='−')o+=o===''?'-':'';}
+  if(k>=0)o+=k;else if(ch==='٫'||ch==='.')o+='.';else if(/[0-9]/.test(ch))o+=ch;}
   const p=o.split('.');return p.length>2?p[0]+'.'+p.slice(1).join(''):o;};
 // runs in the capture phase, so every other listener already sees Latin digits
 document.addEventListener('input',e=>{const el=e.target;if(!el.matches||!el.matches('input[data-num]'))return;
@@ -526,8 +526,10 @@ function applyLang(){
 // Excel EDATE
 function edate(d,m){const y=d.getFullYear(),mo=d.getMonth()+m,day=d.getDate();
   const last=new Date(y,mo+1,0).getDate();return new Date(y,mo,Math.min(day,last));}
-// Excel DAYS360, US (NASD) method
-function days360(s,e){
+// Excel DAYS360 as the Abo Elkher sheet calls it, DAYS360(due, today, 360): any non-zero third value means the European method (day 31 counts as 30)
+const days360=(s,e)=>(e.getFullYear()-s.getFullYear())*360+(e.getMonth()-s.getMonth())*30+Math.min(30,e.getDate())-Math.min(30,s.getDate());
+// US method: month end to month end is a whole month; only used to show a date as "after N months"
+function days360US(s,e){
   let sd=s.getDate(),sm=s.getMonth(),sy=s.getFullYear(),ed=e.getDate(),em=e.getMonth(),ey=e.getFullYear();
   const lastS=new Date(sy,sm+1,0).getDate(), lastE=new Date(ey,em+1,0).getDate();
   if(sd===lastS) sd=30;
@@ -548,7 +550,7 @@ const parseD=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)
 const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 // an item is due on its typed date if it has one, otherwise N months after the base date
 const itemDue=(b,c)=>c.date?parseD(c.date):edate(b,Math.max(0,Math.round(c.m||0)));
-const monthsOf=(b,d)=>Math.round(days360(b,d)/30*10)/10;
+const monthsOf=(b,d)=>Math.round(days360US(b,d)/30*10)/10;
 function factor(b,m,r,dueAt){const due=dueAt||edate(b,m);const yrs=-days360(due,b)/360;return {due,yrs,f:Math.pow(1+r,-yrs)};}
 
 function companySched(){
@@ -645,10 +647,10 @@ function followEqual(){if(JSON.stringify(custom)!==customAuto||!(val('kPrice')>0
   const e=clientEqualRows(),rows=[...e.pays,...e.rows].sort((a,b)=>a.m-b.m).map(r=>({m:Math.round(r.m),amt:r.amt,date:r.date||(r.due?isoD(r.due):undefined)}));
   const now=JSON.stringify(rows);if(now===customAuto)return false; // same rows: keep the objects the boxes are tied to
   custom=rows;customAuto=now;return true;}
-function setMode(m){
+function setMode(m,keep){
   mode=m;$('modeEq').setAttribute('aria-pressed',m==='eq');$('modeCu').setAttribute('aria-pressed',m==='cu');
   document.querySelectorAll('.eqOnly').forEach(el=>el.hidden=m!=='eq');$('customBox').hidden=m!=='cu';
-  if(m==='cu'){if(!custom.length)customAuto='[]';followEqual();}
+  if(m==='cu'){if(!custom.length&&!keep)customAuto='[]';followEqual();}
   if(m==='cu') renderCustom();
   renderPays();
   calc();
@@ -782,12 +784,13 @@ function calc(){
     else{part(dp,1-a,dpP);if(sp.s)part(sp.def,aS-a,restMode==='pct');}
     eq.pays.forEach(p=>part(p.amt,factor(b,p.m,r,p.due).f-a,p.pct!=null));
     const minP = eq.n? (pvC-kC)/(a+t+kP) : NaN;
-    const rawDp = eq.n? (pvC-P*(a+t)-payAdj)/(1-a) : NaN;
+    const flat=diff>=-t*P?0:Infinity; // 0% rate: when it is paid makes no difference
+    const rawDp = eq.n? (a===1?flat:(pvC-P*(a+t)-payAdj)/(1-a)) : NaN;
     const minDp = Math.max(0,rawDp);
     const dpFeasible = eq.n && rawDp <= P-eq.paySum;
     // with a split, the useful answer is how much must be paid now, keeping both parts together the same (full)
     const full=dp+sp.def;
-    const rawNow = sp.s&&aS<1? (pvC-P*(a+t)-payAdj-full*(aS-a))/(1-aS) : NaN;
+    const rawNow = sp.s? (aS===1?flat:(pvC-P*(a+t)-payAdj-full*(aS-a))/(1-aS)) : NaN;
     const nowOk = rawNow <= full+0.5, minNow = Math.max(0,rawNow);
     sb.innerHTML=status+`
       <div class="sitem"><span>${T('minP')}</span><b class="ltr">${eq.n?fmt(Math.max(minP,dp+sp.def+eq.paySum)):T('needInst')}</b>
@@ -865,8 +868,9 @@ function syncRest(){const P=val('kPrice'),aIn=$('kRest'),pIn=$('kRestPct'),on=P>
 function syncDp(){const P=val('kPrice'),pIn=$('kDpPctIn');
   if(dpMode==='pct'){$('kDp').value=(P>0&&pIn.value!=='')?groupNum(String(Math.round(P*val('kDpPctIn')/100))):'';}
   else pIn.value=(P>0&&$('kDp').value!=='')?String(Math.round(val('kDp')/P*10000)/100):'';}
+const todayStr=()=>isoD(new Date());
 let savedAs=''; // what this tab saved last
-function save(){try{const o={mode,custom,payments,cPayments,lang,langV:2,delivery,dpMode,cDpMode,restMode,termMode,cFirst,kFirst,customAuto,freqV:2,baseDate:$('baseDate').value};IDS.forEach(i=>o[i]=$(i).value);savedAs=JSON.stringify(o);localStorage.setItem(STORE,savedAs);}catch(e){}}
+function save(){try{const o={mode,custom,payments,cPayments,lang,langV:2,delivery,dpMode,cDpMode,restMode,termMode,cFirst,kFirst,customAuto,freqV:2,baseDate:$('baseDate').value,savedOn:todayStr()};IDS.forEach(i=>o[i]=$(i).value);savedAs=JSON.stringify(o);localStorage.setItem(STORE,savedAs);}catch(e){}}
 // the last offer is remembered in this browser; with nothing saved yet the page opens empty
 // earlier versions opened on sample numbers and saved them; an untouched sample counts as nothing saved
 const isSample=o=>!o.baseDate&&!(o.payments||[]).length&&!(o.cPayments||[]).length&&!(o.custom||[]).length&&!o.delivery&&['cPrice:7939241','area:71','kPrice:5400000','kDp:3000000','kCount:3','cDpPct:15','cYears:8','rate:15'].every(x=>{const [k,v]=x.split(':');return num(o[k])===+v;});
@@ -877,12 +881,11 @@ function oldSplit(o){if(o.restMode||!o.kSplit||o.kSplit==='off')return;
   o.kRest=groupNum(String(full-now));o.kRestPct=r2(num(o.kDpPctIn)-num(o.kNowPct));o.restMode=pc?'pct':'amt';
   o.kDp=o.kNow;o.kDpPctIn=o.kNowPct;o.dpMode=o.nowMode==='amt'?'amt':'pct';}
 function load(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(!o)return false;if(o.langV===2&&(o.lang==='en'||o.lang==='ar'))lang=o.lang;if(!('cPrice' in o)||isSample(o))return false;oldSplit(o);if(!o.freqV&&o.kFreq==='12'&&!o.kPrice&&!o.kCount)o.kFreq='3'; // untouched old default
-  const put=(i,v)=>{if(v!=null&&$(i).value!==v)$(i).value=v;},arr=a=>Array.isArray(a)?a:[];IDS.forEach(i=>put(i,o[i]));custom=arr(o.custom);payments=arr(o.payments);cPayments=arr(o.cPayments);customAuto=o.customAuto||'';delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';restMode=['pct','amt'].includes(o.restMode)?o.restMode:'auto';termMode=o.termMode==='auto'||!(o.termMode==='y'?o.kYears:o.kCount)?'auto':o.termMode==='y'?'y':'n';mode=o.mode||'eq';put('baseDate',o.baseDate);return true;}catch(e){return false;}}
+  const put=(i,v)=>{if(v!=null&&$(i).value!==v)$(i).value=v;},arr=a=>Array.isArray(a)?a:[];IDS.forEach(i=>put(i,o[i]));custom=arr(o.custom);payments=arr(o.payments);cPayments=arr(o.cPayments);customAuto=o.customAuto||'';delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';restMode=['pct','amt'].includes(o.restMode)?o.restMode:'auto';termMode=o.termMode==='auto'||!(o.termMode==='y'?o.kYears:o.kCount)?'auto':o.termMode==='y'?'y':'n';mode=o.mode||'eq';put('baseDate',!o.cPrice&&!o.kPrice&&(!o.savedOn||o.baseDate===o.savedOn)?todayStr():o.baseDate);return true;}catch(e){return false;}}
 
 function setLang(l){lang=l;applyLang();if(mode==='cu')renderCustom();renderPays();calc();$('copyMsg').textContent='';$('copyFallback').hidden=true;}
 
 // init
-const todayStr=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;};
 $('baseDate').value=todayStr();
 const hadSaved=load();
 applyLang();
@@ -905,25 +908,23 @@ Object.entries(FIRST).forEach(([p,st])=>{const mI=$(p+'FirstM'),dI=$(p+'FirstD')
     st.set({date:v});mI.value=monthsOf(base(),parseD(v));calc();});});
 syncFirst();
 $('langAr').onclick=()=>setLang('ar');$('langEn').onclick=()=>setLang('en');
-$('kDp').addEventListener('input',()=>{dpMode='amt';});
-$('cDp').addEventListener('input',()=>{cDpMode='amt';});
-$('cDpPct').addEventListener('input',()=>{cDpMode='pct';});
-$('kDpPctIn').addEventListener('input',()=>{dpMode='pct';});
+['input','change'].forEach(ev=>{$('kDp').addEventListener(ev,()=>{dpMode='amt';});$('cDp').addEventListener(ev,()=>{cDpMode='amt';});
+  $('cDpPct').addEventListener(ev,()=>{cDpMode='pct';});$('kDpPctIn').addEventListener(ev,()=>{dpMode='pct';});});
 // typing sets the rest by hand; emptying the box goes back to company % − client %
 [['kYears','y'],['kCount','n']].forEach(([i,m])=>{['input','change'].forEach(ev=>$(i).addEventListener(ev,()=>{termMode=$(i).value===''?'auto':m;}));$(i).addEventListener('blur',()=>setTimeout(calc,0));});
-[['kRest','amt'],['kRestPct','pct']].forEach(([i,m])=>{$(i).addEventListener('input',e=>{restMode=e.target.value===''?'auto':m;});$(i).addEventListener('blur',()=>setTimeout(calc,0));});
+[['kRest','amt'],['kRestPct','pct']].forEach(([i,m])=>{['input','change'].forEach(ev=>$(i).addEventListener(ev,e=>{restMode=e.target.value===''?'auto':m;}));$(i).addEventListener('blur',()=>setTimeout(calc,0));});
 IDS.concat('baseDate').forEach(i=>['input','change'].forEach(ev=>$(i).addEventListener(ev,()=>{if(i==='baseDate'){if(mode==='cu')renderCustom();renderPays();syncDlv();syncFirst();}calc();})));
 // show the saved work again: after Back/Forward or a reopened tab (the browser may put old choices back in the boxes),
 // and when the same calculator was changed in another tab
-function restore(){if(load()){applyLang();syncDlv();syncFirst();setMode(mode);}else calc();}
+function restore(){if(load()){applyLang();syncDlv();syncFirst();setMode(mode,true);}else calc();}
 addEventListener('pageshow',restore);
 addEventListener('storage',e=>{if(e.key===STORE&&e.newValue&&!document.hasFocus())restore();});
 addEventListener('focus',()=>{try{const v=localStorage.getItem(STORE);if(v&&v!==savedAs)restore();}catch(e){}});
-$('cAddPay').onclick=()=>{const lastM=cPayments.length?cPayments[cPayments.length-1].m:0;cPayments.push({m:lastM+12,amt:0});renderPays();calc();const el=$('qa'+(cPayments.length-1));if(el)el.focus();};
-$('addPay').onclick=()=>{const lastM=payments.length?payments[payments.length-1].m:0;payments.push({m:lastM+12,amt:0});renderPays();calc();const el=$('pa'+(payments.length-1));if(el)el.focus();};
+$('cAddPay').onclick=()=>{const lastM=cPayments.length?Math.round(cPayments[cPayments.length-1].m):0;cPayments.push({m:lastM+12,amt:0});renderPays();calc();const el=$('qa'+(cPayments.length-1));if(el)el.focus();};
+$('addPay').onclick=()=>{const lastM=payments.length?Math.round(payments[payments.length-1].m):0;payments.push({m:lastM+12,amt:0});renderPays();calc();const el=$('pa'+(payments.length-1));if(el)el.focus();};
 $('modeEq').onclick=()=>setMode('eq');$('modeCu').onclick=()=>setMode('cu');
-$('addRow').onclick=()=>{const lastM=custom.length?custom[custom.length-1].m:0;custom.push({m:lastM+12,amt:0});renderCustom();calc();};
-$('fillRest').onclick=()=>{if(!custom.length)return;const P=val('kPrice'),tot=val('kDp')+custom.reduce((s,c)=>s+itemAmt(c,P),0),lc=custom[custom.length-1];lc.amt=itemAmt(lc,P)+P-tot;delete lc.pct;renderCustom();calc();};
+$('addRow').onclick=()=>{const lastM=custom.length?Math.round(custom[custom.length-1].m):0;custom.push({m:lastM+12,amt:0});renderCustom();calc();};
+$('fillRest').onclick=()=>{if(!custom.length)return;const P=val('kPrice'),tot=val('kDp')+custom.reduce((s,c)=>s+itemAmt(c,P),0),lc=custom[custom.length-1];lc.amt=Math.max(0,itemAmt(lc,P)+P-tot);delete lc.pct;renderCustom();calc();};
 function freshStart(){dpMode='amt';cDpMode='pct';restMode='auto';termMode='auto';$('cDp').value='';['clientName','unitLoc','cPrice','area','kPrice','kDp','kDpPctIn','kSpN','kRest','kRestPct','kYears','kCount'].forEach(k=>$(k).value='');
   Object.entries(RULES).forEach(([k,v])=>$(k).value=v);
   $('baseDate').value=todayStr();custom=[];payments=[];cPayments=[];delivery=null;cFirst=null;kFirst=null;syncDlv();syncFirst();setMode('eq');}
@@ -955,6 +956,7 @@ async function downloadXlsx(){
   const plainDl={save:({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve({status:'saved'});}};
   xlDl=xlDl||(window.claude&&claude.use?claude.use('downloads').then(d=>d||null):Promise.resolve(plainDl));
   const dl=await xlDl;
+  if(!dl)xlDl=null;
   if(!dl||!window.JSZip){msg.textContent=T('xlNA');return;}
   msg.textContent=T('xlWorking');
   try{
@@ -990,6 +992,9 @@ async function downloadXlsx(){
     const defF=rPct!=null?'W5*'+rPct+'%':String(Math.round(def*100)/100);
     side(L.K,mode==='eq','V','W','X','AA','W5',kPct,defF);
     zip.file(path,applyCells(x,E));
+    // every date in the sheet shows as dd/mm/yyyy, whatever the computer's region (the sheet mixed m/d/yyyy and the region's own format)
+    const sty=await zip.file('xl/styles.xml').async('string');
+    zip.file('xl/styles.xml',sty.replace(/(<numFmt numFmtId="164" formatCode=")[^"]*"/,'$1dd/mm/yyyy;@"').replace(/numFmtId="14"/g,'numFmtId="164"'));
     // sheet tab: "NPV - <client>" (Excel: max 31 chars, none of []:*?/\, no leading/trailing ')
     const cn=($('clientName').value||'').replace(/[\[\]:*?\/\\]/g,'').replace(/^'+|'+$/g,'').trim();
     // "NPV <client> <today>" or "NPV <today>"; Excel tabs hold 31 chars, so a long client name is cut at a word
@@ -1006,11 +1011,11 @@ async function downloadXlsx(){
     const td2=new Date(),dName=String(td2.getDate()).padStart(2,'0')+'-'+String(td2.getMonth()+1).padStart(2,'0')+'-'+td2.getFullYear();
     await dl.save({filename:['NPV',clean($('clientName').value),clean($('unitLoc').value),dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
     msg.textContent=over>MAXR?T('xlTooMany',over):T('xlSaved');
-  }catch(e){const c=e&&e.code;
+  }catch(e){xlTpl=null;const c=e&&e.code;
     msg.textContent=c==='declined'?'':(c==='unavailable'||c==='not_granted'||c==='extension_not_enabled'||c==='host_unavailable'||c==='capability_disabled'||c==='capability_removed')?T('xlNA'):T('xlErr');}
 }
 $('xlBtn').onclick=downloadXlsx;
-if(hadSaved)setMode(mode);else freshStart();
+if(hadSaved)setMode(mode,true);else freshStart();
 })();
 </script>
 </body>
