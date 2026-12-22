@@ -284,14 +284,10 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
       <div class="fields">
         <label class="field span2" for="kPrice"><span data-t="kPrice"></span><input id="kPrice" type="text" inputmode="decimal" autocomplete="off" data-num data-money step="1000" value="5400000"></label>
         <div class="field span2 orpair"><label for="kDp" class="sub2"><span data-t="dpAmtL"></span><input id="kDp" type="text" inputmode="decimal" autocomplete="off" data-num data-money step="1000" value="3000000"></label><span class="orsep" data-t="orWord"></span><label for="kDpPctIn" class="sub2"><span data-t="dpPctL"></span><span class="pctwrap"><input id="kDpPctIn" type="text" inputmode="decimal" autocomplete="off" data-num step="1" value=""></span></label></div>
-        <label class="field span2" for="kSplit" id="kSplitF"><span data-t="splitL"></span>
-          <select autocomplete="off" id="kSplit"><option value="off" data-t="splitOff"></option><option value="year" data-t="splitYear"></option><option value="n" data-t="splitN"></option></select></label>
-        <label class="field" for="kSpN" id="kSpNF" hidden><span data-t="splitCount"></span><input id="kSpN" type="text" inputmode="decimal" autocomplete="off" data-num step="1" min="1" value=""></label>
-        <div class="field span2 orpair" id="kRestBox" hidden><label for="kRest" class="sub2"><span data-t="restAmtL"></span><input id="kRest" type="text" inputmode="decimal" autocomplete="off" data-num data-money step="1000" value=""></label><span class="orsep" data-t="orWord"></span><label for="kRestPct" class="sub2"><span data-t="restPctL"></span><span class="pctwrap"><input id="kRestPct" type="text" inputmode="decimal" autocomplete="off" data-num step="1" value=""></span></label></div>
-        <div class="note span2" id="kSplitNote" hidden></div>
-        <label class="field eqOnly" for="kCount"><span data-t="kCount"></span><input id="kCount" type="text" inputmode="decimal" autocomplete="off" data-num step="1" min="0" value="3"></label>
+        <div class="field span2 orpair eqOnly" id="kTermBox"><label for="kYears" class="sub2"><span data-t="kYearsL"></span><input id="kYears" type="text" inputmode="decimal" autocomplete="off" data-num step="1" min="0" value=""></label><span class="orsep" data-t="orWord"></span><label for="kCount" class="sub2"><span data-t="kCount"></span><input id="kCount" type="text" inputmode="decimal" autocomplete="off" data-num step="1" min="0" value="3"></label></div>
+        <div class="note span2" id="kCountNote" hidden></div>
         <label class="field eqOnly" for="kFreq"><span data-t="freq"></span>
-          <select autocomplete="off" id="kFreq"><option value="1" data-t="f1"></option><option value="3" data-t="f3"></option><option value="6" data-t="f6"></option><option value="12" data-t="f12" selected></option></select></label>
+          <select autocomplete="off" id="kFreq"><option value="1" data-t="f1"></option><option value="3" data-t="f3" selected></option><option value="6" data-t="f6"></option><option value="12" data-t="f12"></option></select></label>
         <label class="field eqOnly" for="kStart"><span data-t="startL"></span>
           <select autocomplete="off" id="kStart"><option value="std"></option><option value="dlv" data-t="startDlv"></option><option value="own" data-t="startOwn"></option></select></label>
         <div class="field span2 orpair" id="kFirstBox" hidden>
@@ -300,6 +296,11 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
           <label for="kFirstD" class="sub2"><span data-t="firstD"></span><input autocomplete="off" id="kFirstD" type="date"></label>
         </div>
         <div class="note bad span2" id="kStartNote" hidden></div>
+        <label class="field span2" for="kSplit" id="kSplitF"><span data-t="splitL"></span>
+          <select autocomplete="off" id="kSplit"><option value="off" data-t="splitOff"></option><option value="year" data-t="splitYear"></option><option value="n" data-t="splitN"></option></select></label>
+        <label class="field" for="kSpN" id="kSpNF" hidden><span data-t="splitCount"></span><input id="kSpN" type="text" inputmode="decimal" autocomplete="off" data-num step="1" min="1" value=""></label>
+        <div class="field span2 orpair" id="kRestBox" hidden><label for="kRest" class="sub2"><span data-t="restAmtL"></span><input id="kRest" type="text" inputmode="decimal" autocomplete="off" data-num data-money step="1000" value=""></label><span class="orsep" data-t="orWord"></span><label for="kRestPct" class="sub2"><span data-t="restPctL"></span><span class="pctwrap"><input id="kRestPct" type="text" inputmode="decimal" autocomplete="off" data-num step="1" value=""></span></label></div>
+        <div class="note span2" id="kSplitNote" hidden></div>
       </div>
       <div class="custom eqOnly" id="payBox">
         <div class="phead"><h3 style="font-size:.95rem" data-t="payH"></h3><span class="tag" data-t="payTag"></span></div>
@@ -431,12 +432,13 @@ ar:{
  cPayH:'دفعات (إن وجد)',payH:'دفعات (إن وجد)',payTag:'بتتخصم من الباقي، والأقساط بتتوزع على اللي فاضل',
  afterMonths:'بعد كام شهر',dlv:'موعد الاستلام',startL:'بداية الأقساط',startStd:()=>'عادي',startDlv:'مع تاريخ الاستلام',startOwn:'مخصص',firstM:'أول قسط بعد كام شهر',firstD:'تاريخ أول قسط',startNeedOwn:'اختار تاريخ أول قسط. لحد ما تختاره، الأقساط ماشية بالنظام العادي.',startNeedDlv:'اكتب موعد الاستلام فوق عشان الأقساط تبدأ معاه. لحد ما تكتبه، الأقساط ماشية بالنظام العادي.',dlvShort:'المحصّل لحد الاستلام',dlvMonths:'بعد كام شهر',dlvOrDate:'التاريخ',orWord:'أو',monthsPh:'عدد الشهور',dlvAmt:'المبلغ المحصّل',dlvRem:'الباقي بعد الاستلام',dlvH:'المحصّل لحد الاستلام',dlvHint:'اكتب موعد الاستلام فوق (بعد كام شهر أو تاريخ) عشان تشوف النسبة اللي اتحصّلت لحد الاستلام.',dlvOn:d=>'لحد '+d,dlvPts:'نقطة',dlvRow:d=>'الاستلام · '+d,sDlv:'المحصّل لحد الاستلام',payDate:'التاريخ',monthsShort:'شهر',amount:'المبلغ',addPay:'+ دفعة',dp:'المقدم',paysSum:'الدفعات',reL:'الباقي (RE)',qL:'القسط (Q)',inst:'القسط',m2:'سعر المتر',
  cliH:'عرض العميل',modeGroup:'طريقة الأقساط',modeEq:'أقساط متساوية',modeCu:'أقساط مخصصة',
- kPrice:'سعر الوحدة للعميل',kDp:'المقدم',dpAmtL:'المقدم (مبلغ)',dpPctL:'نسبة المقدم',dpAmt:'المبلغ',dpPct:'النسبة',kCount:'عدد الأقساط',addRow:'+ قسط',fillRest:'وزّع الباقي على آخر قسط',lastInst:'آخر قسط',
+ kPrice:'سعر الوحدة للعميل',kDp:'المقدم',dpAmtL:'المقدم (مبلغ)',dpPctL:'نسبة المقدم',dpAmt:'المبلغ',dpPct:'النسبة',kCount:'عدد الأقساط كلها',kYearsL:'مدة السداد كلها (سنين)',addRow:'+ قسط',fillRest:'وزّع الباقي على آخر قسط',lastInst:'آخر قسط',
  splitL:'المتبقي من المقدم',splitOff:'من غير تقسيم (الباقي يدخل في الأقساط العادية)',splitYear:'يتقسم على أقساط أول سنة',splitN:'يتقسم على عدد أقساط',splitCount:'يتقسم على أول كام قسط',restL:'المتبقي من المقدم',restAmtL:'المتبقي من المقدم (مبلغ)',restPctL:'المتبقي من المقدم (نسبة)',
  q1L:s=>s===1?'أول قسط':'أول '+s+' أقساط',
  splitOk:o=>'مقدم الشركة '+o.c+'%: العميل بيدفع '+o.k+'% دلوقتي، والمتبقي '+o.p+'% ('+o.d+') على أول '+(o.s===1?'قسط':o.s+' أقساط')+'. '+(o.s===1?'القسط ده بيزيد ':'كل قسط فيهم بيزيد ')+o.x+' ويبقى '+o.q+'.',
  splitDiff:(t,c,less)=>' المدفوع والمتبقي مع بعض '+t+'%، '+(less?'أقل':'أكتر')+' من مقدم الشركة ('+c+'%).',
- splitNone:(k,c)=>'مفيش متبقي: العميل بيدفع '+k+'%، ومقدم الشركة '+c+'%.',splitNeedN:'اكتب المتبقي هيتقسم على أول كام قسط. لحد ما تكتبه، المبلغ ده داخل في الأقساط العادية.',splitNoInst:'مفيش أقساط يتقسم عليها المتبقي. اكتب عدد الأقساط تحت.',
+ splitNone:(k,c)=>'مفيش متبقي: العميل بيدفع '+k+'%، ومقدم الشركة '+c+'%.',splitNeedN:'اكتب المتبقي هيتقسم على أول كام قسط. لحد ما تكتبه، المبلغ ده داخل في الأقساط العادية.',splitNoInst:'مفيش أقساط يتقسم عليها المتبقي. اكتب مدة السداد أو عدد الأقساط فوق.',
+ countAuto:(n,y)=>'محسوبة على '+n+' قسط، زي مدة نظام الشركة ('+y+' سنين). لو عرض العميل مختلف، اكتب السنين أو العدد.',
  splitCap:(a,n)=>' كتبت '+a+' قسط، والعرض فيه '+n+' بس.',
  minNow:'أقل مبلغ يدفعه دلوقتي والمتبقي من المقدم يتقسم بنفس الطريقة',splitImp:'مش كفاية حتى لو دفع المقدم كله',applyNow:'استخدم المبلغ ده',sRest:(d,s,q)=>'المتبقي من المقدم '+d+' على أول '+(s===1?'قسط':s+' أقساط')+' (القسط '+q+')',
  resultsAria:'النتائج',pvC:'القيمة الحالية: الشركة',pvK:'القيمة الحالية: العميل',beP:'قيمة الوحدة الكاملة لو فيه خسارة',bePs:'سعر العميل + الفرق',beM2:'سعر المتر بعد الجدولة',
@@ -475,12 +477,13 @@ en:{
  cPayH:'Lump payments (if any)',payH:'Lump payments (if any)',payTag:'Deducted from the balance; installments cover the rest',
  afterMonths:'After (months)',dlv:'Delivery Date',startL:'Installments start',startStd:()=>'Standard',startDlv:'Delivery Date',startOwn:'Customized',firstM:'First installment after (months)',firstD:'First installment date',startNeedOwn:'Pick the first installment date. Until then installments follow the standard schedule.',startNeedDlv:'Enter the delivery date above so installments can start on it. Until then they follow the standard schedule.',dlvShort:'Collected by delivery',dlvMonths:'In months',dlvOrDate:'Date',orWord:'or',monthsPh:'Months',dlvAmt:'Amount collected',dlvRem:'Left after delivery',dlvH:'Collected by delivery',dlvHint:'Enter the delivery date above (months or a date) to see the share collected by delivery.',dlvOn:d=>'By '+d,dlvPts:'points',dlvRow:d=>'Delivery · '+d,sDlv:'Collected by delivery',payDate:'Date',monthsShort:'months',amount:'Amount',addPay:'+ Payment',dp:'Down payment',paysSum:'Lump payments',reL:'Remaining (RE)',qL:'Installment (Q)',inst:'Installment',m2:'Price per m²',
  cliH:'Client offer',modeGroup:'Installment method',modeEq:'Equal installments',modeCu:'Custom installments',
- kPrice:'Client unit price',kDp:'Down payment',dpAmtL:'Down payment (amount)',dpPctL:'Down payment (percent)',dpAmt:'Amount',dpPct:'Percent',kCount:'Number of installments',addRow:'+ Installment',fillRest:'Put the balance on the last installment',lastInst:'Last installment',
+ kPrice:'Client unit price',kDp:'Down payment',dpAmtL:'Down payment (amount)',dpPctL:'Down payment (percent)',dpAmt:'Amount',dpPct:'Percent',kCount:'Total number of installments',kYearsL:'Full payment term (years)',addRow:'+ Installment',fillRest:'Put the balance on the last installment',lastInst:'Last installment',
  splitL:'Rest of the down payment',splitOff:'No split (the rest goes into the regular installments)',splitYear:'Split over the first year\'s installments',splitN:'Split over a number of installments',splitCount:'Split over the first (installments)',restL:'Rest of down payment',restAmtL:'Rest of down payment (amount)',restPctL:'Rest of down payment (percent)',
  q1L:s=>s===1?'First installment':'First '+s+' installments',
  splitOk:o=>'Company down payment '+o.c+'%: the client pays '+o.k+'% now, and the remaining '+o.p+'% ('+o.d+') goes over the first '+(o.s===1?'installment':o.s+' installments')+'. '+(o.s===1?'It':'Each')+' goes up by '+o.x+' to '+o.q+'.',
  splitDiff:(t,c,less)=>' Paid now plus the rest is '+t+'%, '+(less?'less':'more')+' than the company down payment ('+c+'%).',
- splitNone:(k,c)=>'Nothing left to split: the client pays '+k+'% and the company down payment is '+c+'%.',splitNeedN:'Enter how many of the first installments share the rest. Until then this amount stays in the regular installments.',splitNoInst:'There are no installments to split over. Enter the number of installments below.',
+ splitNone:(k,c)=>'Nothing left to split: the client pays '+k+'% and the company down payment is '+c+'%.',splitNeedN:'Enter how many of the first installments share the rest. Until then this amount stays in the regular installments.',splitNoInst:'There are no installments to split over. Enter the payment term or the number of installments above.',
+ countAuto:(n,y)=>'Using '+n+' installments, the same term as the company plan ('+y+' years). If the client offer is different, type the years or the number.',
  splitCap:(a,n)=>' You entered '+a+', but the offer has only '+n+' installments.',
  minNow:'Lowest amount paid now, with the rest of the down payment split the same way',splitImp:'Not enough even with the full down payment now',applyNow:'Use this amount',sRest:(d,s,q)=>'Rest of down payment '+d+' over the first '+(s===1?'installment':s+' installments')+' ('+q+' each)',
  resultsAria:'Results',pvC:'Present value: company',pvK:'Present value: client',beP:'Full unit value if there is a loss',bePs:'Client price + difference',beM2:'Price per m² after rescheduling',
@@ -534,7 +537,7 @@ function days360(s,e){
 const fmtDate=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
 
 // company rules kept on "start over": discount rate, DP %, term, frequencies, loss limit
-const RULES={kSplit:'off',cStart:'std',kStart:'std',cDpPct:15,cYears:8,cFreq:'3',rate:15,kFreq:'12',target:'2.5'};
+const RULES={kSplit:'off',cStart:'std',kStart:'std',cDpPct:15,cYears:8,cFreq:'3',rate:15,kFreq:'3',target:'2.5'};
 let customAuto=''; // the custom rows as last generated
 let mode='eq', custom=[], payments=[], cPayments=[], delivery=null, cFirst=null, kFirst=null;
 const STORE='npv-calc-v1',MAXN=600; // most installments a plan can have (50 years monthly)
@@ -575,10 +578,13 @@ function splitInfo(P,dp,n,f){
   if(!(ask>0))return off('splitNeedN');
   const s=Math.min(ask,n);return {def,s,x:def/s,ask,why:''};
 }
+// installments of the client offer: what is typed, or, while the box is empty, as many as fit in the company plan's term
+const termOf=(y,f)=>Math.max(0,Math.round(y*12/f)),termCount=f=>Math.min(MAXN,termOf(val('cYears'),f));
 function clientEqualRows(){
-  const P=val('kPrice'),dp=val('kDp'),f=+$('kFreq').value,n=Math.min(MAXN,Math.max(0,Math.round(val('kCount'))));
+  const P=val('kPrice'),dp=val('kDp'),f=+$('kFreq').value;
   const b0=base();const pays=payments.filter(p=>itemAmt(p,P)).map(p=>({m:p.date?monthsOf(b0,parseD(p.date)):Math.max(0,Math.round(p.m)),due:itemDue(b0,p),amt:itemAmt(p,P),pct:p.pct,pay:true,date:p.date}));
-  const paySum=pays.reduce((s,p)=>s+p.amt,0), sp=splitInfo(P,dp,n,f), rem=P-dp-sp.def-paySum;
+  const paySum=pays.reduce((s,p)=>s+p.amt,0), auto=$('kCount').value===''&&P-dp-paySum>=1,
+    n=auto?termCount(f):Math.min(MAXN,Math.max(0,Math.round(val('kCount')))), sp=splitInfo(P,dp,n,f), rem=P-dp-sp.def-paySum;
   const inst=n>0?rem/n:0;const rows=[];
   // same choice as the company plan: standard, on the handover date, or a picked first date
   const sv=$('kStart').value,anchor=sv==='dlv'?delivery:sv==='own'?kFirst:null;
@@ -586,7 +592,7 @@ function clientEqualRows(){
     for(let i=1;i<=n;i++) rows.push({m:m0+(i-1)*f,due:edate(d0,(i-1)*f),amt:inst});}
   else for(let i=1;i<=n;i++) rows.push({m:i*f,amt:inst});
   for(let i=0;i<sp.s;i++){rows[i].amt+=sp.x;rows[i].extra=true;}
-  return {P,dp,n,f,inst,rows,pays,paySum,rem,sp};
+  return {P,dp,n,f,inst,rows,pays,paySum,rem,sp,auto};
 }
 function clientSched(){
   const P=val('kPrice'),dp=val('kDp');
@@ -668,7 +674,7 @@ function calc(){
    $('kStartNote').hidden=!kneed;if(kneed)$('kStartNote').textContent=T(kneed);}
   syncDp();
   syncCDp();
-  syncRest();
+  syncTerm();syncRest();
   if(mode==='cu'&&followEqual())renderCustom();
   {const eq=mode==='eq',k=$('kSplit').value,cnt=k==='n';$('kSplitF').hidden=!eq;$('kRestBox').hidden=!eq||k==='off';$('kSpNF').hidden=!eq||!cnt;$('kSplitF').classList.toggle('span2',!cnt);}
   syncListBoxes();
@@ -679,7 +685,7 @@ function calc(){
     $('vPill').textContent=T('waiting');
     {const miss=[['cPrice','cPrice'],['kPrice','kPrice']].filter(([i])=>!(val(i)>0)).map(([,k])=>T(k));$('vSub').textContent=miss.length===2?T('waitingSub'):T('waitingMiss',miss[0]);}
     $('gmark').style.left='66.7%';$('gbar').innerHTML='';$('gticks').innerHTML='';
-    $('customNote').hidden=true;$('payNote').hidden=true;$('kSplitNote').hidden=true;$('kRestKv').hidden=true;$('kQ1Kv').hidden=true;$('cPayNote').hidden=true;$('dlvRes').hidden=true;$('dlvHint').hidden=false;$('cDlvBox').hidden=true;$('kDlvBox').hidden=true;
+    $('customNote').hidden=true;$('payNote').hidden=true;$('kSplitNote').hidden=true;$('kRestKv').hidden=true;$('kCountNote').hidden=true;$('kCount').placeholder='';$('kYears').placeholder='';$('kQ1Kv').hidden=true;$('cPayNote').hidden=true;$('dlvRes').hidden=true;$('dlvHint').hidden=false;$('cDlvBox').hidden=true;$('kDlvBox').hidden=true;
     $('sugBody').innerHTML=`<div class="sitem"><span>${T('sugWait')}</span></div>`;
     $('tbody').innerHTML=`<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px">${T('ledWait')}</td></tr>`;
     $('tfoot').innerHTML='';$('ledInfo').textContent='—';
@@ -712,6 +718,8 @@ function calc(){
   $('cInstOut').textContent=C.n?fmt(C.inst)+' × '+C.n:'—';$('cM2Out').textContent=fmt(C.P/area);
   putAP('kDpOut',val('kDp'),K.P);
   if(mode==='eq'){putAP('kPayOut',K.paySum,K.P);putAP('kReOut',K.rem,K.P);}else{$('kPayOut').textContent='—';$('kReOut').textContent='—';}
+  // count left empty: say which count is used
+  {const on=mode==='eq'&&K.auto&&K.n>0;$('kCountNote').hidden=!on;$('kCount').placeholder=on?String(K.n):'';$('kYears').placeholder=on?$('cYears').value:'';if(on){$('kCountNote').className='note ok span2';$('kCountNote').textContent=T('countAuto',K.n,$('cYears').value);}}
   // rest of the down payment
   {const sp=K.sp,sn=$('kSplitNote'),p1=x=>String(Math.round(x*1000)/10),c=companyDpShare(),k=K.dp/K.P;
    $('kRestKv').hidden=!sp.s;$('kQ1Kv').hidden=!sp.s;sn.hidden=!(sp.s||sp.why);
@@ -837,13 +845,17 @@ ${T('sDiff')}: ${sgn(L.diff)} (${pct(L.diffPct,2)}) ← ${T(L.lk)}
 ${T('sBeP')}: ${fmt(L.beP)} | ${T('sBeM2')}: ${fmt(L.beM2)}${L.dl?`\n${T('sDlv')} (${fmtDate(L.dl.d)}): ${T('thCompany')} ${L.dl.cp.toFixed(1)}% · ${T('thClient')} ${L.dl.kp.toFixed(1)}%`:''}`;
 }
 
-const IDS=['clientName','unitLoc','cPrice','area','cDp','cDpPct','cYears','cFreq','cStart','rate','kPrice','kDp','kDpPctIn','kSplit','kSpN','kRest','kRestPct','kCount','kFreq','kStart','target'];
+const IDS=['clientName','unitLoc','cPrice','area','cDp','cDpPct','cYears','cFreq','cStart','rate','kPrice','kDp','kDpPctIn','kSplit','kSpN','kRest','kRestPct','kYears','kCount','kFreq','kStart','target'];
 // client down payment: whichever box was typed last leads; the other one follows (also when the price changes)
-let dpMode='amt',cDpMode='pct',restMode='auto'; // restMode: auto = company % − client %, or what the person typed
+let dpMode='amt',cDpMode='pct',restMode='auto',termMode='n'; // termMode: n = the count was typed, y = the years were typed. restMode: auto = company % − client %, or what the person typed
 // company down payment works the same way: the box typed last leads
 function syncCDp(){const P=val('cPrice'),aIn=$('cDp'),pIn=$('cDpPct');
   if(cDpMode==='amt'){if(pIn!==document.activeElement)pIn.value=(P>0&&aIn.value!=='')?String(Math.round(val('cDp')/P*10000)/100):'';}
   else if(aIn!==document.activeElement)aIn.value=(P>0&&pIn.value!=='')?groupNum(String(Math.round(P*val('cDpPct')/100))):'';}
+// client term: years and number of installments fill each other in
+function syncTerm(){const f=+$('kFreq').value,y=$('kYears'),n=$('kCount'),A=document.activeElement;
+  if(termMode==='y'){if(n!==A)n.value=y.value===''?'':String(Math.min(MAXN,termOf(val('kYears'),f)));}
+  else if(y!==A)y.value=n.value===''?'':String(Math.round(val('kCount')*f/12*100)/100);}
 function syncRest(){const P=val('kPrice'),aIn=$('kRest'),pIn=$('kRestPct'),on=P>0,A=document.activeElement,rest=on?restOf(P,val('kDp')):0;
   const asPct=String(Math.round(rest/P*10000)/100),asAmt=groupNum(String(Math.round(rest)));
   if(restMode!=='pct'&&pIn!==A)pIn.value=on&&(restMode==='auto'||aIn.value!=='')?asPct:'';
@@ -852,7 +864,7 @@ function syncDp(){const P=val('kPrice'),pIn=$('kDpPctIn');
   if(dpMode==='pct'){$('kDp').value=(P>0&&pIn.value!=='')?groupNum(String(Math.round(P*val('kDpPctIn')/100))):'';}
   else pIn.value=(P>0&&$('kDp').value!=='')?String(Math.round(val('kDp')/P*10000)/100):'';}
 let savedAs=''; // what this tab saved last
-function save(){try{const o={mode,custom,payments,cPayments,lang,langV:2,delivery,dpMode,cDpMode,restMode,cFirst,kFirst,customAuto,baseDate:$('baseDate').value};IDS.forEach(i=>o[i]=$(i).value);savedAs=JSON.stringify(o);localStorage.setItem(STORE,savedAs);}catch(e){}}
+function save(){try{const o={mode,custom,payments,cPayments,lang,langV:2,delivery,dpMode,cDpMode,restMode,termMode,cFirst,kFirst,customAuto,freqV:2,baseDate:$('baseDate').value};IDS.forEach(i=>o[i]=$(i).value);savedAs=JSON.stringify(o);localStorage.setItem(STORE,savedAs);}catch(e){}}
 // the last offer is remembered in this browser; with nothing saved yet the page opens empty
 // earlier versions opened on sample numbers and saved them; an untouched sample counts as nothing saved
 const isSample=o=>!o.baseDate&&!(o.payments||[]).length&&!(o.cPayments||[]).length&&!(o.custom||[]).length&&!o.delivery&&['cPrice:7939241','area:71','kPrice:5400000','kDp:3000000','kCount:3','cDpPct:15','cYears:8','rate:15'].every(x=>{const [k,v]=x.split(':');return num(o[k])===+v;});
@@ -862,7 +874,8 @@ function oldSplit(o){if(o.restMode||!o.kSplit||o.kSplit==='off')return;
   const pc=o.dpMode==='pct'&&o.nowMode!=='amt',r2=x=>String(Math.round(x*100)/100);
   o.kRest=groupNum(String(full-now));o.kRestPct=r2(num(o.kDpPctIn)-num(o.kNowPct));o.restMode=pc?'pct':'amt';
   o.kDp=o.kNow;o.kDpPctIn=o.kNowPct;o.dpMode=o.nowMode==='amt'?'amt':'pct';}
-function load(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(!o)return false;if(o.langV===2&&(o.lang==='en'||o.lang==='ar'))lang=o.lang;if(!('cPrice' in o)||isSample(o))return false;oldSplit(o);const put=(i,v)=>{if(v!=null&&$(i).value!==v)$(i).value=v;},arr=a=>Array.isArray(a)?a:[];IDS.forEach(i=>put(i,o[i]));custom=arr(o.custom);payments=arr(o.payments);cPayments=arr(o.cPayments);customAuto=o.customAuto||'';delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';restMode=['pct','amt'].includes(o.restMode)?o.restMode:'auto';mode=o.mode||'eq';put('baseDate',o.baseDate);return true;}catch(e){return false;}}
+function load(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(!o)return false;if(o.langV===2&&(o.lang==='en'||o.lang==='ar'))lang=o.lang;if(!('cPrice' in o)||isSample(o))return false;oldSplit(o);if(!o.freqV&&o.kFreq==='12'&&!o.kPrice&&!o.kCount)o.kFreq='3'; // untouched old default
+  const put=(i,v)=>{if(v!=null&&$(i).value!==v)$(i).value=v;},arr=a=>Array.isArray(a)?a:[];IDS.forEach(i=>put(i,o[i]));custom=arr(o.custom);payments=arr(o.payments);cPayments=arr(o.cPayments);customAuto=o.customAuto||'';delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';restMode=['pct','amt'].includes(o.restMode)?o.restMode:'auto';termMode=o.termMode==='y'?'y':'n';mode=o.mode||'eq';put('baseDate',o.baseDate);return true;}catch(e){return false;}}
 
 function setLang(l){lang=l;applyLang();if(mode==='cu')renderCustom();renderPays();calc();$('copyMsg').textContent='';$('copyFallback').hidden=true;}
 
@@ -895,6 +908,7 @@ $('cDp').addEventListener('input',()=>{cDpMode='amt';});
 $('cDpPct').addEventListener('input',()=>{cDpMode='pct';});
 $('kDpPctIn').addEventListener('input',()=>{dpMode='pct';});
 // typing sets the rest by hand; emptying the box goes back to company % − client %
+[['kYears','y'],['kCount','n']].forEach(([i,m])=>{['input','change'].forEach(ev=>$(i).addEventListener(ev,()=>{termMode=m;}));$(i).addEventListener('blur',()=>setTimeout(calc,0));});
 [['kRest','amt'],['kRestPct','pct']].forEach(([i,m])=>{$(i).addEventListener('input',e=>{restMode=e.target.value===''?'auto':m;});$(i).addEventListener('blur',()=>setTimeout(calc,0));});
 IDS.concat('baseDate').forEach(i=>['input','change'].forEach(ev=>$(i).addEventListener(ev,()=>{if(i==='baseDate'){if(mode==='cu')renderCustom();renderPays();syncDlv();syncFirst();}calc();})));
 // show the saved work again: after Back/Forward or a reopened tab (the browser may put old choices back in the boxes),
@@ -908,7 +922,7 @@ $('addPay').onclick=()=>{const lastM=payments.length?payments[payments.length-1]
 $('modeEq').onclick=()=>setMode('eq');$('modeCu').onclick=()=>setMode('cu');
 $('addRow').onclick=()=>{const lastM=custom.length?custom[custom.length-1].m:0;custom.push({m:lastM+12,amt:0});renderCustom();calc();};
 $('fillRest').onclick=()=>{if(!custom.length)return;const P=val('kPrice'),tot=val('kDp')+custom.reduce((s,c)=>s+itemAmt(c,P),0),lc=custom[custom.length-1];lc.amt=itemAmt(lc,P)+P-tot;delete lc.pct;renderCustom();calc();};
-function freshStart(){dpMode='amt';cDpMode='pct';restMode='auto';$('cDp').value='';['clientName','unitLoc','cPrice','area','kPrice','kDp','kDpPctIn','kSpN','kRest','kRestPct','kCount'].forEach(k=>$(k).value='');
+function freshStart(){dpMode='amt';cDpMode='pct';restMode='auto';termMode='n';$('cDp').value='';['clientName','unitLoc','cPrice','area','kPrice','kDp','kDpPctIn','kSpN','kRest','kRestPct','kYears','kCount'].forEach(k=>$(k).value='');
   Object.entries(RULES).forEach(([k,v])=>$(k).value=v);
   $('baseDate').value=todayStr();custom=[];payments=[];cPayments=[];delivery=null;cFirst=null;kFirst=null;syncDlv();syncFirst();setMode('eq');}
 $('resetBtn').onclick=()=>{freshStart();$('copyMsg').textContent=T('resetMsg');$('cPrice').focus();};
