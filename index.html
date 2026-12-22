@@ -836,15 +836,18 @@ function syncNow(){const P=val('kPrice'),aIn=$('kNow'),pIn=$('kNowPct');
 function syncDp(){const P=val('kPrice'),pIn=$('kDpPctIn');
   if(dpMode==='pct'){if(pIn.value!==''&&P>0)$('kDp').value=String(Math.round(P*val('kDpPctIn')/100));}
   else pIn.value=(P>0&&$('kDp').value!=='')?String(Math.round(val('kDp')/P*10000)/100):'';}
-function save(){try{const o={mode,custom,payments,cPayments,lang,langV:2,delivery,dpMode,cDpMode,nowMode,cFirst,kFirst};IDS.forEach(i=>o[i]=$(i).value);localStorage.setItem(STORE,JSON.stringify(o));}catch(e){}}
-function load(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(!o)return false;IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i];});custom=o.custom||[];payments=o.payments||[];cPayments=o.cPayments||[];delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';nowMode=o.nowMode==='amt'?'amt':'pct';mode=o.mode||'eq';if(o.langV===2&&(o.lang==='en'||o.lang==='ar'))lang=o.lang;return true;}catch(e){return false;}}
+function save(){try{const o={mode,custom,payments,cPayments,lang,langV:2,delivery,dpMode,cDpMode,nowMode,cFirst,kFirst,baseDate:$('baseDate').value};IDS.forEach(i=>o[i]=$(i).value);localStorage.setItem(STORE,JSON.stringify(o));}catch(e){}}
+// the last offer is remembered in this browser; with nothing saved yet the page opens empty
+// earlier versions opened on sample numbers and saved them; an untouched sample counts as nothing saved
+const isSample=o=>!o.baseDate&&!(o.payments||[]).length&&!(o.cPayments||[]).length&&!(o.custom||[]).length&&!o.delivery&&['cPrice:7939241','area:71','kPrice:5400000','kDp:3000000','kCount:3','cDpPct:15','cYears:8','rate:15'].every(x=>{const [k,v]=x.split(':');return num(o[k])===+v;});
+function load(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(!o)return false;if(o.langV===2&&(o.lang==='en'||o.lang==='ar'))lang=o.lang;if(!('cPrice' in o)||isSample(o))return false;IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i];});custom=o.custom||[];payments=o.payments||[];cPayments=o.cPayments||[];delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';nowMode=o.nowMode==='amt'?'amt':'pct';mode=o.mode||'eq';if(o.baseDate)$('baseDate').value=o.baseDate;return true;}catch(e){return false;}}
 
 function setLang(l){lang=l;applyLang();if(mode==='cu')renderCustom();renderPays();calc();$('copyMsg').textContent='';$('copyFallback').hidden=true;}
 
 // init
 const todayStr=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;};
 $('baseDate').value=todayStr();
-load();
+const hadSaved=load();
 applyLang();
 function syncDlv(){const b=base();
   if(!delivery){$('dlvM').value='';$('dlvD').value='';return;}
@@ -877,9 +880,10 @@ $('addPay').onclick=()=>{const lastM=payments.length?payments[payments.length-1]
 $('modeEq').onclick=()=>setMode('eq');$('modeCu').onclick=()=>setMode('cu');
 $('addRow').onclick=()=>{const lastM=custom.length?custom[custom.length-1].m:0;custom.push({m:lastM+12,amt:0});renderCustom();calc();};
 $('fillRest').onclick=()=>{if(!custom.length)return;const P=val('kPrice'),tot=clientSched().sp.now+custom.reduce((s,c)=>s+itemAmt(c,P),0),lc=custom[custom.length-1];lc.amt=itemAmt(lc,P)+P-tot;delete lc.pct;renderCustom();calc();};
-$('resetBtn').onclick=()=>{dpMode='amt';cDpMode='pct';nowMode='pct';$('cDp').value='';['clientName','unitLoc','cPrice','area','kPrice','kDp','kDpPctIn','kSpN','kNow','kNowPct','kCount'].forEach(k=>$(k).value='');
+function freshStart(){dpMode='amt';cDpMode='pct';nowMode='pct';$('cDp').value='';['clientName','unitLoc','cPrice','area','kPrice','kDp','kDpPctIn','kSpN','kNow','kNowPct','kCount'].forEach(k=>$(k).value='');
   Object.entries(RULES).forEach(([k,v])=>$(k).value=v);
-  $('baseDate').value=todayStr();custom=[];payments=[];cPayments=[];delivery=null;cFirst=null;kFirst=null;syncDlv();syncFirst();setMode('eq');$('copyMsg').textContent=T('resetMsg');$('cPrice').focus();};
+  $('baseDate').value=todayStr();custom=[];payments=[];cPayments=[];delivery=null;cFirst=null;kFirst=null;syncDlv();syncFirst();setMode('eq');}
+$('resetBtn').onclick=()=>{freshStart();$('copyMsg').textContent=T('resetMsg');$('cPrice').focus();};
 $('copyBtn').onclick=()=>{const txt=summary();const fb=$('copyFallback');
   const done=()=>{$('copyMsg').textContent=T('copied');fb.hidden=true;};
   const fail=()=>{fb.value=txt;fb.hidden=false;fb.focus();fb.select();$('copyMsg').textContent=T('copyFail');};
@@ -960,7 +964,7 @@ async function downloadXlsx(){
     msg.textContent=c==='declined'?'':(c==='unavailable'||c==='not_granted'||c==='extension_not_enabled'||c==='host_unavailable'||c==='capability_disabled'||c==='capability_removed')?T('xlNA'):T('xlErr');}
 }
 $('xlBtn').onclick=downloadXlsx;
-setMode(mode);
+if(hadSaved)setMode(mode);else freshStart();
 })();
 </script>
 </body>
