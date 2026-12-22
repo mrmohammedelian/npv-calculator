@@ -583,8 +583,8 @@ const termOf=(y,f)=>Math.max(0,Math.round(y*12/f)),termCount=f=>Math.min(MAXN,te
 function clientEqualRows(){
   const P=val('kPrice'),dp=val('kDp'),f=+$('kFreq').value;
   const b0=base();const pays=payments.filter(p=>itemAmt(p,P)).map(p=>({m:p.date?monthsOf(b0,parseD(p.date)):Math.max(0,Math.round(p.m)),due:itemDue(b0,p),amt:itemAmt(p,P),pct:p.pct,pay:true,date:p.date}));
-  const paySum=pays.reduce((s,p)=>s+p.amt,0), auto=$('kCount').value===''&&P-dp-paySum>=1,
-    n=auto?termCount(f):Math.min(MAXN,Math.max(0,Math.round(val('kCount')))), sp=splitInfo(P,dp,n,f), rem=P-dp-sp.def-paySum;
+  const paySum=pays.reduce((s,p)=>s+p.amt,0), auto=termMode==='auto'&&P-dp-paySum>=1,
+    n=auto?termCount(f):termMode==='auto'?0:Math.min(MAXN,Math.max(0,Math.round(val('kCount')))), sp=splitInfo(P,dp,n,f), rem=P-dp-sp.def-paySum;
   const inst=n>0?rem/n:0;const rows=[];
   // same choice as the company plan: standard, on the handover date, or a picked first date
   const sv=$('kStart').value,anchor=sv==='dlv'?delivery:sv==='own'?kFirst:null;
@@ -847,14 +847,16 @@ ${T('sBeP')}: ${fmt(L.beP)} | ${T('sBeM2')}: ${fmt(L.beM2)}${L.dl?`\n${T('sDlv')
 
 const IDS=['clientName','unitLoc','cPrice','area','cDp','cDpPct','cYears','cFreq','cStart','rate','kPrice','kDp','kDpPctIn','kSplit','kSpN','kRest','kRestPct','kYears','kCount','kFreq','kStart','target'];
 // client down payment: whichever box was typed last leads; the other one follows (also when the price changes)
-let dpMode='amt',cDpMode='pct',restMode='auto',termMode='n'; // termMode: n = the count was typed, y = the years were typed. restMode: auto = company % − client %, or what the person typed
+let dpMode='amt',cDpMode='pct',restMode='auto',termMode='auto'; // termMode: auto = same term as the company plan, n = the count was typed, y = the years were typed. restMode: auto = company % − client %, or what the person typed
 // company down payment works the same way: the box typed last leads
 function syncCDp(){const P=val('cPrice'),aIn=$('cDp'),pIn=$('cDpPct');
   if(cDpMode==='amt'){if(pIn!==document.activeElement)pIn.value=(P>0&&aIn.value!=='')?String(Math.round(val('cDp')/P*10000)/100):'';}
   else if(aIn!==document.activeElement)aIn.value=(P>0&&pIn.value!=='')?groupNum(String(Math.round(P*val('cDpPct')/100))):'';}
 // client term: years and number of installments fill each other in
 function syncTerm(){const f=+$('kFreq').value,y=$('kYears'),n=$('kCount'),A=document.activeElement;
-  if(termMode==='y'){if(n!==A)n.value=y.value===''?'':String(Math.min(MAXN,termOf(val('kYears'),f)));}
+  if(termMode==='auto'){const P=val('kPrice'),c=termCount(f),on=P>0&&c>0&&P-val('kDp')-payments.reduce((t,p)=>t+itemAmt(p,P),0)>=1;
+    if(y!==A)y.value=on?$('cYears').value:'';if(n!==A)n.value=on?String(c):'';}
+  else if(termMode==='y'){if(n!==A)n.value=y.value===''?'':String(Math.min(MAXN,termOf(val('kYears'),f)));}
   else if(y!==A)y.value=n.value===''?'':String(Math.round(val('kCount')*f/12*100)/100);}
 function syncRest(){const P=val('kPrice'),aIn=$('kRest'),pIn=$('kRestPct'),on=P>0,A=document.activeElement,rest=on?restOf(P,val('kDp')):0;
   const asPct=String(Math.round(rest/P*10000)/100),asAmt=groupNum(String(Math.round(rest)));
@@ -875,7 +877,7 @@ function oldSplit(o){if(o.restMode||!o.kSplit||o.kSplit==='off')return;
   o.kRest=groupNum(String(full-now));o.kRestPct=r2(num(o.kDpPctIn)-num(o.kNowPct));o.restMode=pc?'pct':'amt';
   o.kDp=o.kNow;o.kDpPctIn=o.kNowPct;o.dpMode=o.nowMode==='amt'?'amt':'pct';}
 function load(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(!o)return false;if(o.langV===2&&(o.lang==='en'||o.lang==='ar'))lang=o.lang;if(!('cPrice' in o)||isSample(o))return false;oldSplit(o);if(!o.freqV&&o.kFreq==='12'&&!o.kPrice&&!o.kCount)o.kFreq='3'; // untouched old default
-  const put=(i,v)=>{if(v!=null&&$(i).value!==v)$(i).value=v;},arr=a=>Array.isArray(a)?a:[];IDS.forEach(i=>put(i,o[i]));custom=arr(o.custom);payments=arr(o.payments);cPayments=arr(o.cPayments);customAuto=o.customAuto||'';delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';restMode=['pct','amt'].includes(o.restMode)?o.restMode:'auto';termMode=o.termMode==='y'?'y':'n';mode=o.mode||'eq';put('baseDate',o.baseDate);return true;}catch(e){return false;}}
+  const put=(i,v)=>{if(v!=null&&$(i).value!==v)$(i).value=v;},arr=a=>Array.isArray(a)?a:[];IDS.forEach(i=>put(i,o[i]));custom=arr(o.custom);payments=arr(o.payments);cPayments=arr(o.cPayments);customAuto=o.customAuto||'';delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';restMode=['pct','amt'].includes(o.restMode)?o.restMode:'auto';termMode=o.termMode==='auto'||!(o.termMode==='y'?o.kYears:o.kCount)?'auto':o.termMode==='y'?'y':'n';mode=o.mode||'eq';put('baseDate',o.baseDate);return true;}catch(e){return false;}}
 
 function setLang(l){lang=l;applyLang();if(mode==='cu')renderCustom();renderPays();calc();$('copyMsg').textContent='';$('copyFallback').hidden=true;}
 
@@ -908,7 +910,7 @@ $('cDp').addEventListener('input',()=>{cDpMode='amt';});
 $('cDpPct').addEventListener('input',()=>{cDpMode='pct';});
 $('kDpPctIn').addEventListener('input',()=>{dpMode='pct';});
 // typing sets the rest by hand; emptying the box goes back to company % − client %
-[['kYears','y'],['kCount','n']].forEach(([i,m])=>{['input','change'].forEach(ev=>$(i).addEventListener(ev,()=>{termMode=m;}));$(i).addEventListener('blur',()=>setTimeout(calc,0));});
+[['kYears','y'],['kCount','n']].forEach(([i,m])=>{['input','change'].forEach(ev=>$(i).addEventListener(ev,()=>{termMode=$(i).value===''?'auto':m;}));$(i).addEventListener('blur',()=>setTimeout(calc,0));});
 [['kRest','amt'],['kRestPct','pct']].forEach(([i,m])=>{$(i).addEventListener('input',e=>{restMode=e.target.value===''?'auto':m;});$(i).addEventListener('blur',()=>setTimeout(calc,0));});
 IDS.concat('baseDate').forEach(i=>['input','change'].forEach(ev=>$(i).addEventListener(ev,()=>{if(i==='baseDate'){if(mode==='cu')renderCustom();renderPays();syncDlv();syncFirst();}calc();})));
 // show the saved work again: after Back/Forward or a reopened tab (the browser may put old choices back in the boxes),
@@ -922,7 +924,7 @@ $('addPay').onclick=()=>{const lastM=payments.length?payments[payments.length-1]
 $('modeEq').onclick=()=>setMode('eq');$('modeCu').onclick=()=>setMode('cu');
 $('addRow').onclick=()=>{const lastM=custom.length?custom[custom.length-1].m:0;custom.push({m:lastM+12,amt:0});renderCustom();calc();};
 $('fillRest').onclick=()=>{if(!custom.length)return;const P=val('kPrice'),tot=val('kDp')+custom.reduce((s,c)=>s+itemAmt(c,P),0),lc=custom[custom.length-1];lc.amt=itemAmt(lc,P)+P-tot;delete lc.pct;renderCustom();calc();};
-function freshStart(){dpMode='amt';cDpMode='pct';restMode='auto';termMode='n';$('cDp').value='';['clientName','unitLoc','cPrice','area','kPrice','kDp','kDpPctIn','kSpN','kRest','kRestPct','kYears','kCount'].forEach(k=>$(k).value='');
+function freshStart(){dpMode='amt';cDpMode='pct';restMode='auto';termMode='auto';$('cDp').value='';['clientName','unitLoc','cPrice','area','kPrice','kDp','kDpPctIn','kSpN','kRest','kRestPct','kYears','kCount'].forEach(k=>$(k).value='');
   Object.entries(RULES).forEach(([k,v])=>$(k).value=v);
   $('baseDate').value=todayStr();custom=[];payments=[];cPayments=[];delivery=null;cFirst=null;kFirst=null;syncDlv();syncFirst();setMode('eq');}
 $('resetBtn').onclick=()=>{freshStart();$('copyMsg').textContent=T('resetMsg');$('cPrice').focus();};
