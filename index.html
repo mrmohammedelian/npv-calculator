@@ -203,11 +203,11 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
       <p data-t="subtitle">مقارنة القيمة الحالية لنظام سداد الشركة مع عرض العميل.</p>
     </div>
     <div class="meta">
-      <label for="clientName"><span data-t="clientName">اسم العميل</span><input id="clientName" type="text" value=""></label>
-      <label for="unitLoc"><span data-t="unitLoc">الموقع / الوحدة</span><input id="unitLoc" type="text" value=""></label>
-      <label for="baseDate"><span data-t="baseDate">تاريخ الحساب</span><input id="baseDate" type="date"></label>
+      <label for="clientName"><span data-t="clientName">اسم العميل</span><input autocomplete="off" id="clientName" type="text" value=""></label>
+      <label for="unitLoc"><span data-t="unitLoc">الموقع / الوحدة</span><input autocomplete="off" id="unitLoc" type="text" value=""></label>
+      <label for="baseDate"><span data-t="baseDate">تاريخ الحساب</span><input autocomplete="off" id="baseDate" type="date"></label>
       <div class="field" role="group" aria-labelledby="dlvL" style="font-size:.78rem;color:var(--muted);gap:2px"><span id="dlvL" data-t="dlv"></span>
-        <div class="dual"><label for="dlvM" class="sub"><span data-t="dlvMonths"></span><input id="dlvM" type="text" inputmode="decimal" autocomplete="off" data-num min="0" step="1" data-tp="monthsPh"></label><span class="orsep" data-t="orWord"></span><label for="dlvD" class="sub"><span data-t="dlvOrDate"></span><input id="dlvD" type="date" data-ta="dlv"></label></div>
+        <div class="dual"><label for="dlvM" class="sub"><span data-t="dlvMonths"></span><input id="dlvM" type="text" inputmode="decimal" autocomplete="off" data-num min="0" step="1" data-tp="monthsPh"></label><span class="orsep" data-t="orWord"></span><label for="dlvD" class="sub"><span data-t="dlvOrDate"></span><input autocomplete="off" id="dlvD" type="date" data-ta="dlv"></label></div>
         <div class="xlbox"><button type="button" class="xlbtn" id="xlBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="xlBtn"></span></button><span id="xlMsg" role="status"></span></div></div>
     </div>
   </header>
@@ -243,14 +243,14 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
         <div class="field span2 orpair"><label for="cDp" class="sub2"><span data-t="dpAmtL"></span><input id="cDp" type="text" inputmode="decimal" autocomplete="off" data-num data-money step="1000" value=""></label><span class="orsep" data-t="orWord"></span><label for="cDpPct" class="sub2"><span data-t="dpPctL"></span><span class="pctwrap"><input id="cDpPct" type="text" inputmode="decimal" autocomplete="off" data-num step="0.5" value="15"></span></label></div>
         <label class="field" for="cYears"><span data-t="cYears"></span><input id="cYears" type="text" inputmode="decimal" autocomplete="off" data-num step="1" min="0" value="8"></label>
         <label class="field" for="cFreq"><span data-t="freq"></span>
-          <select id="cFreq"><option value="1" data-t="f1"></option><option value="3" data-t="f3" selected></option><option value="6" data-t="f6"></option><option value="12" data-t="f12"></option></select></label>
+          <select autocomplete="off" id="cFreq"><option value="1" data-t="f1"></option><option value="3" data-t="f3" selected></option><option value="6" data-t="f6"></option><option value="12" data-t="f12"></option></select></label>
         <label class="field" for="cStart"><span data-t="startL"></span>
-          <select id="cStart"><option value="std"></option><option value="dlv" data-t="startDlv"></option><option value="own" data-t="startOwn"></option></select></label>
+          <select autocomplete="off" id="cStart"><option value="std"></option><option value="dlv" data-t="startDlv"></option><option value="own" data-t="startOwn"></option></select></label>
         <label class="field" for="rate"><span data-t="rate"></span><span class="pctwrap"><input id="rate" type="text" inputmode="decimal" autocomplete="off" data-num step="0.5" value="15"></span></label>
         <div class="field span2 orpair" id="cFirstBox" hidden>
         <label for="cFirstM" class="sub2"><span data-t="firstM"></span><input id="cFirstM" type="text" inputmode="decimal" autocomplete="off" data-num min="0" step="1"></label>
         <span class="orsep" data-t="orWord"></span>
-        <label for="cFirstD" class="sub2"><span data-t="firstD"></span><input id="cFirstD" type="date"></label>
+        <label for="cFirstD" class="sub2"><span data-t="firstD"></span><input autocomplete="off" id="cFirstD" type="date"></label>
       </div>
       </div>
       <div class="custom" id="cPayBox">
@@ -285,19 +285,19 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
         <label class="field span2" for="kPrice"><span data-t="kPrice"></span><input id="kPrice" type="text" inputmode="decimal" autocomplete="off" data-num data-money step="1000" value="5400000"></label>
         <div class="field span2 orpair"><label for="kDp" class="sub2"><span data-t="dpAmtL"></span><input id="kDp" type="text" inputmode="decimal" autocomplete="off" data-num data-money step="1000" value="3000000"></label><span class="orsep" data-t="orWord"></span><label for="kDpPctIn" class="sub2"><span data-t="dpPctL"></span><span class="pctwrap"><input id="kDpPctIn" type="text" inputmode="decimal" autocomplete="off" data-num step="1" value=""></span></label></div>
         <label class="field span2" for="kSplit" id="kSplitF"><span data-t="splitL"></span>
-          <select id="kSplit"><option value="off" data-t="splitOff"></option><option value="year" data-t="splitYear"></option><option value="n" data-t="splitN"></option></select></label>
+          <select autocomplete="off" id="kSplit"><option value="off" data-t="splitOff"></option><option value="year" data-t="splitYear"></option><option value="n" data-t="splitN"></option></select></label>
         <label class="field" for="kSpN" id="kSpNF" hidden><span data-t="splitCount"></span><input id="kSpN" type="text" inputmode="decimal" autocomplete="off" data-num step="1" min="1" value=""></label>
         <div class="field span2 orpair" id="kNowBox" hidden><label for="kNow" class="sub2"><span data-t="nowAmtL"></span><input id="kNow" type="text" inputmode="decimal" autocomplete="off" data-num data-money step="1000" value=""></label><span class="orsep" data-t="orWord"></span><label for="kNowPct" class="sub2"><span data-t="nowPctL"></span><span class="pctwrap"><input id="kNowPct" type="text" inputmode="decimal" autocomplete="off" data-num step="1" value=""></span></label></div>
         <div class="note span2" id="kSplitNote" hidden></div>
         <label class="field eqOnly" for="kCount"><span data-t="kCount"></span><input id="kCount" type="text" inputmode="decimal" autocomplete="off" data-num step="1" min="0" value="3"></label>
         <label class="field eqOnly" for="kFreq"><span data-t="freq"></span>
-          <select id="kFreq"><option value="1" data-t="f1"></option><option value="3" data-t="f3"></option><option value="6" data-t="f6"></option><option value="12" data-t="f12" selected></option></select></label>
+          <select autocomplete="off" id="kFreq"><option value="1" data-t="f1"></option><option value="3" data-t="f3"></option><option value="6" data-t="f6"></option><option value="12" data-t="f12" selected></option></select></label>
         <label class="field eqOnly" for="kStart"><span data-t="startL"></span>
-          <select id="kStart"><option value="std"></option><option value="dlv" data-t="startDlv"></option><option value="own" data-t="startOwn"></option></select></label>
+          <select autocomplete="off" id="kStart"><option value="std"></option><option value="dlv" data-t="startDlv"></option><option value="own" data-t="startOwn"></option></select></label>
         <div class="field span2 orpair" id="kFirstBox" hidden>
           <label for="kFirstM" class="sub2"><span data-t="firstM"></span><input id="kFirstM" type="text" inputmode="decimal" autocomplete="off" data-num min="0" step="1"></label>
           <span class="orsep" data-t="orWord"></span>
-          <label for="kFirstD" class="sub2"><span data-t="firstD"></span><input id="kFirstD" type="date"></label>
+          <label for="kFirstD" class="sub2"><span data-t="firstD"></span><input autocomplete="off" id="kFirstD" type="date"></label>
         </div>
         <div class="note bad span2" id="kStartNote" hidden></div>
       </div>
@@ -356,7 +356,7 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
     <div class="row" style="justify-content:space-between">
       <h2 id="sugH" data-t="sugH"></h2>
       <label class="target" for="target"><span data-t="target"></span>
-        <select id="target"><option value="2.5" data-t="t25" selected></option><option value="3.5">3.5%</option><option value="4.5">4.5%</option><option value="0" data-t="t0"></option></select>
+        <select autocomplete="off" id="target"><option value="2.5" data-t="t25" selected></option><option value="3.5">3.5%</option><option value="4.5">4.5%</option><option value="0" data-t="t0"></option></select>
       </label>
     </div>
     <div class="row" id="sugBody"></div>
@@ -442,7 +442,8 @@ ar:{
  sugH:'اقتراح يخلي العرض مقبول',target:'حد الخسارة المسموح',t25:'2.5% (عادي)',t0:'0% (بدون خسارة)',
  copy:'نسخ ملخص العرض',xlBtn:'تنزيل Excel',xlWait:'اكتب أرقام العرضين الأول.',xlWorking:'بجهّز الملف…',xlSaved:'اتنزل الملف. افتحه في Excel والأرقام هتتحسب لوحدها.',xlNA:'التنزيل مش متاح في العرض ده. افتح الصفحة من المتصفح على الكمبيوتر.',xlErr:'ما اتنزلش الملف. جرّب تاني.',xlTooMany:n=>'الشيت بياخد 125 سطر بس، والجدول فيه '+n+'. اللي زاد ما اتكتبش.',reset:'ابدأ من جديد',summaryAria:'ملخص العرض',
  ledH:'جدول الأقساط',thCompany:'الشركة',thClient:'العميل',thDiff:'الفرق',thDue:'تاريخ الاستحقاق',thYears:'المدة (سنة)',thAmt:'المبلغ',thPv:'القيمة الحالية',thCum:'تراكمي',total:'الإجمالي',
- waiting:'مستني الأرقام',waitingSub:'اكتب سعر الوحدة والمساحة في نظام الشركة، وسعر العميل ومقدمه، والنتيجة هتظهر هنا.',
+ waiting:'مستني الأرقام',waitingSub:'اكتب سعر الوحدة في نظام الشركة وفي عرض العميل، والنتيجة هتظهر هنا.',
+ waitingMiss:k=>'ناقص خانة واحدة: '+k+'. اكتبها والنتيجة هتظهر هنا.',xlArea:'اكتب المساحة الأول، شيت Excel محتاجها.',
  sugWait:'الاقتراحات هتظهر أول ما تكتب العرضين.',ledWait:'جدول الأقساط هيظهر هنا.',
  ofPrice:'% من السعر',nInst:n=>n+' أقساط',cash:'كاش',
  cuOk:'مجموع المقدم والأقساط = سعر الوحدة.',cuLeft:a=>'فاضل '+a+' مش متوزع على الأقساط.',cuOver:a=>'زيادة '+a+' عن سعر الوحدة.',
@@ -484,7 +485,8 @@ en:{
  sugH:'Make the offer acceptable',target:'Allowed loss limit',t25:'2.5% (normal)',t0:'0% (no loss)',
  copy:'Copy offer summary',xlBtn:'Download Excel',xlWait:'Fill in both plans first.',xlWorking:'Preparing the file…',xlSaved:'File downloaded. Open it in Excel and the numbers recalculate.',xlNA:'Downloading isn\'t available in this view. Open the page in a browser on a computer.',xlErr:'The file wasn\'t downloaded. Try again.',xlTooMany:n=>'The sheet holds 125 rows and this plan has '+n+'. The extra rows were left out.',reset:'Start over',summaryAria:'Offer summary',
  ledH:'Payment schedule',thCompany:'Company',thClient:'Client',thDiff:'Difference',thDue:'Due date',thYears:'Period (years)',thAmt:'Amount',thPv:'Present value',thCum:'Cumulative',total:'Total',
- waiting:'Waiting for numbers',waitingSub:'Enter the unit price and area in the company plan, plus the client price and down payment, and the result shows here.',
+ waiting:'Waiting for numbers',waitingSub:'Enter the unit price in the company plan and in the client offer, and the result shows here.',
+ waitingMiss:k=>'One box is still empty: '+k+'. Fill it in and the result shows here.',xlArea:'Enter the area first; the Excel sheet needs it.',
  sugWait:'Suggestions appear once both plans are filled in.',ledWait:'The payment schedule will appear here.',
  ofPrice:'% of price',nInst:n=>n+' installments',cash:'Cash',
  cuOk:'Down payment + installments = unit price.',cuLeft:a=>a+' is not assigned to any installment.',cuOver:a=>a+' over the unit price.',
@@ -531,8 +533,9 @@ const fmtDate=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:
 
 // company rules kept on "start over": discount rate, DP %, term, frequencies, loss limit
 const RULES={kSplit:'off',cStart:'std',kStart:'std',cDpPct:15,cYears:8,cFreq:'3',rate:15,kFreq:'12',target:'2.5'};
+let customAuto=''; // the custom rows as last generated
 let mode='eq', custom=[], payments=[], cPayments=[], delivery=null, cFirst=null, kFirst=null;
-const STORE='npv-calc-v1';
+const STORE='npv-calc-v1',MAXN=600; // most installments a plan can have (50 years monthly)
 
 function base(){const v=$('baseDate').value; if(v){const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d);} const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());}
 
@@ -544,7 +547,7 @@ const monthsOf=(b,d)=>Math.round(days360(b,d)/30*10)/10;
 function factor(b,m,r,dueAt){const due=dueAt||edate(b,m);const yrs=-days360(due,b)/360;return {due,yrs,f:Math.pow(1+r,-yrs)};}
 
 function companySched(){
-  const P=val('cPrice'),dp=cDpMode==='amt'?val('cDp'):P*val('cDpPct')/100,f=+$('cFreq').value,n=Math.round(val('cYears')*12/f);
+  const P=val('cPrice'),dp=cDpMode==='amt'?val('cDp'):P*val('cDpPct')/100,f=+$('cFreq').value,n=Math.min(MAXN,Math.max(0,Math.round(val('cYears')*12/f)));
   const b0=base();const pays=cPayments.filter(p=>itemAmt(p,P)).map(p=>({m:p.date?monthsOf(b0,parseD(p.date)):Math.max(0,Math.round(p.m)),due:itemDue(b0,p),amt:itemAmt(p,P),pct:p.pct,pay:true}));
   const paySum=pays.reduce((s,p)=>s+p.amt,0), rem=P-dp-paySum;
   const rows=[{m:0,amt:dp},...pays];const inst=n>0?rem/n:0;
@@ -571,7 +574,7 @@ function splitInfo(P,dp,n,f){
   const s=Math.min(ask,n);return {on:true,now,def,s,x:def/s,ask,why:''};
 }
 function clientEqualRows(){
-  const P=val('kPrice'),dp=val('kDp'),f=+$('kFreq').value,n=Math.max(0,Math.round(val('kCount')));
+  const P=val('kPrice'),dp=val('kDp'),f=+$('kFreq').value,n=Math.min(MAXN,Math.max(0,Math.round(val('kCount'))));
   const b0=base();const pays=payments.filter(p=>itemAmt(p,P)).map(p=>({m:p.date?monthsOf(b0,parseD(p.date)):Math.max(0,Math.round(p.m)),due:itemDue(b0,p),amt:itemAmt(p,P),pct:p.pct,pay:true,date:p.date}));
   const paySum=pays.reduce((s,p)=>s+p.amt,0), rem=P-dp-paySum;
   const inst=n>0?rem/n:0;const rows=[];
@@ -633,7 +636,7 @@ function syncListBoxes(){[[payments,'p','kPrice'],[cPayments,'q','cPrice'],[cust
 function setMode(m){
   mode=m;$('modeEq').setAttribute('aria-pressed',m==='eq');$('modeCu').setAttribute('aria-pressed',m==='cu');
   document.querySelectorAll('.eqOnly').forEach(el=>el.hidden=m!=='eq');$('customBox').hidden=m!=='cu';
-  if(m==='cu'&&!custom.length){const e=clientEqualRows();custom=[...e.pays,...e.rows].sort((a,b)=>a.m-b.m).map(r=>({m:Math.round(r.m),amt:r.amt,date:r.date||(r.due?isoD(r.due):undefined)}));}
+  if(m==='cu'&&(!custom.length||JSON.stringify(custom)===customAuto)){const e=clientEqualRows();custom=[...e.pays,...e.rows].sort((a,b)=>a.m-b.m).map(r=>({m:Math.round(r.m),amt:r.amt,date:r.date||(r.due?isoD(r.due):undefined)}));customAuto=JSON.stringify(custom);}
   if(m==='cu') renderCustom();
   renderPays();
   calc();
@@ -663,11 +666,11 @@ function calc(){
   {const k=$('kSplit').value,cnt=k==='n'&&mode==='eq';$('kNowBox').hidden=k==='off';$('kSpNF').hidden=!cnt;$('kSplitF').classList.toggle('span2',!cnt);}
   syncListBoxes();
   formatMoneyBoxes();
-  if(!(val('cPrice')>0&&val('kPrice')>0&&val('area')>0)){
+  if(!(val('cPrice')>0&&val('kPrice')>0)){
     ['cDpOut','cPayOut','cReOut','kDpOut','kPayOut','kReOut','cInstOut','cM2Out','kInstOut','kM2Out','kLastOut','pvC','pvCs','pvK','pvKs','beP','beM2','beM2s','vDiff'].forEach(i=>$(i).textContent='—');
     const v=$('verdict');v.style.setProperty('--state','var(--muted)');v.style.setProperty('--state-soft','var(--sunk)');
     $('vPill').textContent=T('waiting');
-    $('vSub').textContent=T('waitingSub');
+    {const miss=[['cPrice','cPrice'],['kPrice','kPrice']].filter(([i])=>!(val(i)>0)).map(([,k])=>T(k));$('vSub').textContent=miss.length===2?T('waitingSub'):T('waitingMiss',miss[0]);}
     $('gmark').style.left='66.7%';$('gbar').innerHTML='';$('gticks').innerHTML='';
     $('customNote').hidden=true;$('payNote').hidden=true;$('kSplitNote').hidden=true;$('kNowKv').hidden=true;$('kQ1Kv').hidden=true;$('cPayNote').hidden=true;$('dlvRes').hidden=true;$('dlvHint').hidden=false;$('cDlvBox').hidden=true;$('kDlvBox').hidden=true;
     $('sugBody').innerHTML=`<div class="sitem"><span>${T('sugWait')}</span></div>`;
@@ -675,7 +678,7 @@ function calc(){
     $('tfoot').innerHTML='';$('ledInfo').textContent='—';
     last=null;save();return;
   }
-  const b=base(),r=val('rate')/100,area=val('area')||1;
+  const b=base(),r=val('rate')/100,area=val('area')>0?val('area'):NaN; // no area: only the price per m² is left out
   const C=companySched(),K=clientSched();
   const pvC=pvOf(C.rows,b,r),pvK=pvOf(K.rows,b,r);
   const totK=K.rows.reduce((s,x)=>s+x.amt,0);
@@ -703,7 +706,7 @@ function calc(){
   putAP('kDpOut',val('kDp'),K.P);
   if(mode==='eq'){putAP('kPayOut',K.paySum,K.P);putAP('kReOut',K.rem,K.P);}else{$('kPayOut').textContent='—';$('kReOut').textContent='—';}
   // split down payment
-  {const sp=K.sp,sn=$('kSplitNote');$('kNowKv').hidden=!sp.on;$('kQ1Kv').hidden=!sp.s;sn.hidden=!(sp.on||sp.why);
+  {const sp=K.sp,sn=$('kSplitNote');$('kNowKv').hidden=!sp.on;$('kQ1Kv').hidden=!sp.s;sn.hidden=!(sp.on||sp.why)||(sp.on&&!sp.s&&K.P-totK<1);
    if(sp.on)putAP('kNowOut',sp.now,K.P);
    if(sp.s){$('kQ1L').textContent=T('q1L',sp.s);$('kQ1Out').textContent=fmt(K.inst+sp.x);}
    if(sp.why){sn.className='note bad span2';sn.textContent=T(sp.why);}
@@ -834,13 +837,14 @@ function syncNow(){const P=val('kPrice'),aIn=$('kNow'),pIn=$('kNowPct');
   if(nowMode==='amt'){if(pIn!==document.activeElement)pIn.value=(P>0&&aIn.value!=='')?String(Math.round(val('kNow')/P*10000)/100):'';}
   else if(aIn!==document.activeElement)aIn.value=(P>0&&pIn.value!=='')?groupNum(String(Math.round(P*val('kNowPct')/100))):'';}
 function syncDp(){const P=val('kPrice'),pIn=$('kDpPctIn');
-  if(dpMode==='pct'){if(pIn.value!==''&&P>0)$('kDp').value=String(Math.round(P*val('kDpPctIn')/100));}
+  if(dpMode==='pct'){$('kDp').value=(P>0&&pIn.value!=='')?groupNum(String(Math.round(P*val('kDpPctIn')/100))):'';}
   else pIn.value=(P>0&&$('kDp').value!=='')?String(Math.round(val('kDp')/P*10000)/100):'';}
-function save(){try{const o={mode,custom,payments,cPayments,lang,langV:2,delivery,dpMode,cDpMode,nowMode,cFirst,kFirst,baseDate:$('baseDate').value};IDS.forEach(i=>o[i]=$(i).value);localStorage.setItem(STORE,JSON.stringify(o));}catch(e){}}
+let savedAs=''; // what this tab saved last
+function save(){try{const o={mode,custom,payments,cPayments,lang,langV:2,delivery,dpMode,cDpMode,nowMode,cFirst,kFirst,customAuto,baseDate:$('baseDate').value};IDS.forEach(i=>o[i]=$(i).value);savedAs=JSON.stringify(o);localStorage.setItem(STORE,savedAs);}catch(e){}}
 // the last offer is remembered in this browser; with nothing saved yet the page opens empty
 // earlier versions opened on sample numbers and saved them; an untouched sample counts as nothing saved
 const isSample=o=>!o.baseDate&&!(o.payments||[]).length&&!(o.cPayments||[]).length&&!(o.custom||[]).length&&!o.delivery&&['cPrice:7939241','area:71','kPrice:5400000','kDp:3000000','kCount:3','cDpPct:15','cYears:8','rate:15'].every(x=>{const [k,v]=x.split(':');return num(o[k])===+v;});
-function load(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(!o)return false;if(o.langV===2&&(o.lang==='en'||o.lang==='ar'))lang=o.lang;if(!('cPrice' in o)||isSample(o))return false;IDS.forEach(i=>{if(o[i]!=null)$(i).value=o[i];});custom=o.custom||[];payments=o.payments||[];cPayments=o.cPayments||[];delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';nowMode=o.nowMode==='amt'?'amt':'pct';mode=o.mode||'eq';if(o.baseDate)$('baseDate').value=o.baseDate;return true;}catch(e){return false;}}
+function load(){try{const o=JSON.parse(localStorage.getItem(STORE)||'null');if(!o)return false;if(o.langV===2&&(o.lang==='en'||o.lang==='ar'))lang=o.lang;if(!('cPrice' in o)||isSample(o))return false;const put=(i,v)=>{if(v!=null&&$(i).value!==v)$(i).value=v;},arr=a=>Array.isArray(a)?a:[];IDS.forEach(i=>put(i,o[i]));custom=arr(o.custom);payments=arr(o.payments);cPayments=arr(o.cPayments);customAuto=o.customAuto||'';delivery=o.delivery||null;cFirst=o.cFirst||null;kFirst=o.kFirst||null;dpMode=o.dpMode==='pct'?'pct':'amt';cDpMode=o.cDpMode==='amt'?'amt':'pct';nowMode=o.nowMode==='amt'?'amt':'pct';mode=o.mode||'eq';put('baseDate',o.baseDate);return true;}catch(e){return false;}}
 
 function setLang(l){lang=l;applyLang();if(mode==='cu')renderCustom();renderPays();calc();$('copyMsg').textContent='';$('copyFallback').hidden=true;}
 
@@ -874,7 +878,14 @@ $('cDpPct').addEventListener('input',()=>{cDpMode='pct';});
 $('kDpPctIn').addEventListener('input',()=>{dpMode='pct';});
 $('kNow').addEventListener('input',()=>{nowMode='amt';});
 $('kNowPct').addEventListener('input',()=>{nowMode='pct';});
-IDS.concat('baseDate').forEach(i=>$(i).addEventListener('input',()=>{if(i==='baseDate'){if(mode==='cu')renderCustom();renderPays();syncDlv();syncFirst();}calc();}));
+// "change" as well as "input": autofill and some phone keyboards only send "change"
+IDS.concat('baseDate').forEach(i=>['input','change'].forEach(ev=>$(i).addEventListener(ev,()=>{if(i==='baseDate'){if(mode==='cu')renderCustom();renderPays();syncDlv();syncFirst();}calc();})));
+// show the saved work again: after Back/Forward or a reopened tab (the browser may put old choices back in the boxes),
+// and when the same calculator was changed in another tab
+function restore(){if(load()){applyLang();syncDlv();syncFirst();setMode(mode);}else calc();}
+addEventListener('pageshow',restore);
+addEventListener('storage',e=>{if(e.key===STORE&&e.newValue&&!document.hasFocus())restore();});
+addEventListener('focus',()=>{try{const v=localStorage.getItem(STORE);if(v&&v!==savedAs)restore();}catch(e){}});
 $('cAddPay').onclick=()=>{const lastM=cPayments.length?cPayments[cPayments.length-1].m:0;cPayments.push({m:lastM+12,amt:0});renderPays();calc();const el=$('qa'+(cPayments.length-1));if(el)el.focus();};
 $('addPay').onclick=()=>{const lastM=payments.length?payments[payments.length-1].m:0;payments.push({m:lastM+12,amt:0});renderPays();calc();const el=$('pa'+(payments.length-1));if(el)el.focus();};
 $('modeEq').onclick=()=>setMode('eq');$('modeCu').onclick=()=>setMode('cu');
@@ -906,6 +917,7 @@ let xlP=null,xlDl=null,xlTpl=null;
 async function downloadXlsx(){
   const msg=$('xlMsg');
   if(!last){msg.textContent=T('xlWait');return;}
+  if(!(last.area>0)){msg.textContent=T('xlArea');return;}
   // inside Claude the page saves through the downloads capability; on its own (e.g. GitHub Pages) it uses a normal browser download
   const plainDl={save:({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve({status:'saved'});}};
   xlDl=xlDl||(window.claude&&claude.use?claude.use('downloads').then(d=>d||null):Promise.resolve(plainDl));
