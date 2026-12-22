@@ -250,7 +250,7 @@ tfoot td{font-weight:700;background:var(--sunk);position:sticky;bottom:0}
       <label for="baseDate"><span data-t="baseDate">تاريخ الحساب</span><input autocomplete="off" id="baseDate" type="date"></label>
       <div class="field" role="group" aria-labelledby="dlvL" style="font-size:.78rem;color:var(--muted);gap:2px"><span id="dlvL" data-t="dlv"></span>
         <div class="dual"><label for="dlvM" class="sub"><span data-t="dlvMonths"></span><input id="dlvM" type="text" inputmode="decimal" autocomplete="off" data-num min="0" step="1" data-tp="monthsPh"></label><span class="orsep" data-t="orWord"></span><label for="dlvD" class="sub"><span data-t="dlvOrDate"></span><input autocomplete="off" id="dlvD" type="date" data-ta="dlv"></label></div>
-        <div class="xlbox"><div class="btns"><button type="button" class="xlbtn" id="xlBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="xlBtn"></span></button><button type="button" class="xlbtn" id="prBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H2.5V6h11v5.5h-2M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-t="prBtn"></span></button></div><span id="xlMsg" role="status"></span></div></div>
+        <div class="xlbox"><div class="btns"><button type="button" class="xlbtn" id="xlBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="xlBtn"></span></button><button type="button" class="xlbtn" id="prBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H2.5V6h11v5.5h-2M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-t="prBtn"></span></button><button type="button" class="xlbtn" id="apBtn"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 6V2.5h7V6M4.5 11.5H2.5V6h11v5.5h-2M4.5 9.5h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-t="apBtn"></span></button></div><span id="xlMsg" role="status"></span></div></div>
     </div>
   </header>
 
@@ -505,7 +505,7 @@ ar:{
  ngSay_price:o=>'"نمشي بنفس نظامك بالظبط، والسعر يبقى '+o.P+'."',
  offersL:'عروض العميل',offerN:n=>'عرض '+n,offer1:'عرض العميل',ngT_minP:'أقل سعر',ngT_minDp:'أقل مقدم',ngT_minNow:'أقل مبلغ دلوقتي',addOffer:'+ عرض جديد',delOffer:'حذف العرض',undoDel:n=>'رجّع: '+n,cmpH:'مقارنة العروض',cmpPrice:'السعر',cmpRest:'باقي المقدم',cmpRestV:(a,n)=>a+' على أول '+n,cmpInst:'الأقساط',cmpLast:'آخر قسط',cmpDlv:'المحصّل لحد الاستلام',cmpPv:'القيمة الحالية',cmpDiff:'الفرق عن نظام الشركة',cmpRes:'النتيجة',cmpBest:'الأفضل للشركة',
  prBtn:'طباعة جدول السداد',prWait:'اكتب سعر الوحدة للشركة والعميل الأول.',prFix:'مجموع دفعات العميل مش بيساوي سعر الوحدة. ظبطه الأول وبعدين اطبع.',prSaved:'الورقة نزلت. افتحها وهتطبع لوحدها.',prNeedDlv:'اكتب موعد الاستلام الأول عشان تاريخ الصيانة يتحسب (قبله بـ 6 شهور).',
- pTitle:'جدول السداد',pClient:'اسم العميل',pUnit:'الوحدة',pArea:'المساحة',pPrice:'سعر الوحدة',pM2:'سعر المتر',pDlv:'موعد الاستلام',pDp:'المقدم',pInst:'الأقساط',pInstV:(n,f)=>n+' قسط'+(f?' '+f:''),pDate:'التاريخ',pCur:'ج.م',pSqm:'م²',pH:['م','البيان','تاريخ الاستحقاق','المبلغ (ج.م)','النسبة'],pRowDp:'المقدم',pRowPay:'دفعة',pRowInst:n=>'قسط '+n,pRowMnt:'وديعة الصيانة (10%)',pTot:'إجمالي سعر الوحدة',pMnt:'وديعة الصيانة',pAll:'الإجمالي شامل الصيانة',pSigC:'توقيع العميل',pSigM:'توقيع الإدارة',pSName:'الاسم',pSSig:'التوقيع',pSDate:'التاريخ',pFile:'جدول السداد',
+ pTitle:'جدول السداد',pClient:'اسم العميل',pUnit:'الوحدة',pArea:'المساحة',pPrice:'سعر الوحدة',pM2:'سعر المتر',pDlv:'موعد الاستلام',pDp:'المقدم',pInst:'الأقساط',pInstV:(n,f)=>n+' قسط'+(f?' '+f:''),pDate:'التاريخ',pCur:'ج.م',pSqm:'م²',pH:['م','البيان','تاريخ الاستحقاق','المبلغ (ج.م)','النسبة'],pRowDp:'المقدم',pRowPay:'دفعة',pRowInst:n=>'قسط '+n,pRowMnt:'وديعة الصيانة (10%)',pTot:'إجمالي سعر الوحدة',pMnt:'وديعة الصيانة',pAll:'الإجمالي شامل الصيانة',pSigC:'توقيع العميل',apBtn:'طباعة NPV للموافقة',apTitle:'طلب موافقة على استثناء',apFile:'موافقة NPV',apC:'نظام الشركة',apK:'عرض العميل',apPv:'القيمة الحالية',apDisc:'قيمة الخصم',apRate:'معدل الخصم السنوي',apTot:'الإجمالي',apH:['م','التاريخ','المبلغ','النسبة','القيمة الحالية'],apDp:'مقدم',apDiff:'فرق القيمة الحالية',apPct:'النسبة من سعر العميل',apLoss:'خسارة',apGain:'مكسب',apEven:'متساوي',apWhy:'سبب الاستثناء',apSigS:'مقدم الطلب (المبيعات)',apSigM:'موافقة المسؤول',apLong:n=>'النظام فيه '+n+' دفعة، وده أكتر من اللي ورقة واحدة تشيله (144).',pSigM:'توقيع الإدارة',pSName:'الاسم',pSSig:'التوقيع',pSDate:'التاريخ',pFile:'جدول السداد',
  vCheck:'راجع الأرقام',vCheckSub:(c,k)=>'مجموع الدفعات مش بيساوي سعر الوحدة في '+(c&&k?'نظام الشركة وعرض العميل':c?'نظام الشركة':'عرض العميل')+'. ظبطه الأول عشان النتيجة تبقى صح.',
  countAuto:(n,y)=>'محسوبة على '+n+' قسط، زي مدة نظام الشركة ('+y+' سنين). لو عرض العميل مختلف، اكتب السنين أو العدد.',
  splitCap:(a,n)=>' كتبت '+a+' قسط، والعرض فيه '+n+' بس.',
@@ -567,7 +567,7 @@ en:{
  ngSay_price:o=>'"We keep your terms exactly, and the price becomes '+o.P+'."',
  offersL:'Client offers',offerN:n=>'Offer '+n,offer1:'Client’s offer',ngT_minP:'Lowest price',ngT_minDp:'Lowest down payment',ngT_minNow:'Lowest amount now',addOffer:'+ New offer',delOffer:'Delete offer',undoDel:n=>'Restore: '+n,cmpH:'Compare offers',cmpPrice:'Price',cmpRest:'Rest of down payment',cmpRestV:(a,n)=>a+' over the first '+n,cmpInst:'Installments',cmpLast:'Last installment',cmpDlv:'Collected by delivery',cmpPv:'Present value',cmpDiff:'Difference from company plan',cmpRes:'Result',cmpBest:'Best for the company',
  prBtn:'Print schedule',prWait:'Enter the company and client unit prices first.',prFix:'The client payments do not add up to the unit price. Fix this, then print.',prSaved:'File downloaded. Open it and it prints itself.',prNeedDlv:'Enter the delivery date first, so the maintenance date (6 months before it) can be worked out.',
- pTitle:'Payment Schedule',pClient:'Client name',pUnit:'Unit',pArea:'Area',pPrice:'Unit price',pM2:'Price per m²',pDlv:'Delivery date',pDp:'Down payment',pInst:'Installments',pInstV:(n,f)=>n+(f?' '+f.toLowerCase():''),pDate:'Date',pCur:'EGP',pSqm:'m²',pH:['#','Description','Due date','Amount (EGP)','Percent'],pRowDp:'Down payment',pRowPay:'Lump payment',pRowInst:n=>'Installment '+n,pRowMnt:'Maintenance deposit (10%)',pTot:'Total unit price',pMnt:'Maintenance deposit',pAll:'Total including maintenance',pSigC:'Client signature',pSigM:'Management signature',pSName:'Name',pSSig:'Signature',pSDate:'Date',pFile:'Payment Schedule',
+ pTitle:'Payment Schedule',pClient:'Client name',pUnit:'Unit',pArea:'Area',pPrice:'Unit price',pM2:'Price per m²',pDlv:'Delivery date',pDp:'Down payment',pInst:'Installments',pInstV:(n,f)=>n+(f?' '+f.toLowerCase():''),pDate:'Date',pCur:'EGP',pSqm:'m²',pH:['#','Description','Due date','Amount (EGP)','Percent'],pRowDp:'Down payment',pRowPay:'Lump payment',pRowInst:n=>'Installment '+n,pRowMnt:'Maintenance deposit (10%)',pTot:'Total unit price',pMnt:'Maintenance deposit',pAll:'Total including maintenance',pSigC:'Client signature',apBtn:'Print NPV for approval',apTitle:'Exception Approval Request',apFile:'NPV Approval',apC:'Company plan',apK:'Client offer',apPv:'Present value',apDisc:'Discount value',apRate:'Yearly discount rate',apTot:'Total',apH:['#','Date','Amount','%','Present value'],apDp:'DP',apDiff:'Present value difference',apPct:'Percent of client price',apLoss:'Loss',apGain:'Profit',apEven:'Even',apWhy:'Reason for exception',apSigS:'Requested by (Sales)',apSigM:'Approved by (Management)',apLong:n=>'This plan has '+n+' payments, more than one page can hold (144).',pSigM:'Management signature',pSName:'Name',pSSig:'Signature',pSDate:'Date',pFile:'Payment Schedule',
  vCheck:'Check the numbers',vCheckSub:(c,k)=>'The payments do not add up to the unit price in the '+(c&&k?'company plan and the client offer':c?'company plan':'client offer')+'. Fix this first to get a valid result.',
  countAuto:(n,y)=>'Using '+n+' installments, the same term as the company plan ('+y+' years). If the client offer is different, type the years or the number.',
  splitCap:(a,n)=>' You entered '+a+', but the offer has only '+n+' installments.',
@@ -1176,7 +1176,7 @@ async function downloadXlsx(){
   msg.textContent=T('xlWorking');
   try{
     // the Elian NPV template ships beside the page as base64 text (the host serves text, not .xlsx)
-    xlTpl=xlTpl||fetch('npv-template-v2.b64.txt').then(r=>{if(!r.ok)throw new Error('template');return r.text();});
+    xlTpl=xlTpl||fetch('npv-template-v3.b64.txt').then(r=>{if(!r.ok)throw new Error('template');return r.text();});
     const zip=await JSZip.loadAsync((await xlTpl).trim(),{base64:true});
     const path='xl/worksheets/sheet1.xml';let x=await zip.file(path).async('string');
     const L=last,calcD=xlSerial(L.b),rate=val('rate')/100,MAXR=125,E=new Map();
@@ -1220,7 +1220,8 @@ async function downloadXlsx(){
     let cut=tabTxt($('clientName').value);if(cut.length>room){const mid=cut[room]!==' ';cut=cut.slice(0,Math.max(0,room));const sp=cut.lastIndexOf(' ');if(mid&&sp>0)cut=cut.slice(0,sp);}
     const tab=[cut.trim(),un,'NPV'].filter(Boolean).join(' ').replace(/^'+/,'');
     const wbx=await zip.file('xl/workbook.xml').async('string');
-    zip.file('xl/workbook.xml',wbx.replace(/<sheet name="[^"]*"/,()=>'<sheet name="'+xmlEsc(tab)+'"'));
+    zip.file('xl/workbook.xml',wbx.replace(/<sheet name="[^"]*"/,()=>'<sheet name="'+xmlEsc(tab)+'"')
+      .replace(/'Elian NPV'!/g,()=>"'"+xmlEsc(tab.replace(/'/g,"''"))+"'!")); // the print area names the tab
     const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
     // file name: <client> - <unit> - NPV - <today>; any part that is empty is skipped
     const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
@@ -1271,7 +1272,20 @@ html,body{background:#fff!important;margin:0;padding:0}
 #printDoc .ps h2{font:700 11pt/1.3 "Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;padding-bottom:1mm;border-bottom:.4mm solid #da2229}
 #printDoc .ps p{display:flex;gap:3mm;align-items:flex-end;margin:0;height:7.5mm;font-size:9pt;color:#555}
 #printDoc .ps p.s{height:12mm}
-#printDoc .ps p i{flex:1;border-bottom:.25mm dotted #777}`;
+#printDoc .ps p i{flex:1;border-bottom:.25mm dotted #777}
+#printDoc .a2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+#printDoc .a2 h2{font:700 11pt/1.3 "Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;padding-bottom:1mm;border-bottom:.4mm solid #da2229}
+#printDoc .af{margin:1mm 0 2mm;font-size:8.5pt;line-height:1.5}
+#printDoc .af div,#printDoc .at{display:flex;justify-content:space-between;gap:3mm}
+#printDoc .at{background:#f3f3f3;font-weight:700;font-size:8.5pt;line-height:1.25;padding:.8mm 1.5mm;margin-top:.7mm}
+#printDoc .ar{display:grid;grid-template-columns:1fr 1fr;border:.4mm solid #2b2b2b;margin-top:3mm;break-inside:avoid}
+#printDoc .ar div{padding:1.5mm 3mm;text-align:center}
+#printDoc .ar div+div{border-inline-start:.4mm solid #2b2b2b}
+#printDoc .ar div>span{display:block;font-size:8pt;color:#666}
+#printDoc .ar b{font-size:14pt;line-height:1.3}
+#printDoc .aw{display:flex;gap:3mm;align-items:flex-end;height:9mm;font-size:9pt;color:#555}
+#printDoc .aw i{flex:1;border-bottom:.25mm dotted #777}
+#printDoc .ps.as{margin-top:3mm}`;
 const dmy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
 function printBody(){const L=last,K=L.K,P=Math.round(K.P),N=x=>`<span class="n">${x}</span>`,mode2=mode==='eq';
   const rows=K.rows.map(x=>({due:x.fx.due,amt:Math.round(x.amt),k:x===K.rows[0]?'dp':x.pay?'pay':'inst'})).filter(x=>x.amt>0).sort((a,b)=>a.due-b.due);
@@ -1292,26 +1306,47 @@ function printBody(){const L=last,K=L.K,P=Math.round(K.P),N=x=>`<span class="n">
 ${tables}
 <div class="pt"><div><span>${T('pTot')}</span>${N(fmt(P))}</div><div><span>${T('pMnt')}</span>${N(fmt(mnt))}</div><div><span>${T('pAll')}</span>${N(fmt(P+mnt))}</div></div>
 <div class="ps">${['pSigC','pSigM'].map(k=>`<div><h2>${T(k)}</h2><p>${T('pSName')}<i></i></p><p class="s">${T('pSSig')}<i></i></p><p>${T('pSDate')}<i></i></p></div>`).join('')}</div>`;}
+// ---------- the same comparison on one page, for a manager to sign as an exception. Internal: it shows the present value and the loss. ----------
+function approvalBody(){const L=last,N=x=>`<span class="n">${x}</span>`,cur$=T('pCur');
+  const list=S=>S.rows.filter(x=>Math.round(x.amt)>0).sort((a,b)=>a.fx.due-b.fx.due),A=list(L.C),B=list(L.K),most=Math.max(A.length,B.length);
+  // each plan's payments go into side-by-side columns; the row height is what one A4 page has room for
+  const sub=most<=34?1:most<=80?2:3,per=Math.ceil(most/sub),h=Math.min(5,122/(per+1)),fs=Math.min(sub<2?8:sub<3?6.2:5.8,(h-.3)/.45),H=T('apH');
+  const use=sub<2?[0,1,2,3,4]:sub<3?[0,1,2,4]:[0,1,2];
+  const plan=(S,rows,pv,k)=>{const tot=rows.reduce((s,x)=>s+x.amt,0);let q=0;
+    const cell=x=>[x===S.rows[0]?T('apDp'):++q,N(dmy(x.fx.due)),N(fmt(x.amt)),N((x.amt/S.P*100).toFixed(2)+'%'),N(fmt(x.pv))],tr=rows.map(x=>{const c=cell(x);return '<tr>'+use.map(i=>`<td>${c[i]}</td>`).join('')+'</tr>';});
+    const dp=S.rows[0].amt;
+    return `<div><h2>${T(k)}</h2><div class="af">${[['pPrice',N(fmt(S.P))+' '+cur$],['pM2',L.area>0?N(fmt(S.P/L.area))+' '+cur$:'—'],['pDp',N(fmt(dp))+' '+N('('+(dp/S.P*100).toFixed(2)+'%)')]].map(([a,b])=>`<div><span>${T(a)}</span><b>${b}</b></div>`).join('')}</div>
+<div class="tb" style="gap:1.5mm;grid-template-columns:repeat(${sub},minmax(0,1fr));--h:${h.toFixed(2)}mm;--fs:${fs.toFixed(2)}pt;--px:${sub<2?1:.4}mm">${Array.from({length:sub},(_,c)=>c*per>=tr.length?'<i></i>':`<table><thead><tr>${use.map(i=>`<th>${H[i]}</th>`).join('')}</tr></thead><tbody>${tr.slice(c*per,(c+1)*per).join('')}</tbody></table>`).join('')}</div>
+<div class="at"><span>${T('apTot')}</span>${N(fmt(tot))}</div><div class="at"><span>${T('apPv')}</span>${N(fmt(pv))}</div><div class="at"><span>${T('apDisc')}</span>${N(fmt(tot-pv))}</div></div>`;};
+  const word=Math.round(L.diff)<0?'apLoss':Math.round(L.diff)>0?'apGain':'apEven';
+  const info=[['pClient',xmlEsc($('clientName').value.trim())],['pUnit',xmlEsc($('unitLoc').value.trim())],['pArea',L.area>0?N(fmt(L.area,L.area%1?2:0))+' '+T('pSqm'):''],['apRate',N(val('rate')+'%')]];
+  return `<div class="ph"><img src="${LOGO}" alt="C Developments"><div><h1>${T('apTitle')}</h1><p>${T('pDate')}: ${N(dmy(L.b))}${offers.length>1?' · '+T('offerN',offers[cur].no):''}</p></div></div>
+<div class="pi">${info.map(([k,v])=>`<div><span>${T(k)}</span><b>${v||'&nbsp;'}</b></div>`).join('')}</div>
+<div class="a2">${plan(L.C,A,L.pvC,'apC')}${plan(L.K,B,L.pvK,'apK')}</div>
+<div class="ar"><div><span>${T('apDiff')}</span><b>${N(sgn(L.diff))}</b></div><div><span>${T('apPct')}</span><b>${T(word)} ${N(Math.abs(L.diffPct).toFixed(2)+'%')}</b></div></div>
+<div class="aw">${T('apWhy')}<i></i></div>
+<div class="ps as">${['apSigS','apSigM'].map(k=>`<div><h2>${T(k)}</h2><p>${T('pSName')}<i></i></p><p class="s">${T('pSSig')}<i></i></p><p>${T('pSDate')}<i></i></p></div>`).join('')}</div>`;}
 {const st=document.createElement('style');st.textContent='@media print{'+P_CSS.replace('html,body{','html.canprint,html.canprint body{').replace('#printDoc{display:block','html.canprint #printDoc{display:block')+'html.canprint .wrap{display:none!important}}';document.head.appendChild(st);}
 {const im=new Image();im.src=LOGO;} // decoded early, so it is ready when the print window opens
-const canPrint=()=>!!last&&!last.badK&&!!last.dl;
+let prKind='';const canPrint=()=>!!last&&!last.badK&&(prKind==='ap'||!!last.dl),bodyOf=()=>prKind==='ap'?approvalBody():printBody();
 // also covers printing from the browser's own menu
-addEventListener('beforeprint',()=>{const ok=canPrint();document.documentElement.classList.toggle('canprint',ok);$('printDoc').innerHTML=ok?printBody():'';});
-addEventListener('afterprint',()=>{document.documentElement.classList.remove('canprint');$('printDoc').innerHTML='';document.title=T('title');});
-async function printSchedule(){const msg=$('xlMsg');msg.textContent='';
+addEventListener('beforeprint',()=>{const ok=canPrint();document.documentElement.classList.toggle('canprint',ok);$('printDoc').innerHTML=ok?bodyOf():'';});
+addEventListener('afterprint',()=>{document.documentElement.classList.remove('canprint');$('printDoc').innerHTML='';document.title=T('title');prKind='';});
+async function printSchedule(kind){const msg=$('xlMsg'),ap=kind==='ap';msg.textContent='';prKind=ap?'ap':'';
   if(!last){msg.textContent=T('prWait');return;}
   if(last.badK){msg.textContent=T('prFix');return;}
-  if(!last.dl){msg.textContent=T('prNeedDlv');$('dlvD').focus();return;} // the maintenance date is worked out from it
+  if(ap){const most=Math.max(...[last.C,last.K].map(S=>S.rows.filter(x=>Math.round(x.amt)>0).length));if(most>144){msg.textContent=T('apLong',most);return;}}
+  else if(!last.dl){msg.textContent=T('prNeedDlv');$('dlvD').focus();return;} // the maintenance date is worked out from it
   const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
-  const name=[clean($('clientName').value),clean($('unitLoc').value),T('pFile'),offers.length>1?T('offerN',offers[cur].no):''].filter(Boolean).join(' - ');
+  const name=[clean($('clientName').value),clean($('unitLoc').value),T(ap?'apFile':'pFile'),offers.length>1?T('offerN',offers[cur].no):''].filter(Boolean).join(' - ');
   if(!(window.claude&&claude.use)){document.title=name;window.print();return;}
   // Claude's viewer does not let a page print: hand over the same sheet as a file that prints when it is opened
   xlDl=xlDl||claude.use('downloads').then(d=>d||null);const dl=await xlDl;
   if(!dl){xlDl=null;msg.textContent=T('xlNA');return;}
-  const html='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+xmlEsc(name)+'</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@700&display=swap"><style>'+P_CSS+'\n@media screen{#printDoc{max-width:190mm;margin:0 auto;padding:10mm 4mm}}</style></head><body><div id="printDoc">'+printBody()+'</div><script>addEventListener("load",function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){print();});});<\/script></body></html>';
+  const html='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+xmlEsc(name)+'</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@700&display=swap"><style>'+P_CSS+'\n@media screen{#printDoc{max-width:190mm;margin:0 auto;padding:10mm 4mm}}</style></head><body><div id="printDoc">'+bodyOf()+'</div><script>addEventListener("load",function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){print();});});<\/script></body></html>';
   try{await dl.save({filename:name+'.html',data:html});msg.textContent=T('prSaved');}
   catch(e){const c=e&&e.code;msg.textContent=c==='declined'?'':c==='rate_limited'||c==='bad_request'?T('xlErr'):T('xlNA');}}
-$('prBtn').onclick=printSchedule;
+$('prBtn').onclick=()=>printSchedule();$('apBtn').onclick=()=>printSchedule('ap');
 if(hadSaved)setMode(mode,true);else freshStart();
 })();
 </script>
