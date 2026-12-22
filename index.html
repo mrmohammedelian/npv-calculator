@@ -508,6 +508,7 @@ ar:{
  ngSay_priceDp:o=>'"ممكن أعملك سعر '+o.P+' لو المقدم '+o.dp+' ('+o.pc+')، والقسط '+o.q+' على '+o.n+' قسط."',ngSay_priceTerm:o=>'"ممكن أعملك سعر '+o.P+' لو السداد على '+o.n+' قسط بدل '+o.n0+'، والقسط '+o.q+'."',
  ngSay_price:o=>'"نمشي بنفس نظامك بالظبط، والسعر يبقى '+o.P+'."',
  offersL:'عروض العميل',offerN:n=>'عرض '+n,offer1:'عرض العميل',ngT_minP:'أقل سعر',ngT_minDp:'أقل مقدم',ngT_minNow:'أقل مبلغ دلوقتي',addOffer:'+ عرض جديد',delOffer:'حذف العرض',undoDel:n=>'رجّع: '+n,cmpH:'مقارنة العروض',cmpPrice:'السعر',cmpRest:'باقي المقدم',cmpRestV:(a,n)=>a+' على أول '+n,cmpInst:'الأقساط',cmpLast:'آخر قسط',cmpDlv:'المحصّل لحد الاستلام',cmpPv:'القيمة الحالية',cmpDiff:'الفرق عن نظام الشركة',cmpRes:'النتيجة',cmpBest:'الأفضل للشركة',
+ apFixC:'مجموع دفعات الشركة مش بيساوي سعر الوحدة. راجع مدة السداد أو الدفعات الأول.',xlBad:'اتنزل الملف، بس مجموع الدفعات مش بيساوي السعر، فالنتيجة اللي فيه مش صحيحة. ظبط الدفعات ونزّله تاني.',
  prBtn:'طباعة جدول السداد',prWait:'اكتب سعر الوحدة للشركة والعميل الأول.',prFix:'مجموع دفعات العميل مش بيساوي سعر الوحدة. ظبطه الأول وبعدين اطبع.',prSaved:'الورقة نزلت. افتحها وهتطبع لوحدها.',prNeedDlv:'اكتب موعد الاستلام الأول عشان تاريخ الصيانة يتحسب (قبله بـ 6 شهور).',
  pTitle:'جدول السداد',pClient:'اسم العميل',pUnit:'الوحدة',pArea:'المساحة',pPrice:'سعر الوحدة',pM2:'سعر المتر',pDlv:'موعد الاستلام',pDp:'المقدم',pInst:'الأقساط',pInstV:(n,f)=>n+' قسط'+(f?' '+f:''),pDate:'التاريخ',pCur:'ج.م',pSqm:'م²',pH:['م','البيان','تاريخ الاستحقاق','المبلغ (ج.م)','النسبة'],pRowDp:'المقدم',pRowPay:'دفعة',pRowInst:n=>'قسط '+n,pRowMnt:'وديعة الصيانة (10%)',pTot:'إجمالي سعر الوحدة',pMnt:'وديعة الصيانة',pAll:'الإجمالي شامل الصيانة',pSigC:'توقيع العميل',apBtn:'طباعة NPV للموافقة',apTitle:'طلب موافقة على استثناء',apFile:'موافقة NPV',apC:'نظام الشركة',apK:'عرض العميل',apPv:'القيمة الحالية',apDisc:'قيمة الخصم',apRate:'معدل الخصم السنوي',apTot:'الإجمالي',apH:['م','التاريخ','المبلغ','النسبة','القيمة الحالية'],apDp:'مقدم',apDiff:'فرق القيمة الحالية',apPct:'النسبة من سعر العميل',apLoss:'خسارة',apGain:'مكسب',apEven:'متساوي',apWhy:'سبب الاستثناء',apSigS:'مقدم الطلب (المبيعات)',apSigM:'موافقة المسؤول',apLong:n=>'النظام فيه '+n+' دفعة، وده أكتر من اللي ورقة واحدة تشيله (144).',pSigM:'توقيع الإدارة',pSName:'الاسم',pSSig:'التوقيع',pSDate:'التاريخ',pFile:'جدول السداد',
  vCheck:'راجع الأرقام',vCheckSub:(c,k)=>'مجموع الدفعات مش بيساوي سعر الوحدة في '+(c&&k?'نظام الشركة وعرض العميل':c?'نظام الشركة':'عرض العميل')+'. ظبطه الأول عشان النتيجة تبقى صح.',
@@ -570,6 +571,7 @@ en:{
  ngSay_priceDp:o=>'"I can do '+o.P+' if the down payment is '+o.dp+' ('+o.pc+'), with '+o.n+' installments of '+o.q+'."',ngSay_priceTerm:o=>'"I can do '+o.P+' if you pay over '+o.n+' installments instead of '+o.n0+', at '+o.q+' each."',
  ngSay_price:o=>'"We keep your terms exactly, and the price becomes '+o.P+'."',
  offersL:'Client offers',offerN:n=>'Offer '+n,offer1:'Client’s offer',ngT_minP:'Lowest price',ngT_minDp:'Lowest down payment',ngT_minNow:'Lowest amount now',addOffer:'+ New offer',delOffer:'Delete offer',undoDel:n=>'Restore: '+n,cmpH:'Compare offers',cmpPrice:'Price',cmpRest:'Rest of down payment',cmpRestV:(a,n)=>a+' over the first '+n,cmpInst:'Installments',cmpLast:'Last installment',cmpDlv:'Collected by delivery',cmpPv:'Present value',cmpDiff:'Difference from company plan',cmpRes:'Result',cmpBest:'Best for the company',
+ apFixC:'The company payments do not add up to the unit price. Check the term or the lump payments first.',xlBad:'File downloaded, but the payments do not add up to the price, so its result is not valid. Fix them and download again.',
  prBtn:'Print schedule',prWait:'Enter the company and client unit prices first.',prFix:'The client payments do not add up to the unit price. Fix this, then print.',prSaved:'File downloaded. Open it and it prints itself.',prNeedDlv:'Enter the delivery date first, so the maintenance date (6 months before it) can be worked out.',
  pTitle:'Payment Schedule',pClient:'Client name',pUnit:'Unit',pArea:'Area',pPrice:'Unit price',pM2:'Price per m²',pDlv:'Delivery date',pDp:'Down payment',pInst:'Installments',pInstV:(n,f)=>n+(f?' '+f.toLowerCase():''),pDate:'Date',pCur:'EGP',pSqm:'m²',pH:['#','Description','Due date','Amount (EGP)','Percent'],pRowDp:'Down payment',pRowPay:'Lump payment',pRowInst:n=>'Installment '+n,pRowMnt:'Maintenance deposit (10%)',pTot:'Total unit price',pMnt:'Maintenance deposit',pAll:'Total including maintenance',pSigC:'Client signature',apBtn:'Print NPV for approval',apTitle:'Exception Approval Request',apFile:'NPV Approval',apC:'Company plan',apK:'Client offer',apPv:'Present value',apDisc:'Discount value',apRate:'Yearly discount rate',apTot:'Total',apH:['#','Date','Amount','%','Present value'],apDp:'DP',apDiff:'Present value difference',apPct:'Percent of client price',apLoss:'Loss',apGain:'Profit',apEven:'Even',apWhy:'Reason for exception',apSigS:'Requested by (Sales)',apSigM:'Approved by (Management)',apLong:n=>'This plan has '+n+' payments, more than one page can hold (144).',pSigM:'Management signature',pSName:'Name',pSSig:'Signature',pSDate:'Date',pFile:'Payment Schedule',
  vCheck:'Check the numbers',vCheckSub:(c,k)=>'The payments do not add up to the unit price in the '+(c&&k?'company plan and the client offer':c?'company plan':'client offer')+'. Fix this first to get a valid result.',
@@ -991,7 +993,12 @@ function calc(){
     if(sp.s&&restMode==='auto'){part(dp,1-aS,dpP);kP+=companyDpShare()*(aS-a);} // both parts together = the company's share of the price
     else{part(dp,1-a,dpP);if(sp.s)part(sp.def,aS-a,restMode==='pct');}
     eq.pays.forEach(p=>part(p.amt,factor(b,p.m,r,p.due).f-a,p.pct!=null));
-    const minP = eq.n? (pvC-kC)/(a+t+kP) : NaN;
+    let minP = eq.n? Math.max((pvC-kC)/(a+t+kP),dp+sp.def+eq.paySum) : NaN;
+    // the price is tried before it is offered: a much lower price can end the split of the down payment, and then more is needed
+    const up=x=>Math.ceil(x)+(dpMode==='pct'?1:0);
+    if(eq.n){const src=JSON.stringify(readOffer()),at=x=>{const o=JSON.parse(src);o.v.kPrice=String(x);if(dpMode==='pct')o.v.kDp=String(Math.round(x*val('kDpPctIn')/100));
+        return withOffer(o,()=>{const S=clientSched(),d=pvOf(S.rows,b,r)-pvC;return !isOff(S)&&d/S.P>=-t-1e-9;});};
+      const x0=up(minP);if(x0>0&&x0<1e13&&!at(x0)){let lo=0,hi=1;while(hi<1e13&&!at(x0+hi))hi*=2;if(hi<1e13){while(hi-lo>1){const m=Math.floor((lo+hi)/2);at(x0+m)?hi=m:lo=m;}minP=x0+hi-(dpMode==='pct'?1:0);}}}
     const flat=diff>=-t*P?0:Infinity; // 0% rate: when it is paid makes no difference
     const rawDp = eq.n? (a===1?flat:(pvC-P*(a+t)-payAdj)/(1-a)) : NaN;
     const minDp = Math.max(0,rawDp);
@@ -1002,12 +1009,12 @@ function calc(){
     const nowOk = rawNow <= full+0.5 && (restMode==='auto'||rawNow<P*companyDpShare()-1.5), // at the company share or more there is no split
       minNow = Math.max(0,rawNow);
     sb.innerHTML=status+`
-      <div class="sitem"><span>${T('minP')}</span><b class="ltr">${eq.n?fmt(Math.max(minP,dp+sp.def+eq.paySum)):T('needInst')}</b>
+      <div class="sitem"><span>${T('minP')}</span><b class="ltr">${eq.n?fmt(minP):T('needInst')}</b>
         ${eq.n?`<button type="button" class="btn ghost" id="applyP">${T('applyP')}</button>`:''}</div>
       ${sp.s?`<div class="sitem"><span>${T('minNow')}</span><b class="ltr">${nowOk?fmt(minNow):T('splitImp')}</b>
         ${nowOk?`<button type="button" class="btn ghost" id="applyNow">${T('applyNow')}</button>`:''}</div>`:`<div class="sitem"><span>${T('minDp')}</span><b class="ltr">${dpFeasible?fmt(minDp):eq.n?T('impossible'):T('needInst')}</b>
         ${dpFeasible?`<button type="button" class="btn ghost" id="applyDp">${T('applyDp')}</button>`:''}</div>`}`;
-    if(eq.n) $('applyP').onclick=()=>forkOffer('minP',null,()=>{$('kPrice').value=groupNum(String(Math.ceil(Math.max(minP,dp+sp.def+eq.paySum))+(dpMode==='pct'?1:0)));});
+    if(eq.n) $('applyP').onclick=()=>forkOffer('minP',null,()=>{$('kPrice').value=groupNum(String(up(minP)));});
     if(sp.s&&nowOk) $('applyNow').onclick=()=>forkOffer('minNow',null,()=>{const v=Math.min(Math.ceil(minNow),Math.round(full));dpMode='amt';$('kDp').value=groupNum(String(v));if(restMode!=='auto'){restMode='amt';$('kRest').value=groupNum(String(Math.round(full-v)));}});
     if(!sp.s&&dpFeasible) $('applyDp').onclick=()=>forkOffer('minDp',null,()=>{dpMode='amt';$('kDp').value=groupNum(String(Math.ceil(minDp)));});
   } else {
@@ -1033,7 +1040,7 @@ function calc(){
   $('tfoot').innerHTML=`<td colspan="3">${T('total')}</td><td>${fmt(C.rows.reduce((s,x)=>s+x.amt,0))}</td><td>${fmt(pvC)}</td><td class="c">${fmt(totK)}</td><td class="c">${fmt(pvK)}</td><td></td><td>${sgn(diff)} PV</td>`;
   $('ledInfo').textContent=T('ledInfo',C.rows.length-1,K.rows.length-1);
 
-  last={C,K,pvC,pvK,diff,diffPct,lk,beP,beM2,kM2,area,b,dl,badK};
+  last={C,K,pvC,pvK,diff,diffPct,lk,beP,beM2,kM2,area,b,dl,badK,badC};
   save();renderTabs();renderCompare();
 }
 
@@ -1231,7 +1238,7 @@ async function downloadXlsx(){
     const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
     const td2=new Date(),dName=String(td2.getDate()).padStart(2,'0')+'-'+String(td2.getMonth()+1).padStart(2,'0')+'-'+td2.getFullYear();
     await dl.save({filename:[clean($('clientName').value),clean($('unitLoc').value),'NPV',offers.length>1?clean(offerName(offers[cur])):'',dName].filter(Boolean).join(' - ')+'.xlsx',data:blob});
-    msg.textContent=T('xlSaved');
+    msg.textContent=T(last&&(last.badC||last.badK)?'xlBad':'xlSaved');
   }catch(e){xlTpl=null;const c=e&&e.code;
     msg.textContent=c==='declined'?'':(c==='unavailable'||c==='not_granted'||c==='extension_not_enabled'||c==='host_unavailable'||c==='capability_disabled'||c==='capability_removed')?T('xlNA'):T('xlErr');}
 }
@@ -1332,15 +1339,17 @@ function approvalBody(){const L=last,N=x=>`<span class="n">${x}</span>`,cur$=T('
 <div class="ps as">${['apSigS','apSigM'].map(k=>`<div><h2>${T(k)}</h2><p>${T('pSName')}<i></i></p><p class="s">${T('pSSig')}<i></i></p><p>${T('pSDate')}<i></i></p></div>`).join('')}</div>`;}
 {const st=document.createElement('style');st.textContent='@media print{'+P_CSS.replace('html,body{','html.canprint,html.canprint body{').replace('#printDoc{display:block','html.canprint #printDoc{display:block')+'html.canprint .wrap{display:none!important}}';document.head.appendChild(st);}
 {const im=new Image();im.src=LOGO;} // decoded early, so it is ready when the print window opens
-let prKind='';const canPrint=()=>!!last&&!last.badK&&(prKind==='ap'||!!last.dl),bodyOf=()=>prKind==='ap'?approvalBody():printBody();
+let prKind='';const canPrint=()=>!!last&&!last.badK&&(prKind==='ap'?!last.badC:!!last.dl),bodyOf=()=>prKind==='ap'?approvalBody():printBody();
 // also covers printing from the browser's own menu
 addEventListener('beforeprint',()=>{const ok=canPrint();document.documentElement.classList.toggle('canprint',ok);$('printDoc').innerHTML=ok?bodyOf():'';});
 addEventListener('afterprint',()=>{document.documentElement.classList.remove('canprint');$('printDoc').innerHTML='';document.title=T('title');prKind='';});
-async function printSchedule(kind){const msg=$('xlMsg'),ap=kind==='ap';msg.textContent='';prKind=ap?'ap':'';
+async function printSchedule(kind){const msg=$('xlMsg'),ap=kind==='ap';msg.textContent='';prKind='';
   if(!last){msg.textContent=T('prWait');return;}
   if(last.badK){msg.textContent=T('prFix');return;}
+  if(ap&&last.badC){msg.textContent=T('apFixC');return;}
   if(ap){const most=Math.max(...[last.C,last.K].map(S=>S.rows.filter(x=>Math.round(x.amt)>0).length));if(most>144){msg.textContent=T('apLong',most);return;}}
   else if(!last.dl){msg.textContent=T('prNeedDlv');$('dlvD').focus();return;} // the maintenance date is worked out from it
+  prKind=ap?'ap':'';
   const clean=v=>(v||'').trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').slice(0,40).trim();
   const name=[clean($('clientName').value),clean($('unitLoc').value),T(ap?'apFile':'pFile'),offers.length>1?T('offerN',offers[cur].no):''].filter(Boolean).join(' - ');
   if(!(window.claude&&claude.use)){document.title=name;window.print();return;}
@@ -1348,6 +1357,7 @@ async function printSchedule(kind){const msg=$('xlMsg'),ap=kind==='ap';msg.textC
   xlDl=xlDl||claude.use('downloads').then(d=>d||null);const dl=await xlDl;
   if(!dl){xlDl=null;msg.textContent=T('xlNA');return;}
   const html='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+xmlEsc(name)+'</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@700&display=swap"><style>'+P_CSS+'\n@media screen{#printDoc{max-width:190mm;margin:0 auto;padding:10mm 4mm}}</style></head><body><div id="printDoc">'+bodyOf()+'</div><script>addEventListener("load",function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){print();});});<\/script></body></html>';
+  prKind='';
   try{await dl.save({filename:name+'.html',data:html});msg.textContent=T('prSaved');}
   catch(e){const c=e&&e.code;msg.textContent=c==='declined'?'':c==='rate_limited'||c==='bad_request'?T('xlErr'):T('xlNA');}}
 $('prBtn').onclick=()=>printSchedule();$('apBtn').onclick=()=>printSchedule('ap');
