@@ -1176,16 +1176,16 @@ async function downloadXlsx(){
   msg.textContent=T('xlWorking');
   try{
     // the Elian NPV template ships beside the page as base64 text (the host serves text, not .xlsx)
-    xlTpl=xlTpl||fetch('npv-template.b64.txt').then(r=>{if(!r.ok)throw new Error('template');return r.text();});
+    xlTpl=xlTpl||fetch('npv-template-v2.b64.txt').then(r=>{if(!r.ok)throw new Error('template');return r.text();});
     const zip=await JSZip.loadAsync((await xlTpl).trim(),{base64:true});
     const path='xl/worksheets/sheet1.xml';let x=await zip.file(path).async('string');
     const L=last,calcD=xlSerial(L.b),rate=val('rate')/100,MAXR=125,E=new Map();
-    E.set('I3',$('clientName').value||'-');E.set('I4',$('unitLoc').value||'-');
-    E.set('I5',L.C.P);E.set('I9',val('area'));E.set('W5',L.K.P);
-    E.set('Q2',calcD);E.set('AE2',calcD);
+    E.set('D3',$('clientName').value||'-');E.set('D4',$('unitLoc').value||'-');
+    E.set('D5',L.C.P);E.set('D9',val('area'));E.set('R5',L.K.P);
+    E.set('L2',calcD);E.set('Z2',calcD);
     
     // RE (remaining) = unit price − down payment − every lump payment; Q = RE ÷ number of installments;
-    // each equal installment points at Q, exactly like the original sheet ($H$10 / $V$10).
+    // each equal installment points at Q, exactly like the original sheet ($C$10 / $Q$10).
     // a down payment or lump payment given as a % is written as price×% so it stays a % in Excel
     const side=(S,equal,amtCol,dateCol,todayCol,rateCol,priceRef,dpPct,defF)=>{
       const dpRow=S.rows[0],r=S.rows.slice().sort((a,b)=>a.fx.due-b.fx.due);
@@ -1200,12 +1200,15 @@ async function downloadXlsx(){
         E.set(amtCol+'10',S.n?{f:amtCol+'9/'+S.n}:null);}
       else{E.set(amtCol+'9',S.P-S.rows.reduce((a,x)=>a+x.amt,0));E.set(amtCol+'10',null);}
     };
-    side(L.C,true,'H','I','J','M','I5',cDpMode==='pct'?val('cDpPct'):null);
-    // V12 holds what is paid now; the rest of the down payment sits on top of Q in the first installments
+    side(L.C,true,'C','D','E','H','D5',cDpMode==='pct'?val('cDpPct'):null);
+    // Q12 holds what is paid now; the rest of the down payment sits on top of Q in the first installments
     const kPct=dpMode==='pct'&&$('kDpPctIn').value!==''?val('kDpPctIn'):null,def=L.K.sp.def;
     const rPct=restMode==='pct'?val('kRestPct'):restMode==='auto'&&kPct!=null&&cDpMode==='pct'?Math.round((val('cDpPct')-kPct)*1e4)/1e4:null;
-    const defF=rPct!=null?'W5*'+rPct+'%':String(Math.round(def*100)/100);
-    side(L.K,mode==='eq','V','W','X','AA','W5',kPct,defF);
+    const defF=rPct!=null?'R5*'+rPct+'%':String(Math.round(def*100)/100);
+    side(L.K,mode==='eq','Q','R','S','V','R5',kPct,defF);
+    // the sheet shows 32 installments; a longer plan shows its extra rows too
+    const lastRow=11+Math.max(L.C.rows.length,L.K.rows.length);
+    x=x.replace(/<row r="(\d+)"[^>]*>/g,(m,n)=>+n>=12&&+n<=lastRow?m.replace(/ hidden="(1|true)"/,''):m);
     zip.file(path,applyCells(x,E));
     // every date in the sheet shows as dd/mm/yyyy, whatever the computer's region (the sheet mixed m/d/yyyy and the region's own format)
     const sty=await zip.file('xl/styles.xml').async('string');
