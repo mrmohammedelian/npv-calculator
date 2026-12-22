@@ -576,7 +576,9 @@ function companySched(){
 // RE and Q are worked out after both parts. why = the reason the split is not applied yet.
 const companyDpShare=()=>cDpMode==='amt'?(val('cPrice')>0?val('cDp')/val('cPrice'):0):val('cDpPct')/100;
 const restOf=(P,dp)=>restMode==='pct'?P*val('kRestPct')/100:restMode==='amt'?val('kRest'):Math.max(0,P*companyDpShare()-dp);
-const splitKind=()=>$('kRestYN').value==='yes'?$('kSplit').value:'off';
+// there is a rest to split only while the client pays a smaller share than the company down payment; otherwise the question is hidden and off
+const hasRest=()=>{const P=val('kPrice'),c=companyDpShare();return P>0?P*c-val('kDp')>=1:c>(dpMode==='pct'?val('kDpPctIn')/100:0);};
+const splitKind=()=>hasRest()&&$('kRestYN').value==='yes'?$('kSplit').value:'off';
 function splitInfo(P,dp,n,f){
   const kind=splitKind(),off=why=>({def:0,s:0,x:0,why});
   if(kind==='off')return off('');
@@ -685,7 +687,7 @@ function calc(){
   syncCDp();
   syncCTerm();syncTerm();syncRest();
   if(mode==='cu'&&followEqual())renderCustom();
-  {const eq=mode==='eq',k=eq?splitKind():'off',cnt=k==='n';$('kYNF').hidden=!eq;$('kDpBox').classList.toggle('tri',eq);$('kSplitF').hidden=$('kRestBox').hidden=k==='off';$('kSpNF').hidden=!cnt;$('kSplitF').classList.toggle('span2',!cnt);}
+  {const eq=mode==='eq',k=eq?splitKind():'off',cnt=k==='n';const ask=eq&&hasRest();$('kYNF').hidden=!ask;$('kDpBox').classList.toggle('tri',ask);$('kSplitF').hidden=$('kRestBox').hidden=k==='off';$('kSpNF').hidden=!cnt;$('kSplitF').classList.toggle('span2',!cnt);}
   syncListBoxes();
   formatMoneyBoxes();
   if(!(val('cPrice')>0&&val('kPrice')>0)){
@@ -798,7 +800,8 @@ function calc(){
     // with a split, the useful answer is how much must be paid now, keeping both parts together the same (full)
     const full=dp+sp.def;
     const rawNow = sp.s? (aS===1?flat:(pvC-P*(a+t)-payAdj-full*(aS-a))/(1-aS)) : NaN;
-    const nowOk = rawNow <= full+0.5, minNow = Math.max(0,rawNow);
+    const nowOk = rawNow <= full+0.5 && (restMode==='auto'||rawNow<P*companyDpShare()-1.5), // at the company share or more there is no split
+      minNow = Math.max(0,rawNow);
     sb.innerHTML=status+`
       <div class="sitem"><span>${T('minP')}</span><b class="ltr">${eq.n?fmt(Math.max(minP,dp+sp.def+eq.paySum)):T('needInst')}</b>
         ${eq.n?`<button type="button" class="btn ghost" id="applyP">${T('applyP')}</button>`:''}</div>
