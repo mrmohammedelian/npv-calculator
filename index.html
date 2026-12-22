@@ -1243,6 +1243,7 @@ async function downloadXlsx(){
     msg.textContent=c==='declined'?'':(c==='unavailable'||c==='not_granted'||c==='extension_not_enabled'||c==='host_unavailable'||c==='capability_disabled'||c==='capability_removed')?T('xlNA'):T('xlErr');}
 }
 $('xlBtn').onclick=downloadXlsx;
+document.addEventListener('input',()=>{$('xlMsg').textContent='';}); // a message about the old numbers goes once a number changes
 const onOffer=e=>{const x=e.target.closest('[data-o]');if(!x)return;const k=x.dataset.o;k==='add'?addOffer():k==='del'?delOffer():k==='undo'?undoDel():openOffer(+k);};
 $('negBtn').onclick=()=>{negOpen=!negOpen;renderNeg();};
 $('negBox').addEventListener('click',e=>{const x=e.target.closest('[data-n]');if(x)useDeal(negList[+x.dataset.n]);});
